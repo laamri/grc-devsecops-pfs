@@ -126,3 +126,85 @@ UID 10001, racine en lecture seule, volume `.next` et réponse HTTP 200 ; il ne
 qualifie pas à lui seul l’image CI sélectionnée. Le test MongoDB emploie le digest
 exact du manifeste. Les conteneurs/volumes temporaires de ces tests ont été
 supprimés. Aucun service AWS payant créé. `git diff --check` réussit.
+
+## Validation réelle du 29 novembre 2026
+
+Cette validation complète et remplace le blocage cluster du relevé précédent.
+Branche `feature/SCRUM-30-manifestes-kubernetes`, sources applicatives de
+`7e9f9de84dfc34800830a15401d929ba246d90bf`, arbre initial propre. Aucun écart
+applicatif entre ces sources et `150c07ba35cf` pour backend, frontend et API
+(`git diff 150c07ba35cf HEAD -- backend frontend auth_service task_service` vide).
+
+### Cluster et configuration effectivement déployée
+
+- Aucun contexte initial. Docker Desktop a été démarré ; moteur Linux 29.8.1.
+  kind v0.33.0 installé dans un répertoire temporaire, cluster dédié
+  `pfs-scrum30`, contexte explicitement passé à chaque commande :
+  **kind-pfs-scrum30**, Kubernetes v1.37.0, un nœud Ready.
+- StorageClass par défaut `standard`, provisionneur `rancher.io/local-path`,
+  liaison `WaitForFirstConsumer`. Aucun cluster de production ni ressource AWS.
+- `kubectl --context kind-pfs-scrum30 apply -k k8s/base` a bien été exécuté :
+  ressources natives créées, mais échec global sur les quatre ressources CRD
+  Certificate, Issuer, ExternalSecret et SecretStore, contrôleurs absents.
+- Le pull ECR de `pfs-backend:sha-150c07ba35cf` échoue avec
+  `no basic auth credentials` ; AWS CLI confirme `NoCredentials`.
+  Les images frontend/backend ont donc été construites depuis les Dockerfiles
+  et sources de `7e9f9de`, avec les chemins publics `/api/auth` et `/api/task`.
+- Application réussie de **k8s/overlays/local** : mêmes workloads, répliques,
+  sondes, ConfigMaps, Services, RBAC, sécurité et PVC que la base ; images
+  `pfs-backend:scrum30-7e9f9de` et `pfs-frontend:scrum30-7e9f9de` chargées dans
+  kind ; ressources AWS, cert-manager et Ingress exclues, annotation IRSA retirée.
+  L'Ingress créé par le premier apply a été supprimé explicitement dans ce cluster.
+- Secret `pfs-app-secrets` créé via stdin, JWT temporaire aléatoire, URI ciblant
+  le Service MongoDB local sans authentification, conformément à US07.
+  Aucune valeur sensible écrite dans le dépôt ou affichée.
+- Le premier chargement groupé des images n'a pas abouti pour les applications.
+  Les événements et `describe` ont identifié ImagePullBackOff ; chargements
+  séparés puis redémarrage des trois Deployments ont résolu le problème.
+  Les logs ont confirmé le démarrage de Next.js et les HTTP 200 des API.
+
+Identifiants Docker locaux après build :
+
+| Image | Identifiant |
+|---|---|
+| backend | sha256:c211657ac966f0489748ed676c775d316c9a142761d13c630a9aa74f85b3b8c3 |
+| frontend | sha256:f0b3baf81b8c9365e4358ae9afc236c8445c3337aba9f3ae837aeb169eb36117 |
+| MongoDB | sha256:d97fea17ccb8d004cd137be8dab54d70d0df11be69c9f422aefe4484c8414ab7 |
+
+### Résultats observés
+
+`python k8s/tests/test-manifests.py` et les deux rendus Kustomize réussissent.
+`python k8s/tests/test-cluster.py kind-pfs-scrum30` contrôle le déploiement réel,
+les réponses HTTP par DNS des Services et la persistance après recréation du Pod.
+
+| Ressource / critère | Résultat |
+|---|---|
+| deployment/frontend | Rollout réussi, 2/2 Ready et Available |
+| deployment/auth-service | Rollout réussi, 2/2 Ready et Available |
+| deployment/task-service | Rollout réussi, 2/2 Ready et Available |
+| statefulset/mongodb | Rollout réussi, 1/1 Ready |
+| Pods | 7 Running et Ready ; compteurs à 0, initContainers compris, stables sur deux relevés espacés de 30 s |
+| PVC data-mongodb-0 | Bound, 10Gi, RWO, standard ; PV pvc-00c3ff09-0c28-4f44-8a24-fabc95f77c2a |
+| HTTP frontend / | 200 via http://frontend:3000/ depuis un Pod frontend |
+| HTTP API /health | 200 et status=ok pour auth_service et task_service |
+| Persistance | Marqueur us17_validation.proof relu après suppression/recréation de mongodb-0 ; PVC conservé |
+
+Le cluster et le volume de test sont conservés pour inspection. La procédure
+reproductible et les adaptations figurent dans `k8s/overlays/local/README.md`.
+Le test ajoute une collection de validation uniquement dans cette base de test.
+
+### Limites et checks CI
+
+Le test qualifie l'application sur kind avec images construites localement,
+pas le pull des images ECR, IRSA, External Secrets/AWS, Ingress ni TLS.
+Ces intégrations restent à valider sur un cluster de test équipé et autorisé.
+
+Les runs initiaux de la PR (46053691987, 46053683042) échouent sur les gates
+Terraform et images. Les rapports téléchargés montrent quatre alertes Terraform
+(AWS-0104 egress illimité, AWS-0164 IP publique par défaut), 106 occurrences
+HIGH/CRITICAL backend et 10 frontend. Le dernier run develop 46041196517
+échoue déjà sur ces deux mêmes jobs ; les Dockerfiles et Terraform n'ont pas
+été modifiés par cette story. Aucun contrôle de sécurité n'a été désactivé.
+Un job `Kubernetes manifests US17` est ajouté à la CI pour contrôler le contrat
+de la base et le rendu de l'overlay local à chaque push/PR.
+La PR reste en brouillon tant que tous les checks requis ne sont pas verts.
