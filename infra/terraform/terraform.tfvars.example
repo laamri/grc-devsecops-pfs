@@ -1,0 +1,26 @@
+# Copier vers terraform.tfvars (ignore par Git), puis remplacer les exemples.
+# ARN IAM de roles, jamais arn:aws:sts::...:assumed-role/...
+terraform_trusted_role_arns = ["arn:aws:iam::132415609490:role/REPLACE_WITH_TEAM_ROLE"]
+eks_admin_role_arns         = ["arn:aws:iam::132415609490:role/REPLACE_WITH_EKS_ADMIN_ROLE"]
+
+eks_kubernetes_version = "1.37"
+eks_node_instance_types = ["t3.medium"]
+eks_node_desired_size   = 2
+eks_node_min_size       = 1
+eks_node_max_size       = 3
+
+# Versions d'add-ons verifiees pour Kubernetes 1.37.
+eks_addon_versions = {
+  vpc_cni    = "v1.22.4-eksbuild.14"
+  coredns    = "v1.14.7-eksbuild.35"
+  kube_proxy = "v1.37.0-eksbuild.39"
+}
+
+# Par defaut : administration depuis un reseau connecte au VPC (VPN/bastion).
+# Ce depot ne provisionne pas encore ce chemin d'administration.
+eks_endpoint_public_access = false
+eks_public_access_cidrs    = []
+
+# Pour administrer depuis le poste sans VPN : activer et fournir une IP reelle.
+# eks_endpoint_public_access = true
+# eks_public_access_cidrs    = ["203.0.113.10/32"]
