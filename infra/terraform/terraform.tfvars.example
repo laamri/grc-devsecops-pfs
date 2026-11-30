@@ -21,6 +21,7 @@ eks_addon_versions = {
 eks_endpoint_public_access = false
 eks_public_access_cidrs    = []
 
-# Pour administrer depuis le poste sans VPN : activer et fournir une IP reelle.
+# Pour administrer depuis le poste sans VPN : remplacer les deux valeurs ci-dessus
+# par les valeurs ci-dessous. Ne pas definir ces variables une deuxieme fois.
 # eks_endpoint_public_access = true
 # eks_public_access_cidrs    = ["203.0.113.10/32"]
