@@ -98,8 +98,57 @@ run "allow_explicit_team_ip" {
     public_access_cidrs    = ["203.0.113.10/32"]
   }
   assert {
-    condition     = aws_eks_cluster.main.vpc_config[0].public_access_cidrs == toset(["203.0.113.10/32"])
-    error_message = "Seule l'adresse explicite doit etre autorisee."
+    condition = (
+      aws_eks_cluster.main.vpc_config[0].public_access_cidrs == toset(["203.0.113.10/32"]) &&
+      aws_eks_cluster.main.vpc_config[0].endpoint_public_access &&
+      aws_eks_cluster.main.vpc_config[0].endpoint_private_access &&
+      aws_eks_cluster.main.access_config[0].authentication_mode == "API" &&
+      !aws_eks_cluster.main.access_config[0].bootstrap_cluster_creator_admin_permissions
+    )
+    error_message = "Le mode Windows doit conserver acces prive, liste /32 exacte et authentification EKS explicite."
+  }
+}
+
+run "reject_subnet_instead_of_individual_ip" {
+  command = plan
+  module { source = "./modules/eks" }
+  variables {
+    endpoint_public_access = true
+    public_access_cidrs    = ["203.0.113.0/24"]
+  }
+  expect_failures = [var.public_access_cidrs]
+}
+
+run "reject_ipv6_admin_cidr" {
+  command = plan
+  module { source = "./modules/eks" }
+  variables {
+    endpoint_public_access = true
+    public_access_cidrs    = ["2001:db8::1/128"]
+  }
+  expect_failures = [var.public_access_cidrs]
+}
+
+run "reject_ip_without_prefix" {
+  command = plan
+  module { source = "./modules/eks" }
+  variables {
+    endpoint_public_access = true
+    public_access_cidrs    = ["203.0.113.10"]
+  }
+  expect_failures = [var.public_access_cidrs]
+}
+
+run "allow_multiple_explicit_admin_ips" {
+  command = plan
+  module { source = "./modules/eks" }
+  variables {
+    endpoint_public_access = true
+    public_access_cidrs    = ["203.0.113.10/32", "203.0.113.11/32"]
+  }
+  assert {
+    condition     = aws_eks_cluster.main.vpc_config[0].public_access_cidrs == toset(["203.0.113.10/32", "203.0.113.11/32"])
+    error_message = "Chaque poste autorise doit rester une adresse /32 distincte."
   }
 }
 

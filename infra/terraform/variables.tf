@@ -39,7 +39,7 @@ variable "eks_endpoint_public_access" {
 }
 
 variable "eks_public_access_cidrs" {
-  description = "IPv4 publiques autorisees, /24 a /32 ; aucune ouverture mondiale"
+  description = "IPv4 publiques individuelles /32 autorisees pour kubectl ; aucune plage reseau ni ouverture mondiale"
   type        = list(string)
   default     = []
 }

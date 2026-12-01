@@ -43,15 +43,15 @@ variable "endpoint_public_access" {
 }
 
 variable "public_access_cidrs" {
-  description = "CIDRs autorisés à accéder publiquement à l'API EKS"
+  description = "Adresses IPv4 individuelles /32 autorisees a acceder publiquement a l'API EKS"
   type        = list(string)
   default     = []
 
   validation {
     condition = alltrue([for cidr in var.public_access_cidrs : try(
-      can(cidrnetmask(cidr)) && tonumber(split("/", cidr)[1]) >= 24 && tonumber(split("/", cidr)[1]) <= 32, false
+      can(cidrnetmask(cidr)) && split("/", cidr)[1] == "32", false
     )])
-    error_message = "Chaque CIDR doit etre IPv4, de /24 a /32 (ex. une IP d'equipe /32)."
+    error_message = "Chaque CIDR doit etre une adresse IPv4 individuelle /32 ; les sous-reseaux, IPv6 et ouvertures mondiales sont interdits."
   }
 }
 

@@ -37,6 +37,13 @@ resource "aws_cloudwatch_log_group" "cluster" {
   }
 }
 
+# US04-WIN-01 : administration depuis kubectl Windows sans VPN, choix du 2026-12-01.
+# Exception de developpement : API privee conservee, acces public limite aux IPv4 /32,
+# IAM Access Entries explicites et logs d'audit. Aucun acces anonyme n'est accorde.
+# Revoir avant le 2026-12-31 et revenir a une API privee ou renouveler la decision.
+# Voir docs/eks-provisioning.md ; les tests refusent les CIDRs larges/vides et IPv6.
+# trivy:ignore:AWS-0040:exp:2026-12-31
+# trivy:ignore:AWS-0041:exp:2026-12-31
 resource "aws_eks_cluster" "main" {
   name     = "${var.project_name}-eks"
   role_arn = aws_iam_role.cluster.arn

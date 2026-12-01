@@ -23,5 +23,7 @@ eks_public_access_cidrs    = []
 
 # Pour administrer depuis le poste sans VPN : remplacer les deux valeurs ci-dessus
 # par les valeurs ci-dessous. Ne pas definir ces variables une deuxieme fois.
+# Exception de developpement US04-WIN-01 jusqu'au 2026-12-31 ; IPv4 /32 uniquement.
+# L'adresse ci-dessous est documentaire : utiliser sa propre IP publique reelle.
 # eks_endpoint_public_access = true
 # eks_public_access_cidrs    = ["203.0.113.10/32"]
