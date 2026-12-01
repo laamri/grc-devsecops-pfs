@@ -12,6 +12,18 @@ images:
 # Local smoke test: supply pfs-app-secrets separately, without AWS or TLS.
 patches:
   - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: frontend
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: frontend
+        annotations:
+          pfs.example.com/gitops-proof: scrum31-us18-auto-sync-v1
+  - target:
       kind: SecretStore
       name: aws-secrets-manager
     patch: |-

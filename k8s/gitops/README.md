@@ -31,7 +31,7 @@ fourni hors Git. Les ressources AWS, TLS et Ingress sont exclues de cet overlay.
 
 La synchronisation est automatique après un push, au prochain contrôle du
 dépôt par Argo CD. `selfHeal` corrige les dérives ; `prune: false` évite les
-suppression automatiques. Aucun finalizer de suppression en cascade n'est
+suppressions automatiques. Aucun finalizer de suppression en cascade n'est
 ajouté. Ne pas utiliser Force/Replace ni supprimer le StatefulSet ou son PVC.
 Pour prouver l'automatisation, attendre sans cliquer sur Sync ni appliquer les
 workloads avec kubectl. Une synchronisation manuelle via Sync dans l'interface
@@ -67,5 +67,29 @@ Nettoyer exclusivement les données créées pour ce test.
 Le 1er décembre 2026 : branche existante reprise à `5ec9e16` (US17), dépôt
 public, 7 Pods Argo CD Ready, trois Deployments disponibles à 2/2,
 StatefulSet MongoDB à 1/1, PVC `data-mongodb-0` Bound (10Gi), Secret local
-présent. Les preuves de synchronisation et du parcours seront consignées
-après les deux pushs ; elles ne sont pas encore acquises.
+présent. Les observations suivantes complètent cet état initial.
+
+## Première synchronisation observée
+
+Le 1er décembre 2026, après vérification du premier push, application de
+`project.yaml` puis `application.yaml` sur `kind-pfs-scrum30`.
+Argo CD a synchronisé automatiquement `pfs-test` : `Synced`, `Healthy`,
+opération `Succeeded`, aucune condition d'erreur, révision exacte
+`e87d854127759cbf45050bd80ee09d1812018cd2`.
+
+Le deuxième commit ajoute uniquement au Deployment frontend (métadonnées,
+sans modification du Pod) l'annotation
+`pfs.example.com/gitops-proof: scrum31-us18-auto-sync-v1` via l'overlay local.
+Avant ce push, le 1er décembre 2026 à 14:20:06 UTC, le marqueur est présent
+dans le rendu et absent du cluster. Les trois Deployments restent à 2/2,
+MongoDB à 1/1 et le PVC `data-mongodb-0` reste Bound sur le volume
+`pvc-00c3ff09-0c28-4f44-8a24-fabc95f77c2a` (10Gi).
+Après le push, observer sans sync manuelle ni apply/patch des workloads :
+
+```powershell
+kubectl --context kind-pfs-scrum30 -n pfs get deployment frontend -o go-template='{{index .metadata.annotations "pfs.example.com/gitops-proof"}}{{"\n"}}'
+kubectl --context kind-pfs-scrum30 -n argocd get application pfs-test -o custom-columns=SYNC:.status.sync.status,HEALTH:.status.health.status,REVISION:.status.sync.revision
+```
+
+La preuve de cette deuxième synchronisation et le parcours fonctionnel restent
+à exécuter après le deuxième push.
