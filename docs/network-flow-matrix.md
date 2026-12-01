@@ -1,34 +1,39 @@
-# US03 — Matrice des Flux Réseau (Network Flow Matrix)
+# US03 / US04 — Matrice des flux réseau
 
-## 1. Architecture Réseau Cible (AWS `eu-north-1`)
+Configuration Terraform préparée le 29 novembre 2026, région `eu-north-1`.
+Les flux ci-dessous décrivent le code ; aucun cluster EKS n'a été déployé pour cette validation.
 
-- **VPC CIDR :** `10.0.0.0/16` (Région Stockholm `eu-north-1`)
-- **Sous-réseaux Publics (2 AZ) :**
-  - `10.0.1.0/24` (`eu-north-1a`) — Application Load Balancer (ALB) & NAT Gateway
-  - `10.0.2.0/24` (`eu-north-1b`) — Application Load Balancer (ALB)
-- **Sous-réseaux Privés (2 AZ) :**
-  - `10.0.10.0/24` (`eu-north-1a`) — Nœuds du cluster (`auth_service`, `task_service`) & bases de données
-  - `10.0.11.0/24` (`eu-north-1b`) — Nœuds du cluster (Haute Disponibilité)
+Le VPC est `10.0.0.0/16`, avec deux subnets publics (`10.0.1.0/24`,
+`10.0.2.0/24`) et deux privés (`10.0.10.0/24`, `10.0.11.0/24`) sur deux AZ.
+Les workers utilisent exclusivement les subnets privés et une NAT Gateway commune.
+Aucun subnet n'attribue automatiquement d'adresse publique. L'EIP de la NAT reste explicite.
 
-> **Principe de sécurité :** Tout flux non explicitement autorisé dans le tableau ci-dessous est **bloqué par défaut** (Deny All) par les Security Groups AWS et les Network ACLs. Aucune exposition directe des nœuds du cluster vers Internet n'est autorisée.
+| Source | Destination | Ports / protocole | état dans le code |
+|---|---|---|---|
+| Internet | SG ALB historique | TCP 80, 443 | Règles présentes ; aucun ALB/listener ni redirection HTTP n'est provisionné |
+| SG ALB historique | SG services historique | TCP 8001–8002 | Entrées services et sortie ALB restreintes ; ces SG ne sont pas attachés à EKS |
+| SG services historique | Lui-même | TCP 8001–8002 | Communications historiques |
+| SG services historique | Internet via NAT | TCP 443 | Exception HTTPS temporaire décrite dans le guide EKS |
+| SG workers EKS | SG control plane supplémentaire | TCP 443 | API Kubernetes privée |
+| SG control plane supplémentaire | SG workers EKS | TCP 443, 10250 | HTTPS et kubelet ; pas de SSH ni de plage NodePort publique |
+| SG workers EKS | Lui-même | Tous protocoles / ports | Trafic pods et inter-nœuds privé, dont CoreDNS TCP/UDP 53 |
+| SG workers EKS | Internet via NAT | TCP 443 | ECR, S3, STS, registres et HTTPS ; exception temporaire |
+| SG workers / services | Résolveur VPC `10.0.0.2` | TCP/UDP 53 | Règles DNS explicites ; AWS ne permet pas de filtrer AmazonProvidedDNS par SG |
+| Administrateur Windows | API EKS publique | TCP 443 | Mode dev choisi le 01/12/2026 ; IPv4 /32 uniquement, IAM Access Entries et exception US04-WIN-01 jusqu'au 31/12/2026. Le module reste privé par défaut |
+| Administrateur via réseau connecté au VPC | API privée | TCP 443 | VPN/bastion non provisionné ici ; routage et règle d'entrée dédiée à prévoir |
 
----
+Les Security Groups filtrent les entrées non autorisées. Les NACL restent celles
+par défaut du VPC : aucun Deny All personnalisé n'est implémenté. Le SG principal
+créé par EKS conserve ses règles AWS, dont sa sortie générale ; il est attaché au
+control plane, pas aux workers (le launch template fournit leur propre SG).
+Le SG supplémentaire porte les règles explicites Terraform.
 
-## 2. Matrice des Flux Autorisés
+Les règles inter-nœuds permettent les échanges Kubernetes. Le CNI est configuré
+avec `enableNetworkPolicy=true`, mais aucune isolation applicative n'est prouvée
+sans NetworkPolicies déployées et tests réels. Les webhooks sur d'autres ports
+(par exemple 9443) demanderont des règles ciblées lors de leur installation.
+Les contrôleurs Ingress/ALB, les listeners et les applications sont hors de cette US04.
 
-| ID | Nom du Flux | Source | Destination | Protocole / Port | Direction | Justification Technique |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **FLX-01** | Accès Utilisateur HTTPS | `0.0.0.0/0` (Internet) | `sg-alb` (Sous-réseau Public) | TCP `443` | Inbound | Point d'entrée unique et chiffré pour les utilisateurs finaux. |
-| **FLX-02** | Redirection HTTP -> HTTPS | `0.0.0.0/0` (Internet) | `sg-alb` (Sous-réseau Public) | TCP `80` | Inbound | Redirige automatiquement le trafic non chiffré vers le port `443`. |
-| **FLX-03** | Routage vers Auth Service | `sg-alb` | `sg-cluster` (Sous-réseau Privé) | TCP `8001` | Inbound | Transmet les requêtes d'authentification (`auth_service`) depuis le Load Balancer. |
-| **FLX-04** | Routage vers Task Service | `sg-alb` | `sg-cluster` (Sous-réseau Privé) | TCP `8002` | Inbound | Transmet les requêtes métier (`task_service`) depuis le Load Balancer. |
-| **FLX-05** | Communication Inter-Services | `sg-cluster` | `sg-cluster` (Auto-référencé) | TCP `8001-8002` | Internal | Permet à `task_service` de valider les jetons auprès de `auth_service` en réseau privé. |
-| **FLX-06** | Sortie Internet (Mises à jour / Images) | `sg-cluster` (Sous-réseau Privé) | `0.0.0.0/0` (via NAT Gateway) | TCP `443` | Outbound | Permet aux nœuds privés de télécharger les images Docker (ECR) et correctifs de sécurité sans être joignables depuis Internet. |
-| **FLX-07** | Résolution DNS Interne | `sg-cluster` | `10.0.0.2` (AWS VPC DNS) | TCP/UDP `53` | Outbound | Résolution des noms de services internes et endpoints AWS. |
-
----
-
-## 3. Règles de Validation (Critères d'Acceptation US03)
-
-- **Test de cloisonnement :** Toute tentative de connexion depuis Internet vers une IP du cluster sur un port non autorisé (ex. SSH `22`, HTTP `8001`, `8002`, ou `8080`) doit être rejetée (Timeout / Connection Refused).
-- **Destruction propre :** L'ensemble des ressources réseau (VPC, Subnets, IGW, NAT Gateway, Route Tables, Security Groups) doit être supprimable sans erreur via `terraform destroy`.
+Le guide [EKS](eks-provisioning.md) décrit les validations et les limites.
+Les exigences AWS sont détaillées dans la
+[documentation des Security Groups EKS](https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html).

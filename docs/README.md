@@ -1,5 +1,8 @@
 # Plateforme DevSecOps sur Kubernetes avec démarche GRC
 
+Procédure infrastructure : [US04 — Provisionnement EKS](eks-provisioning.md),
+avec configuration préparée, preuves de vérification et validations restant à effectuer.
+
 Projet de fin de semestre — ENSA Marrakech.
 
 ## Présentation
