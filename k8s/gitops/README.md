@@ -91,5 +91,51 @@ kubectl --context kind-pfs-scrum30 -n pfs get deployment frontend -o go-template
 kubectl --context kind-pfs-scrum30 -n argocd get application pfs-test -o custom-columns=SYNC:.status.sync.status,HEALTH:.status.health.status,REVISION:.status.sync.revision
 ```
 
-La preuve de cette deuxième synchronisation et le parcours fonctionnel restent
-à exécuter après le deuxième push.
+## Parcours fonctionnel observé
+
+Le 1er décembre 2026 à 14:30:16 UTC, après la deuxième synchronisation,
+via un port-forward du seul Service
+frontend (`http://127.0.0.1:3000`), requêtes HTTP avec de nouvelles connexions
+et sans cache :
+
+- `GET /` : HTTP 200, page HTML du frontend servie.
+- `POST /api/auth/login` avec un utilisateur de test : HTTP 404,
+  `Unknown API route`. Le proxy frontend n'autorise que health et tasks.
+  Le backend possède `/login`, mais c'est un stub retournant un faux token ;
+  le frontend n'expose pas cette route et ne présente pas de formulaire login.
+  Le parcours authentifié complet reste donc **bloqué** par l'application.
+- `POST /api/task/tasks` : HTTP 200, tâche
+  `SCRUM-31-US18-3addf8ad-25cb-4ad9-a9cd-408d71298afd`, statut `todo`,
+  identifiant `6b0ed9f63ee57aefabd11e9a`.
+- Rechargement HTTP `GET /`, puis nouvelle requête `GET /api/task/tasks` :
+  le titre et le statut exacts sont retrouvés une seule fois.
+- Lecture directe via `mongosh` dans `mongodb-0` : document exact retrouvé
+  dans `tasks_db.tasks` par `_id`, titre et statut.
+- Nettoyage ciblé par `_id` et titre : exactement un document supprimé.
+  Une nouvelle requête frontend confirme l'absence de la tâche.
+
+Ce test valide le transport frontend → backend → MongoDB et la persistance
+entre requêtes. Il utilise les routes HTTP du frontend ; il ne simule pas de
+clic dans un navigateur et ne valide pas une authentification fonctionnelle.
+Le Secret, le PVC et les autres données n'ont pas été modifiés par le test.
+
+## Synchronisation automatique après le deuxième push
+
+Révision distante vérifiée : `30d35e99f69b5ed44e333c1d264c79a00c2adc11`.
+Sans sync manuelle, refresh forcé, apply ou patch des workloads pendant cette
+phase, Argo CD a détecté la révision à 14:29:52 UTC (`OutOfSync / Healthy`),
+puis atteint `Synced / Healthy` à 14:29:54 UTC le 1er décembre 2026.
+L'opération est `Succeeded`, commencée et terminée à 14:29:54 UTC ;
+`status.operationState.operation.initiatedBy.automated` vaut `true`.
+`status.sync.revision` correspond exactement au SHA ci-dessus et le Deployment
+`frontend` porte `pfs.example.com/gitops-proof: scrum31-us18-auto-sync-v1`.
+Le parcours HTTP décrit ci-dessus a été rejoué après cette synchronisation.
+
+| Critère US18 | Résultat | Preuve observée |
+| --- | --- | --- |
+| Opérateur opérationnel | Validé | 7 Pods Argo CD Ready ; contrôleur ayant terminé une opération automatique Succeeded. |
+| Application Synced / Healthy | Validé | pfs-test Synced / Healthy sur 30d35e99f69b5ed44e333c1d264c79a00c2adc11. |
+| Synchronisation automatique après push | Validé | initiatedBy.automated=true ; annotation frontend présente à la deuxième révision. |
+| Frontend → backend → MongoDB | Validé ; parcours authentifié à valider | Création, relecture après rechargement, document MongoDB exact et nettoyage validés ; login frontend HTTP 404. |
+
+US18 est validée sur `kind-pfs-scrum30`. Argo CD a synchronisé automatiquement la révision `30d35e9`. L’application `pfs-test` a atteint `Synced / Healthy` et l’annotation attendue est apparue sur le Deployment `frontend`. Le test a confirmé la création d’une tâche via le frontend, sa relecture, sa présence dans MongoDB et son nettoyage. Le login `/api/auth/login` renvoie `404` et le parcours authentifié reste à valider.
