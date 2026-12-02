@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: pfs-local
+  namespace: argocd
+spec:
+  description: Application de test PFS sur kind (SCRUM-31 / US18)
+  sourceRepos:
+    - https://github.com/laamri/grc-devsecops-pfs.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: pfs
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: ServiceAccount
+    - group: ""
+      kind: ConfigMap
+    - group: ""
+      kind: Service
+    - group: rbac.authorization.k8s.io
+      kind: Role
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
+    - group: apps
+      kind: Deployment
+    - group: apps
+      kind: StatefulSet

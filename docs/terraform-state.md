@@ -80,6 +80,17 @@ terraform -chdir=infra/terraform plan -lock-timeout=30s
 Examiner le plan avant toute exécution de `terraform apply`.
 
 Conserver `.terraform.lock.hcl` dans Git.
+
+Le lockfile doit couvrir les postes Windows et les runners Linux de la CI.
+Pour maintenir les empreintes officielles des deux plateformes, depuis la racine :
+
+```powershell
+terraform '-chdir=infra/terraform' providers lock '-platform=windows_amd64' '-platform=linux_amd64'
+```
+
+Versionner le lockfile obtenu. La CI conserve `init -lockfile=readonly` pour
+verifier les paquets contre ces empreintes sans modifier le fichier.
+
 Ne jamais publier le dossier `.terraform/`, les états Terraform,
 les plans ou les fichiers contenant des secrets.
 
