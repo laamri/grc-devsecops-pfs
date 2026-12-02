@@ -48,3 +48,6 @@ crash.*.log
 *.key
 
 /reports/
+
+# Outils locaux verifies (binaires, jamais versions dans Git)
+/.tools/

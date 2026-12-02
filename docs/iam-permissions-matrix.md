@@ -1,25 +1,49 @@
-# US03 — Matrice des Permissions IAM (Principe du Moindre Privilège)
+# US03 / US04 — Matrice des permissions IAM
 
-## 1. Contexte et Objectif
+Configuration préparée le 29 novembre 2026. Les noms réels commencent par
+`grc-devsecops-pfs-` ; les anciens exemples `safeops-*` ne correspondent pas au code.
+Les rôles décrits ici ne sont pas encore créés par cette livraison.
 
-Dans le cadre de l'US02, le profil de test utilisait `AccountFullAccessRole`. L'objectif de cette matrice est de remplacer cet accès étendu par **trois identités IAM dédiées et cloisonnées** pour l'équipe (Oussama, Sayf, L7sen), le cluster et le pipeline CI/CD.
+| Rôle | Confiance | Permissions / usage |
+|---|---|---|
+| `grc-devsecops-pfs-terraform-role` | Compte projet avec condition `aws:PrincipalArn` égale aux rôles explicites de `terraform_trusted_role_arns` | Réseau tagué Project, rôles IAM préfixés projet, EKS du projet, logs EKS, clé KMS taguée et état S3 |
+| `grc-devsecops-pfs-eks-cluster-role` | Service `eks.amazonaws.com` | `AmazonEKSClusterPolicy`, control plane |
+| `grc-devsecops-pfs-eks-node-role` | Service `ec2.amazonaws.com` | `AmazonEKSWorkerNodePolicy` et `AmazonEC2ContainerRegistryPullOnly`, sans CNI |
+| `grc-devsecops-pfs-eks-cni-role` | OIDC du cluster, audience STS et subject exact `system:serviceaccount:kube-system:aws-node` | `AmazonEKS_CNI_Policy`, via IRSA sur l'add-on VPC CNI |
+| Rôles de `eks_admin_role_arns` | Confiance gérée hors de ce dépôt | Access Entry STANDARD et `AmazonEKSClusterAdminPolicy` à portée cluster pour chaque ARN fourni |
+| `grc-devsecops-pfs-ci-role` | Fournisseur GitHub OIDC existant, audience STS, subject exact du dépôt et de `develop` | Lecture/publication sur `pfs-backend` et `pfs-frontend` uniquement ; token ECR sur `*` |
+| `grc-devsecops-pfs-cluster-role` et son instance profile | Service EC2 | Rôle historique US03, conservé pour compatibilité ; aucun consommateur trouvé dans ce dépôt, non utilisé par EKS |
 
----
+Le subject GitHub provient de la configuration documentée dans la CI :
+`repo:laamri@122491199/grc-devsecops-pfs@1447407909:ref:refs/heads/develop`.
+Le fournisseur OIDC existant est lu, sans être recréé ou importé. La variable GitHub
+`AWS_ECR_PUBLISH_ROLE_ARN` n'a pas été modifiée ; le changement éventuel vers le
+nouveau rôle demande d'abord sa création et un test de publication.
 
-## 2. Matrice des Identités et Permissions
+Les actions réseau sont explicites. Les créations exigent le tag Project, les
+mutations le tag existant, et les tags initiaux sont limités aux opérations de
+création autorisées. Les lectures EC2 restent globales. Les permissions EKS ciblent
+les ARN cluster/nodegroup/addon/access-entry du projet. `iam:PassRole` cible les
+trois rôles EKS et seulement les services EKS/EC2.
 
-| Identité / Rôle IAM | Entité Autorisée à Assumer le Rôle | Périmètre d'Actions Autorisées (Allow) | Actions Explicitement Interdites / Hors Périmètre (Deny par défaut) |
-| :--- | :--- | :--- | :--- |
-| **`safeops-terraform-role`** | Membres de l'équipe DevSecOps (Oussama, Sayf, L7sen) via SSO / `aws login` | • **Réseau (`ec2:*`) :** Création/modification/suppression uniquement des VPC, Subnets, IGW, NAT, Route Tables et Security Groups du projet.<br>• **IAM (`iam:*`) :** Gestion des rôles et politiques préfixés par `safeops-*`.<br>• **État Terraform (`s3:*`) :** Lecture/écriture/verrouillage sur `arn:aws:s3:::pfs-tfstate-132415609490-eu-north-1/*`. | • Modification de la facturation AWS (`aws-portal:*`).<br>• Suppression du compte ou modification des politiques racines.<br>• Accès aux données applicatives de production. |
-| **`safeops-cluster-role`** | Nœuds de calcul du cluster (EC2 / EKS Worker Nodes) | • **Registre Conteneurs (`ecr:*`) :** `GetAuthorizationToken`, `BatchCheckLayerAvailability`, `GetDownloadUrlForLayer`, `BatchGetImage` (lecture seule).<br>• **Réseau (`ec2:*`) :** `CreateNetworkInterface`, `AttachNetworkInterface`, `DescribeInstances` (pour le CNI du cluster).<br>• **Logs (`logs:*`) :** `CreateLogGroup`, `CreateLogStream`, `PutLogEvents` vers CloudWatch. | • Aucune écriture/suppression d'images dans ECR.<br>• Aucune modification des Security Groups ou Subnets.<br>• Aucune gestion IAM (`iam:*`). |
-| **`safeops-ci-role`** | Pipeline CI/CD (GitHub Actions via OIDC ou utilisateur dédié) | • **Build & Push ECR :** `ecr:GetAuthorizationToken`, `ecr:BatchCheckLayerAvailability`, `ecr:InitiateLayerUpload`, `ecr:UploadLayerPart`, `ecr:CompleteLayerUpload`, `ecr:PutImage` (uniquement sur les dépôts `safeops-*`).<br>• **Déploiement :** Lecture des métadonnées du cluster pour déclencher la mise à jour des conteneurs. | • **Aucune action réseau :** Interdiction totale de créer ou supprimer des VPC, Subnets ou Security Groups (`ec2:DeleteSubnet`, `ec2:CreateVpc` -> `AccessDenied`).<br>• **Aucune action IAM :** Interdiction de créer/modifier des rôles.<br>• **Aucun accès S3 tfstate :** Interdiction de lire ou supprimer l'état Terraform. |
+L'état est limité à `dev/terraform.tfstate` et à son fichier `.tflock` ; seule la
+suppression du verrou est autorisée, pas celle du state. `ecr:GetAuthorizationToken`,
+les catalogues EKS et certaines lectures AWS nécessitent `Resource="*"`.
+Le rôle worker utilise encore la politique AWS PullOnly, dont le périmètre ECR
+est plus large que les deux dépôts applicatifs.
 
----
+Le rôle Terraform reste privilégié : il gère des politiques IAM, y compris les
+siennes. Il ne constitue pas une frontière contre l'élévation de privilèges.
+Une permissions boundary/SCP et un rôle de bootstrap séparé restent à définir
+pour une séparation forte. Le rôle est créé par la configuration, mais le provider
+et le backend ne l'assument pas automatiquement. Le premier déploiement nécessite
+une identité de bootstrap autorisée ; les essais suivants devront utiliser un
+profil qui assume réellement ce rôle.
 
-## 3. Procédure de Vérification (Critère d'Acceptation #4)
+Ne pas effectuer un test de refus par une commande destructive réelle.
+Utiliser IAM Policy Simulator / `simulate-principal-policy` pour les refus IAM,
+puis tester les accès Kubernetes avec une identité distincte non autorisée.
+Access Analyzer valide la structure des politiques, sans prouver les permissions
+effectives, les SCP, les boundaries ou le bon fonctionnement d'un apply.
 
-Pour valider que le moindre privilège est effectif avant la clôture de l'US03 :
-1. S'authentifier avec les identifiants de l'identité **`safeops-ci-role`**.
-2. Tenter une action réseau hors périmètre, par exemple :
-   ```powershell
-   aws ec2 delete-subnet --subnet-id <SUBNET_ID> --region eu-north-1
+Voir [la procédure et les preuves US04](eks-provisioning.md).

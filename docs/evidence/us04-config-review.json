@@ -1,0 +1,137 @@
+{
+  "user_story": "US04 / SCRUM-22",
+  "review_date": "2026-11-29",
+  "timezone": "Africa/Casablanca",
+  "branch": "srum-22",
+  "deployment_performed": false,
+  "destroy_performed": false,
+  "aws_account": "132415609490",
+  "aws_region": "eu-north-1",
+  "inventory": {
+    "terraform_managed_resources": 0,
+    "eks_clusters_in_region": [],
+    "vpcs_with_project_tag": [],
+    "roles_with_project_prefix": [],
+    "regional_resources_with_project_tag": [],
+    "existing_dependencies": [
+      "GitHub OIDC provider",
+      "pfs-backend and pfs-frontend ECR repositories",
+      "S3 Terraform backend"
+    ],
+    "limitation": "Does not prove absence of untagged resources."
+  },
+  "tools": {
+    "terraform": "1.15.8",
+    "aws_provider": "6.69.1",
+    "aws_cli": "2.40.2",
+    "trivy": "0.76.2"
+  },
+  "selected_kubernetes": {
+    "version": "1.37",
+    "regional_status": "STANDARD_SUPPORT",
+    "end_of_standard_support": "2027-12-01",
+    "verified_using": "aws eks describe-cluster-versions --profile pfs-dev --region eu-north-1"
+  },
+  "validation": {
+    "terraform_init": "passed",
+    "terraform_fmt_recursive": "passed",
+    "terraform_validate": "passed",
+    "terraform_tests": {
+      "passed": 12,
+      "failed": 0,
+      "provider": "mocked",
+      "real_cluster_tested": false
+    },
+    "git_diff_check": "passed"
+  },
+  "review_plan": {
+    "create": 54,
+    "update": 0,
+    "delete": 0,
+    "create_by_module": {
+      "module.eks": 29,
+      "module.iam": 8,
+      "module.network": 17
+    },
+    "profile": "pfs-dev",
+    "temporary_admin_role": "arn:aws:iam::132415609490:role/managed/AccountFullAccessRole",
+    "limitation": "Review-only input, not a default administrator. Definitive administrator/trust roles still required."
+  },
+  "trivy": {
+    "severity": [
+      "HIGH",
+      "CRITICAL"
+    ],
+    "initial_findings": 7,
+    "after_remediation_before_exceptions": 2,
+    "final_unsuppressed_findings": 0,
+    "exit_code": 0,
+    "exceptions": [
+      {
+        "rule": "AWS-0104",
+        "resource": "module.eks.aws_vpc_security_group_egress_rule.nodes_https",
+        "expires": "2027-01-31",
+        "reason": "Outbound TCP 443 via NAT, with unrestricted HTTPS destinations. Replace with endpoints/egress proxy before production."
+      },
+      {
+        "rule": "AWS-0104",
+        "resource": "module.network.aws_security_group.cluster",
+        "expires": "2027-01-31",
+        "reason": "Outbound TCP 443 via NAT, with unrestricted HTTPS destinations. Replace with endpoints/egress proxy before production."
+      }
+    ],
+    "limitation": "Source scan with unresolved administrator/trust inputs, not a deployed-resource audit."
+  },
+  "iam_access_analyzer": {
+    "policy_type": "IDENTITY_POLICY",
+    "findings_by_report": {
+      "iam-terraform_policy-validation.json": 0,
+      "iam-eks-validation.json": 0,
+      "iam-ci_policy-validation.json": 0,
+      "iam-cluster_policy-validation.json": 0
+    },
+    "limitation": "Static policy validation, not effective-permissions testing."
+  },
+  "iam_policy_simulator": {
+    "status": "not_completed",
+    "reason": "Initial CLI request format rejected; corrected read-only request produced no result and was interrupted. No allow/deny result claimed."
+  },
+  "acceptance_criteria": {
+    "AC1_terraform_apply": "not_tested",
+    "AC2_nodes_ready": "not_tested",
+    "AC3_restricted_administration": "configuration_prepared_runtime_test_pending",
+    "AC4_destroy_and_redeploy": "not_tested"
+  },
+  "remaining_inputs": [
+    "eks_admin_role_arns",
+    "terraform_trusted_role_arns",
+    "Private VPC administration route or public administrator CIDRs"
+  ],
+  "source_sha256": {
+    ".github/workflows/ci.yml": "aab2bc95a84b1f0d843b6e833285a40dc9a01630c1f5196dbbe6ce177bd27020",
+    "infra/terraform/.terraform.lock.hcl": "732aeef4ec10b45d93a8f43ffa02e1441bcb1d620ae5c179abfd9b70d533f786",
+    "infra/terraform/backend.tf": "0d40bcd309dd9b59b8e98a19a7340fb842b2f4af0943cc444ea2b1eb91a11405",
+    "infra/terraform/main.tf": "a5773217a8989d1c82d1f35905517ca0fd73370485adad8fb119fbf43642ff07",
+    "infra/terraform/modules/eks/addons.tf": "4fc87904cd595694a98ea850896440c41d11d9c3868205b35ffc2aaeade82fa3",
+    "infra/terraform/modules/eks/main.tf": "68474b3ba5980e1f2f62830478ce481e67d703671dac791b3cbe8020366d8c9c",
+    "infra/terraform/modules/eks/outputs.tf": "c52041b9127342deeeb4fd4b1bde3f58f046dcaf9c832602fb5544b464c8dd28",
+    "infra/terraform/modules/eks/security.tf": "172a1a0e7b9d2edc6909654716eaece3332eec757d884ca8d842db74ff86bc3e",
+    "infra/terraform/modules/eks/variables.tf": "27b5195b9babcc1a53766ecb7aa981a30e702ce2f497cfd735f2700cf087e391",
+    "infra/terraform/modules/iam/eks.tf": "1b1e42a454019f395bfd68dcc9686775ad154f064112dd3fd1e45ec174b80a48",
+    "infra/terraform/modules/iam/main.tf": "2ede54206b237d3eaac426a9f0f468bc0abe6be058c68572180e07b8eee4ec36",
+    "infra/terraform/modules/iam/outputs.tf": "831fb9484f4573dc0352f816a1d93429cdadec1ca9c1aa43b6b74048fcf4ea63",
+    "infra/terraform/modules/iam/variables.tf": "f86d872ab8f1205b50ffbc3d0d4eb7a3395ad1b082d94e2986a113844ec75e47",
+    "infra/terraform/modules/network/main.tf": "d51814973ad4c59f7407b0dcd4a279767b5fa7fe31bcb69bfdde754c41346b5e",
+    "infra/terraform/modules/network/outputs.tf": "f840d7439abfd1b5eb53665e8799c4cbf7ba78fc94c3f4f7db99600646dd089c",
+    "infra/terraform/modules/network/variables.tf": "7a694924a7ce6696f9c242cc4e0192dcf40126ab62facb0f596172835d0cff4e",
+    "infra/terraform/outputs.tf": "55655f0b9ffcbfc69ed88a2212c71b79365057bf32aba2dab7bc10dd9eb4c1af",
+    "infra/terraform/providers.tf": "45381a4339a9774621dd8608a35ed5653ff81aadb03295f9907ca7c83ef12af7",
+    "infra/terraform/terraform.tfvars.example": "d1b7bc500d757dc649eab67def668803937e07a4a3cb0ff4bf617a233b78428d",
+    "infra/terraform/tests/eks.tftest.hcl": "6447fe91bc5a92cc3e22d07195dbe04d5518ed1b4b8a6e548f181f43db68034d",
+    "infra/terraform/tests/iam.tftest.hcl": "8a99190c05bb719f8d2203b99c277d234ae59bf0cbab21cea8d260341f994608",
+    "infra/terraform/tests/network.tftest.hcl": "9f4254f2eb734f8a7b634315503663bf0aac5366b88d1147c0b5292c1eea1be5",
+    "infra/terraform/variables.tf": "1e4a41dcc5d19541c06a53c365b9ac816753e8ee2572b54c7d55532e0d7cfa8a",
+    "infra/terraform/versions.tf": "b5914df670832c334f9f665a30fb909e6d623c1cef2b329ea4f5839b1ef45dc0"
+  },
+  "detailed_local_reports": "reports/us04 (gitignored)"
+}

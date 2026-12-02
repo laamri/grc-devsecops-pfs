@@ -10,6 +10,24 @@ permissions:
   contents: read
 
 jobs:
+  terraform-checks:
+    name: Terraform validation and security guardrails
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.15.8
+      - run: terraform init -backend=false -input=false -lockfile=readonly
+      - run: terraform fmt -check -recursive
+      - run: terraform validate
+      - run: terraform test -no-color
+
   kubernetes-manifests:
     name: Kubernetes manifests US17
     runs-on: ubuntu-latest
@@ -340,8 +358,9 @@ jobs:
       ECR_REGISTRY: 132415609490.dkr.ecr.eu-north-1.amazonaws.com
       AWS_PAGER: ''
     steps:
-      # Set this repository variable to the verified ARN of safeops-ci-role
-      # (planned in docs/iam-permissions-matrix.md). Its ECR scope must cover pfs-*.
+      # Set this repository variable to the verified publisher role ARN.
+      # Terraform proposes grc-devsecops-pfs-ci-role; see docs/iam-permissions-matrix.md.
+      # Its ECR scope must cover the two repositories below.
       # AWS setup (not performed by this workflow):
       # - IAM OIDC provider https://token.actions.githubusercontent.com,
       #   audience sts.amazonaws.com, in account 132415609490.

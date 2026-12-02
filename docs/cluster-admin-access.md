@@ -1,6 +1,10 @@
 
 # Audit des accès administrateur Kubernetes — SCRUM-32
 
+> Ces résultats concernent Minikube uniquement. La préparation des accès AWS/EKS
+> de SCRUM-22 est décrite dans [le guide EKS](eks-provisioning.md) ; les tests réels
+> EKS restent à exécuter après déploiement.
+
 ## 1. Informations générales
 
 | Élément | Description |

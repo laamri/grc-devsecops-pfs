@@ -26,12 +26,13 @@ resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.main.id
   cidr_block              = var.public_subnet_cidrs[count.index]
   availability_zone       = var.availability_zones[count.index]
-  map_public_ip_on_launch = true
+  map_public_ip_on_launch = false
 
   tags = {
-    Name    = "${var.project_name}-public-${var.availability_zones[count.index]}"
-    Tier    = "public"
-    Project = var.project_name
+    Name                     = "${var.project_name}-public-${var.availability_zones[count.index]}"
+    Tier                     = "public"
+    Project                  = var.project_name
+    "kubernetes.io/role/elb" = "1"
   }
 }
 
@@ -43,9 +44,10 @@ resource "aws_subnet" "private" {
   availability_zone = var.availability_zones[count.index]
 
   tags = {
-    Name    = "${var.project_name}-private-${var.availability_zones[count.index]}"
-    Tier    = "private"
-    Project = var.project_name
+    Name                              = "${var.project_name}-private-${var.availability_zones[count.index]}"
+    Tier                              = "private"
+    Project                           = var.project_name
+    "kubernetes.io/role/internal-elb" = "1"
   }
 }
 
@@ -134,14 +136,6 @@ resource "aws_security_group" "alb" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  egress {
-    description = "Trafic sortant vers le cluster"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
   tags = {
     Name    = "${var.project_name}-sg-alb"
     Project = var.project_name
@@ -149,6 +143,9 @@ resource "aws_security_group" "alb" {
 }
 
 # 8. Security Group Cluster (Sous-réseau privé : ports 8001 et 8002 depuis ALB uniquement)
+# Exception temporaire limitee a la sortie TCP 443 via NAT des services historiques.
+# Les autres sorties sont DNS VPC et TCP 8001-8002 self ; voir docs/eks-provisioning.md.
+# trivy:ignore:AWS-0104:exp:2027-01-31
 resource "aws_security_group" "cluster" {
   name        = "${var.project_name}-sg-cluster"
   description = "Acces restreint aux microservices auth (8001) et task (8002)"
@@ -179,15 +176,49 @@ resource "aws_security_group" "cluster" {
   }
 
   egress {
-    description = "Sortie Internet via NAT Gateway (ECR, mises a jour)"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
+    description = "HTTPS via NAT Gateway (ECR, mises a jour)"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    description = "DNS TCP du VPC"
+    from_port   = 53
+    to_port     = 53
+    protocol    = "tcp"
+    cidr_blocks = ["${cidrhost(var.vpc_cidr, 2)}/32"]
+  }
+
+  egress {
+    description = "DNS UDP du VPC"
+    from_port   = 53
+    to_port     = 53
+    protocol    = "udp"
+    cidr_blocks = ["${cidrhost(var.vpc_cidr, 2)}/32"]
+  }
+
+  egress {
+    description = "Communications entre microservices historiques"
+    from_port   = 8001
+    to_port     = 8002
+    protocol    = "tcp"
+    self        = true
   }
 
   tags = {
     Name    = "${var.project_name}-sg-cluster"
     Project = var.project_name
   }
+}
+
+# Regle separee pour eviter une dependance circulaire entre les deux SG.
+resource "aws_vpc_security_group_egress_rule" "alb_to_services" {
+  security_group_id            = aws_security_group.alb.id
+  referenced_security_group_id = aws_security_group.cluster.id
+  ip_protocol                  = "tcp"
+  from_port                    = 8001
+  to_port                      = 8002
+  description                  = "ALB vers les ports des microservices historiques"
 }

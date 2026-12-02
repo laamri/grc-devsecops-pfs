@@ -1,0 +1,89 @@
+{
+  "review_date": "2026-12-01",
+  "timezone": "Africa/Casablanca",
+  "user_story": "US04 / SCRUM-22",
+  "decision": {
+    "id": "US04-WIN-01",
+    "source": "User selected kubectl administration from Windows without VPN",
+    "scope": "PFS development",
+    "public_api": true,
+    "private_api": true,
+    "allowed_ipv4_host_count": 1,
+    "all_allowed_cidrs_are_32": true,
+    "configured_ip_matches_current_aws_checkip": true,
+    "authentication_mode": "API",
+    "implicit_creator_admin": false,
+    "public_api_exception_expiry": "2026-12-31"
+  },
+  "validation": {
+    "terraform_init": "passed",
+    "terraform_fmt_check": "passed",
+    "terraform_validate": "passed",
+    "mocked_tests": {
+      "passed": 16,
+      "failed": 0
+    },
+    "source_trivy_high_critical_unsuppressed": 0,
+    "plan_trivy_high_critical_unsuppressed": 0,
+    "git_diff_check": "passed"
+  },
+  "plan": {
+    "file": "infra/terraform/us04-windows.tfplan",
+    "create": 54,
+    "update": 0,
+    "delete": 0,
+    "profile": "pfs-dev",
+    "apply_performed": false
+  },
+  "exceptions": [
+    {
+      "rule": "AWS-0040",
+      "resource": "module.eks.aws_eks_cluster.main",
+      "expires": "2026-12-31"
+    },
+    {
+      "rule": "AWS-0041",
+      "resource": "module.eks.aws_eks_cluster.main",
+      "expires": "2026-12-31"
+    },
+    {
+      "rule": "AWS-0104",
+      "resource": "module.eks.aws_vpc_security_group_egress_rule.nodes_https",
+      "expires": "2027-01-31"
+    },
+    {
+      "rule": "AWS-0104",
+      "resource": "module.network.aws_security_group.cluster",
+      "expires": "2027-01-31"
+    }
+  ],
+  "kubectl": {
+    "previous_default_client": "v1.34.1",
+    "project_client": "v1.37.3",
+    "project_binary": ".tools/kubectl/kubectl.exe",
+    "sha256": "98ee2ce86421b2e2ff24b4d3c081883487694371b8ca2e40e125f413677a5337",
+    "download_url": "https://dl.k8s.io/release/v1.37.3/bin/windows/amd64/kubectl.exe",
+    "checksum_url": "https://dl.k8s.io/release/v1.37.3/bin/windows/amd64/kubectl.exe.sha256",
+    "checksum_verified": true,
+    "client_version_execution": "passed",
+    "system_path_changed": false,
+    "docker_binary_replaced": false
+  },
+  "limitations": [
+    "No AWS deployment or runtime kubectl test performed.",
+    "Public API remains exposed to the allowed IPv4 hosts; successful scan relies on documented temporary exceptions.",
+    "Current administrator is AccountFullAccessRole; a dedicated role remains to be defined and tested.",
+    "Local tfvars and saved plans are not committed; changing tfvars requires a fresh plan and apply before a deployed cluster changes.",
+    "Tests use mocked AWS providers and do not prove real node readiness or authorization."
+  ],
+  "source_sha256": {
+    ".gitignore": "2bd7a098692d54878923b6ab8708acf06153de65943cbca2fe54e38ea334453d",
+    "infra/terraform/modules/eks/main.tf": "2ddd27878cc11c20c605c4e5fbeefa479a0b41e531ed24075d71920ee416c924",
+    "infra/terraform/modules/eks/variables.tf": "931e4a94e63d720d14903eb0db1921d245ed05d87779fbfc2d8b14b5a7f6ab78",
+    "infra/terraform/variables.tf": "61efe12401076ec2f61f30a54d331387c2a9ac2f44ca81e425e71864d7cf0607",
+    "infra/terraform/tests/eks.tftest.hcl": "6082135a108119ca7661f8b743b6a1ff8a9958a167498623c5e4b0c2196f7ecd",
+    "infra/terraform/terraform.tfvars.example": "5ba6607393f4463c0f4fe757b6bce1d0fa4d2bb21e19cbb305ea3f37fca3e640",
+    "docs/eks-provisioning.md": "015a105fc3b335ee79e9f995828661b96c506d811ca7faa9a0737928a5caf582",
+    "docs/network-flow-matrix.md": "e6ea1ee12dc0e300a52ea24d10ebf30f97d0a1ebbbf8c11184bd170dabe650d5"
+  }
+}

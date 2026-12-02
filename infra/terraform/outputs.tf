@@ -15,10 +15,33 @@ output "private_subnet_ids" {
 
 output "nat_public_ip" {
   description = "IP publique du NAT Gateway"
-  value       = module.network.alb_security_group_id
+  value       = module.network.nat_public_ip
 }
 
 output "ci_role_arn" {
   description = "ARN du rôle CI/CD"
   value       = module.iam.ci_role_arn
+}
+
+output "eks_cluster_name" {
+  description = "Nom du cluster EKS créé"
+  value       = module.eks.cluster_name
+}
+
+output "eks_cluster_endpoint" {
+  description = "Endpoint de l'API Kubernetes"
+  value       = module.eks.cluster_endpoint
+}
+
+output "eks_admin_role_arns" {
+  value       = module.eks.admin_role_arns
+  description = "Roles explicitement autorises par EKS Access Entries"
+}
+
+output "eks_node_group_name" {
+  value = module.eks.node_group_name
+}
+
+output "terraform_role_arn" {
+  value = module.iam.terraform_role_arn
 }
