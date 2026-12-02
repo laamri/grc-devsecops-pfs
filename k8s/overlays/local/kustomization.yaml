@@ -8,7 +8,7 @@ images:
     newTag: scrum30-7e9f9de
   - name: 132415609490.dkr.ecr.eu-north-1.amazonaws.com/pfs-frontend
     newName: pfs-frontend
-    newTag: scrum36-b-f755995
+    newTag: scrum30-7e9f9de
 # Local smoke test: supply pfs-app-secrets separately, without AWS or TLS.
 patches:
   - target:
