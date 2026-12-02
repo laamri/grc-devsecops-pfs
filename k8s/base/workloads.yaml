@@ -146,6 +146,11 @@ metadata:
   name: frontend
 spec:
   replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: frontend
@@ -155,6 +160,7 @@ spec:
         app: frontend
     spec:
       serviceAccountName: frontend-sa
+      terminationGracePeriodSeconds: 45
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
@@ -188,6 +194,12 @@ spec:
       containers:
         - name: frontend
           image: 132415609490.dkr.ecr.eu-north-1.amazonaws.com/pfs-frontend:sha-150c07ba35cf
+          # Keep serving while EndpointSlice/kube-proxy remove this terminating Pod.
+          # The remaining 30s grace period is reserved for SIGTERM shutdown.
+          lifecycle:
+            preStop:
+              exec:
+                command: ["node", "-e", "setTimeout(() => {}, 15000)"]
           envFrom:
             - configMapRef:
                 name: frontend-config

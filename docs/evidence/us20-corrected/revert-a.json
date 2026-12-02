@@ -1,0 +1,307 @@
+{
+  "utc": "2026-12-02T16:02:32.824627+00:00",
+  "source": {
+    "path": "k8s/overlays/local",
+    "repoURL": "https://github.com/laamri/grc-devsecops-pfs.git",
+    "targetRevision": "feature/SCRUM-36-update-rollback"
+  },
+  "sync": {
+    "comparedTo": {
+      "destination": {
+        "namespace": "pfs",
+        "server": "https://kubernetes.default.svc"
+      },
+      "source": {
+        "path": "k8s/overlays/local",
+        "repoURL": "https://github.com/laamri/grc-devsecops-pfs.git",
+        "targetRevision": "feature/SCRUM-36-update-rollback"
+      }
+    },
+    "revision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+    "status": "Synced"
+  },
+  "health": {
+    "lastTransitionTime": "2026-12-02T16:02:01Z",
+    "status": "Healthy"
+  },
+  "conditions": [],
+  "operation": {
+    "phase": "Succeeded",
+    "startedAt": "2026-12-02T16:01:35Z",
+    "finishedAt": "2026-12-02T16:01:36Z",
+    "operation": {
+      "initiatedBy": {
+        "automated": true
+      },
+      "retry": {
+        "backoff": {
+          "duration": "5s",
+          "factor": 2,
+          "maxDuration": "1m"
+        },
+        "limit": 5
+      },
+      "sync": {
+        "revision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+        "source": {
+          "path": "k8s/overlays/local",
+          "repoURL": "https://github.com/laamri/grc-devsecops-pfs.git",
+          "targetRevision": "feature/SCRUM-36-update-rollback"
+        }
+      }
+    }
+  },
+  "deploymentRevision": "12",
+  "strategy": {
+    "rollingUpdate": {
+      "maxSurge": 1,
+      "maxUnavailable": 0
+    },
+    "type": "RollingUpdate"
+  },
+  "deploymentStatus": {
+    "availableReplicas": 2,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-29T02:12:09Z",
+        "lastUpdateTime": "2026-11-29T02:12:09Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      },
+      {
+        "lastTransitionTime": "2026-11-28T20:41:14Z",
+        "lastUpdateTime": "2026-12-02T16:02:01Z",
+        "message": "ReplicaSet \"frontend-8f8cb4968\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      }
+    ],
+    "observedGeneration": 14,
+    "readyReplicas": 2,
+    "replicas": 2,
+    "terminatingReplicas": 0,
+    "updatedReplicas": 2
+  },
+  "terminationGracePeriodSeconds": 45,
+  "lifecycle": {
+    "preStop": {
+      "exec": {
+        "command": [
+          "node",
+          "-e",
+          "setTimeout(() => {}, 15000)"
+        ]
+      }
+    }
+  },
+  "pods": [
+    {
+      "name": "frontend-8f8cb4968-6pfxl",
+      "ip": "10.244.0.31",
+      "containers": [
+        {
+          "allocatedResources": {
+            "cpu": "100m",
+            "memory": "256Mi"
+          },
+          "containerID": "containerd://46debb698b1eb1e6e4c095500f6955174db53257728845a90045e1a46beeb9ac",
+          "image": "docker.io/library/pfs-frontend:scrum30-7e9f9de",
+          "imageID": "docker.io/library/import-2026-11-29@sha256:3c5d95c09d0bce56732f3702e6e8c8a5bcc4605dbbece51bfce1ba889537ecae",
+          "lastState": {},
+          "name": "frontend",
+          "ready": true,
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-02T16:01:38Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 10001,
+              "supplementalGroups": [
+                10001
+              ],
+              "uid": 10001
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/app/.next",
+              "name": "next-runtime"
+            }
+          ]
+        }
+      ],
+      "initContainers": [
+        {
+          "allocatedResources": {
+            "cpu": "100m",
+            "memory": "128Mi"
+          },
+          "containerID": "containerd://875aa48548d0d7744e2919527c47f3b1c03b44220888542f855393f8b40afcd8",
+          "image": "docker.io/library/pfs-frontend:scrum30-7e9f9de",
+          "imageID": "docker.io/library/import-2026-11-29@sha256:3c5d95c09d0bce56732f3702e6e8c8a5bcc4605dbbece51bfce1ba889537ecae",
+          "lastState": {},
+          "name": "prepare-next-runtime",
+          "ready": true,
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": false,
+          "state": {
+            "terminated": {
+              "containerID": "containerd://875aa48548d0d7744e2919527c47f3b1c03b44220888542f855393f8b40afcd8",
+              "exitCode": 0,
+              "finishedAt": "2026-12-02T16:01:37Z",
+              "reason": "Completed",
+              "startedAt": "2026-12-02T16:01:37Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 10001,
+              "supplementalGroups": [
+                10001
+              ],
+              "uid": 10001
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/runtime",
+              "name": "next-runtime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "frontend-8f8cb4968-8bgrl",
+      "ip": "10.244.0.32",
+      "containers": [
+        {
+          "allocatedResources": {
+            "cpu": "100m",
+            "memory": "256Mi"
+          },
+          "containerID": "containerd://368865c9c3d2f10249176ab8a3266118133b169a3f8e9dbf3140a0d3307a559f",
+          "image": "docker.io/library/pfs-frontend:scrum30-7e9f9de",
+          "imageID": "docker.io/library/import-2026-11-29@sha256:3c5d95c09d0bce56732f3702e6e8c8a5bcc4605dbbece51bfce1ba889537ecae",
+          "lastState": {},
+          "name": "frontend",
+          "ready": true,
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-02T16:01:50Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 10001,
+              "supplementalGroups": [
+                10001
+              ],
+              "uid": 10001
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/app/.next",
+              "name": "next-runtime"
+            }
+          ]
+        }
+      ],
+      "initContainers": [
+        {
+          "allocatedResources": {
+            "cpu": "100m",
+            "memory": "128Mi"
+          },
+          "containerID": "containerd://16a5c863dab218ec03a9ffdc1e26e80d8297f765699afd90cd27acc85548d392",
+          "image": "docker.io/library/pfs-frontend:scrum30-7e9f9de",
+          "imageID": "docker.io/library/import-2026-11-29@sha256:3c5d95c09d0bce56732f3702e6e8c8a5bcc4605dbbece51bfce1ba889537ecae",
+          "lastState": {},
+          "name": "prepare-next-runtime",
+          "ready": true,
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": false,
+          "state": {
+            "terminated": {
+              "containerID": "containerd://16a5c863dab218ec03a9ffdc1e26e80d8297f765699afd90cd27acc85548d392",
+              "exitCode": 0,
+              "finishedAt": "2026-12-02T16:01:50Z",
+              "reason": "Completed",
+              "startedAt": "2026-12-02T16:01:50Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 10001,
+              "supplementalGroups": [
+                10001
+              ],
+              "uid": 10001
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/runtime",
+              "name": "next-runtime"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pvc": {
+    "uid": "00c3ff09-0c28-4f44-8a24-fabc95f77c2a",
+    "volume": "pvc-00c3ff09-0c28-4f44-8a24-fabc95f77c2a",
+    "phase": "Bound"
+  }
+}

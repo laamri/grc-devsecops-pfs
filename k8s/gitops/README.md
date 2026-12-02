@@ -7,7 +7,11 @@ recréer le Secret, le cluster ou le PVC MongoDB existants.
 
 Source surveillée : dépôt public
 `https://github.com/laamri/grc-devsecops-pfs.git`, branche
-`feature/SCRUM-31-gitops`, chemin `k8s/overlays/local`.
+`develop`, chemin `k8s/overlays/local`. La branche US18 supprimée est
+remplacée par `develop` pour le sprint (SCRUM-36). Les observations US18
+ci-dessous restent historiques. Voir `US20-update-rollback.md` pour le test US20.
+Le diagnostic des timeouts et la validation du correctif figurent dans
+`US20-timeout-analysis.md`.
 Aucun identifiant GitHub n'est nécessaire pour ce dépôt public.
 
 ## Installation après le premier push

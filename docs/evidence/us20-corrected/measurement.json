@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-12-02T15:53:47.945229+00:00",
+  "context": "kind-pfs-scrum30",
+  "sourcePod": "auth-service-6c89cd7ddd-g94x4",
+  "url": "http://frontend.pfs.svc.cluster.local:3000/",
+  "interval_seconds": 0.5,
+  "timeout_seconds": 2,
+  "traceConnect": false,
+  "networkEvents": true,
+  "cluster_sample_seconds": 2,
+  "externalIngressTested": false
+}

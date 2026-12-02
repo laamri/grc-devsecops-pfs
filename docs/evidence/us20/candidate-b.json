@@ -1,0 +1,2187 @@
+{
+  "utc": "2026-12-02T13:33:39.148239+00:00",
+  "application": {
+    "source": {
+      "path": "k8s/overlays/local",
+      "repoURL": "https://github.com/laamri/grc-devsecops-pfs.git",
+      "targetRevision": "feature/SCRUM-36-update-rollback"
+    },
+    "status": {
+      "controllerNamespace": "argocd",
+      "health": {
+        "lastTransitionTime": "2026-12-02T13:33:13Z",
+        "status": "Healthy"
+      },
+      "history": [
+        {
+          "deployStartedAt": "2026-12-01T14:19:32Z",
+          "deployedAt": "2026-12-01T14:19:33Z",
+          "id": 0,
+          "initiatedBy": {
+            "automated": true
+          },
+          "revision": "e87d854127759cbf45050bd80ee09d1812018cd2",
+          "source": {
+            "path": "k8s/overlays/local",
+            "repoURL": "https://github.com/laamri/grc-devsecops-pfs.git",
+            "targetRevision": "feature/SCRUM-31-gitops"
+          }
+        },
+        {
+          "deployStartedAt": "2026-12-01T14:29:54Z",
+          "deployedAt": "2026-12-01T14:29:54Z",
+          "id": 1,
+          "initiatedBy": {
+            "automated": true
+          },
+          "revision": "30d35e99f69b5ed44e333c1d264c79a00c2adc11",
+          "source": {
+            "path": "k8s/overlays/local",
+            "repoURL": "https://github.com/laamri/grc-devsecops-pfs.git",
+            "targetRevision": "feature/SCRUM-31-gitops"
+          }
+        },
+        {
+          "deployStartedAt": "2026-12-02T13:33:06Z",
+          "deployedAt": "2026-12-02T13:33:07Z",
+          "id": 2,
+          "initiatedBy": {
+            "automated": true
+          },
+          "revision": "dfa7f7161b03f69a6e0f1794a2551c68bc015707",
+          "source": {
+            "path": "k8s/overlays/local",
+            "repoURL": "https://github.com/laamri/grc-devsecops-pfs.git",
+            "targetRevision": "feature/SCRUM-36-update-rollback"
+          }
+        }
+      ],
+      "operationState": {
+        "finishedAt": "2026-12-02T13:33:07Z",
+        "message": "successfully synced (all tasks run)",
+        "operation": {
+          "initiatedBy": {
+            "automated": true
+          },
+          "retry": {
+            "backoff": {
+              "duration": "5s",
+              "factor": 2,
+              "maxDuration": "1m"
+            },
+            "limit": 5
+          },
+          "sync": {
+            "autoHealAttemptsCount": 1,
+            "resources": [
+              {
+                "group": "apps",
+                "kind": "Deployment",
+                "name": "frontend"
+              }
+            ],
+            "revision": "dfa7f7161b03f69a6e0f1794a2551c68bc015707",
+            "source": {
+              "path": "k8s/overlays/local",
+              "repoURL": "https://github.com/laamri/grc-devsecops-pfs.git",
+              "targetRevision": "feature/SCRUM-36-update-rollback"
+            }
+          }
+        },
+        "phase": "Succeeded",
+        "startedAt": "2026-12-02T13:33:07Z",
+        "syncResult": {
+          "resources": [
+            {
+              "group": "apps",
+              "hookPhase": "Running",
+              "images": [
+                "pfs-frontend:scrum36-b-f755995"
+              ],
+              "kind": "Deployment",
+              "message": "deployment.apps/frontend unchanged",
+              "name": "frontend",
+              "namespace": "pfs",
+              "status": "Synced",
+              "syncPhase": "Sync",
+              "version": "v1"
+            }
+          ],
+          "revision": "dfa7f7161b03f69a6e0f1794a2551c68bc015707",
+          "source": {
+            "path": "k8s/overlays/local",
+            "repoURL": "https://github.com/laamri/grc-devsecops-pfs.git",
+            "targetRevision": "feature/SCRUM-36-update-rollback"
+          }
+        }
+      },
+      "reconciledAt": "2026-12-02T13:33:07Z",
+      "resourceHealthSource": "appTree",
+      "resources": [
+        {
+          "kind": "ConfigMap",
+          "name": "auth-config",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "ConfigMap",
+          "name": "frontend-config",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "ConfigMap",
+          "name": "task-config",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "Namespace",
+          "name": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "Service",
+          "name": "auth-service",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "Service",
+          "name": "frontend",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "Service",
+          "name": "mongodb",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "Service",
+          "name": "task-service",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "ServiceAccount",
+          "name": "auth-sa",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "ServiceAccount",
+          "name": "cicd-sa",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "ServiceAccount",
+          "name": "default",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "ServiceAccount",
+          "name": "external-secrets-sa",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "ServiceAccount",
+          "name": "frontend-sa",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "ServiceAccount",
+          "name": "mongodb-sa",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "ServiceAccount",
+          "name": "pfs-app",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "ServiceAccount",
+          "name": "pod-reader-sa",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "kind": "ServiceAccount",
+          "name": "task-sa",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "group": "apps",
+          "kind": "Deployment",
+          "name": "auth-service",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "group": "apps",
+          "kind": "Deployment",
+          "name": "frontend",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "group": "apps",
+          "kind": "Deployment",
+          "name": "task-service",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "group": "apps",
+          "kind": "StatefulSet",
+          "name": "mongodb",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "group": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole",
+          "name": "pfs-developer",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "group": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole",
+          "name": "pfs-observer",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "group": "rbac.authorization.k8s.io",
+          "kind": "Role",
+          "name": "pfs-cicd-deployer",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "group": "rbac.authorization.k8s.io",
+          "kind": "Role",
+          "name": "pod-reader",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "group": "rbac.authorization.k8s.io",
+          "kind": "RoleBinding",
+          "name": "pfs-cicd-binding",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "group": "rbac.authorization.k8s.io",
+          "kind": "RoleBinding",
+          "name": "pfs-developers-binding",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "group": "rbac.authorization.k8s.io",
+          "kind": "RoleBinding",
+          "name": "pfs-observers-binding",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        },
+        {
+          "group": "rbac.authorization.k8s.io",
+          "kind": "RoleBinding",
+          "name": "pod-reader-binding",
+          "namespace": "pfs",
+          "status": "Synced",
+          "version": "v1"
+        }
+      ],
+      "sourceHydrator": {},
+      "sourceType": "Kustomize",
+      "summary": {},
+      "sync": {
+        "comparedTo": {
+          "destination": {
+            "namespace": "pfs",
+            "server": "https://kubernetes.default.svc"
+          },
+          "source": {
+            "path": "k8s/overlays/local",
+            "repoURL": "https://github.com/laamri/grc-devsecops-pfs.git",
+            "targetRevision": "feature/SCRUM-36-update-rollback"
+          }
+        },
+        "revision": "dfa7f7161b03f69a6e0f1794a2551c68bc015707",
+        "status": "Synced"
+      }
+    }
+  },
+  "deployment": {
+    "spec": {
+      "progressDeadlineSeconds": 600,
+      "replicas": 2,
+      "revisionHistoryLimit": 10,
+      "selector": {
+        "matchLabels": {
+          "app": "frontend"
+        }
+      },
+      "strategy": {
+        "rollingUpdate": {
+          "maxSurge": "25%",
+          "maxUnavailable": "25%"
+        },
+        "type": "RollingUpdate"
+      },
+      "template": {
+        "metadata": {
+          "annotations": {
+            "kubectl.kubernetes.io/restartedAt": "2026-11-29T02:11:50Z"
+          },
+          "labels": {
+            "app": "frontend"
+          }
+        },
+        "spec": {
+          "automountServiceAccountToken": false,
+          "containers": [
+            {
+              "envFrom": [
+                {
+                  "configMapRef": {
+                    "name": "frontend-config"
+                  }
+                }
+              ],
+              "image": "pfs-frontend:scrum36-b-f755995",
+              "imagePullPolicy": "IfNotPresent",
+              "livenessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/",
+                  "port": "http",
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 10,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "name": "frontend",
+              "ports": [
+                {
+                  "containerPort": 3000,
+                  "name": "http",
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/",
+                  "port": "http",
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 10,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "resources": {
+                "limits": {
+                  "cpu": "500m",
+                  "memory": "512Mi"
+                },
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "256Mi"
+                }
+              },
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "readOnlyRootFilesystem": true
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/app/.next",
+                  "name": "next-runtime"
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "initContainers": [
+            {
+              "command": [
+                "sh",
+                "-c",
+                "cp -R /app/.next/. /runtime/"
+              ],
+              "image": "pfs-frontend:scrum36-b-f755995",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "prepare-next-runtime",
+              "resources": {
+                "limits": {
+                  "cpu": "500m",
+                  "memory": "512Mi"
+                },
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "128Mi"
+                }
+              },
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "readOnlyRootFilesystem": true
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/runtime",
+                  "name": "next-runtime"
+                }
+              ]
+            }
+          ],
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {
+            "fsGroup": 10001,
+            "runAsGroup": 10001,
+            "runAsNonRoot": true,
+            "runAsUser": 10001,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          },
+          "serviceAccount": "frontend-sa",
+          "serviceAccountName": "frontend-sa",
+          "terminationGracePeriodSeconds": 30,
+          "volumes": [
+            {
+              "emptyDir": {},
+              "name": "next-runtime"
+            }
+          ]
+        }
+      }
+    },
+    "status": {
+      "availableReplicas": 2,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-11-29T02:12:09Z",
+          "lastUpdateTime": "2026-11-29T02:12:09Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        },
+        {
+          "lastTransitionTime": "2026-11-28T20:41:14Z",
+          "lastUpdateTime": "2026-12-02T13:33:13Z",
+          "message": "ReplicaSet \"frontend-f49f7c9fb\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        }
+      ],
+      "observedGeneration": 8,
+      "readyReplicas": 2,
+      "replicas": 2,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 2
+    },
+    "revision": "6"
+  },
+  "pods": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "kubectl.kubernetes.io/restartedAt": "2026-11-29T02:11:50Z"
+        },
+        "creationTimestamp": "2026-12-02T13:33:11Z",
+        "generateName": "frontend-f49f7c9fb-",
+        "generation": 1,
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "f49f7c9fb"
+        },
+        "name": "frontend-f49f7c9fb-rjjwj",
+        "namespace": "pfs",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "frontend-f49f7c9fb",
+            "uid": "64d58fe4-dd17-456c-b7c6-e2f3a0dc9f90"
+          }
+        ],
+        "resourceVersion": "30753",
+        "uid": "984cb5f8-136a-4761-9d5b-5f855b00057f"
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "frontend-config"
+                }
+              }
+            ],
+            "image": "pfs-frontend:scrum36-b-f755995",
+            "imagePullPolicy": "IfNotPresent",
+            "livenessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/",
+                "port": "http",
+                "scheme": "HTTP"
+              },
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "name": "frontend",
+            "ports": [
+              {
+                "containerPort": 3000,
+                "name": "http",
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/",
+                "port": "http",
+                "scheme": "HTTP"
+              },
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "readOnlyRootFilesystem": true
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/app/.next",
+                "name": "next-runtime"
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "initContainers": [
+          {
+            "command": [
+              "sh",
+              "-c",
+              "cp -R /app/.next/. /runtime/"
+            ],
+            "image": "pfs-frontend:scrum36-b-f755995",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "prepare-next-runtime",
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "readOnlyRootFilesystem": true
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/runtime",
+                "name": "next-runtime"
+              }
+            ]
+          }
+        ],
+        "nodeName": "pfs-scrum30-control-plane",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+          "fsGroup": 10001,
+          "runAsGroup": 10001,
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "serviceAccount": "frontend-sa",
+        "serviceAccountName": "frontend-sa",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "emptyDir": {},
+            "name": "next-runtime"
+          }
+        ]
+      },
+      "status": {
+        "allocatedResources": {
+          "cpu": "100m",
+          "memory": "256Mi"
+        },
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T13:33:11Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T13:33:12Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T13:33:13Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T13:33:13Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T13:33:11Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            },
+            "containerID": "containerd://12a46ac48263459210aa6155d3817b222d9619ecdcf869f72bd18c9914441a24",
+            "image": "docker.io/library/pfs-frontend:scrum36-b-f755995",
+            "imageID": "sha256:0db0e1cd0d6b737340b4af7014f426975a91bcc61a69ca72287408d76d916ed7",
+            "lastState": {},
+            "name": "frontend",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-02T13:33:12Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 10001,
+                "supplementalGroups": [
+                  10001
+                ],
+                "uid": 10001
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/app/.next",
+                "name": "next-runtime"
+              }
+            ]
+          }
+        ],
+        "hostIP": "172.18.0.2",
+        "hostIPs": [
+          {
+            "ip": "172.18.0.2"
+          }
+        ],
+        "initContainerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            },
+            "containerID": "containerd://52bfb1f0dba0ebef6b0a0d53e7db2c03eafbd4d6f283ec53d2ef27c43f39b3fc",
+            "image": "docker.io/library/pfs-frontend:scrum36-b-f755995",
+            "imageID": "sha256:0db0e1cd0d6b737340b4af7014f426975a91bcc61a69ca72287408d76d916ed7",
+            "lastState": {},
+            "name": "prepare-next-runtime",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "containerID": "containerd://52bfb1f0dba0ebef6b0a0d53e7db2c03eafbd4d6f283ec53d2ef27c43f39b3fc",
+                "exitCode": 0,
+                "finishedAt": "2026-12-02T13:33:11Z",
+                "reason": "Completed",
+                "startedAt": "2026-12-02T13:33:11Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 10001,
+                "supplementalGroups": [
+                  10001
+                ],
+                "uid": 10001
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/runtime",
+                "name": "next-runtime"
+              }
+            ]
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Running",
+        "podIP": "10.244.0.20",
+        "podIPs": [
+          {
+            "ip": "10.244.0.20"
+          }
+        ],
+        "qosClass": "Burstable",
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "512Mi"
+          },
+          "requests": {
+            "cpu": "79m",
+            "memory": "256Mi"
+          }
+        },
+        "startTime": "2026-12-02T13:33:11Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "kubectl.kubernetes.io/restartedAt": "2026-11-29T02:11:50Z"
+        },
+        "creationTimestamp": "2026-12-02T13:33:07Z",
+        "generateName": "frontend-f49f7c9fb-",
+        "generation": 1,
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "f49f7c9fb"
+        },
+        "name": "frontend-f49f7c9fb-rkqhw",
+        "namespace": "pfs",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "frontend-f49f7c9fb",
+            "uid": "64d58fe4-dd17-456c-b7c6-e2f3a0dc9f90"
+          }
+        ],
+        "resourceVersion": "30720",
+        "uid": "c864647d-031d-4378-9a2a-9e34241fa11a"
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "frontend-config"
+                }
+              }
+            ],
+            "image": "pfs-frontend:scrum36-b-f755995",
+            "imagePullPolicy": "IfNotPresent",
+            "livenessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/",
+                "port": "http",
+                "scheme": "HTTP"
+              },
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "name": "frontend",
+            "ports": [
+              {
+                "containerPort": 3000,
+                "name": "http",
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/",
+                "port": "http",
+                "scheme": "HTTP"
+              },
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "readOnlyRootFilesystem": true
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/app/.next",
+                "name": "next-runtime"
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "initContainers": [
+          {
+            "command": [
+              "sh",
+              "-c",
+              "cp -R /app/.next/. /runtime/"
+            ],
+            "image": "pfs-frontend:scrum36-b-f755995",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "prepare-next-runtime",
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "readOnlyRootFilesystem": true
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/runtime",
+                "name": "next-runtime"
+              }
+            ]
+          }
+        ],
+        "nodeName": "pfs-scrum30-control-plane",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+          "fsGroup": 10001,
+          "runAsGroup": 10001,
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "serviceAccount": "frontend-sa",
+        "serviceAccountName": "frontend-sa",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "emptyDir": {},
+            "name": "next-runtime"
+          }
+        ]
+      },
+      "status": {
+        "allocatedResources": {
+          "cpu": "100m",
+          "memory": "256Mi"
+        },
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T13:33:07Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T13:33:09Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T13:33:11Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T13:33:11Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-02T13:33:07Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            },
+            "containerID": "containerd://8aeb93f915525170bd69db9bfe78950c3fa8c5705a9f3f0076e7f481e938deed",
+            "image": "docker.io/library/pfs-frontend:scrum36-b-f755995",
+            "imageID": "sha256:0db0e1cd0d6b737340b4af7014f426975a91bcc61a69ca72287408d76d916ed7",
+            "lastState": {},
+            "name": "frontend",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-02T13:33:09Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 10001,
+                "supplementalGroups": [
+                  10001
+                ],
+                "uid": 10001
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/app/.next",
+                "name": "next-runtime"
+              }
+            ]
+          }
+        ],
+        "hostIP": "172.18.0.2",
+        "hostIPs": [
+          {
+            "ip": "172.18.0.2"
+          }
+        ],
+        "initContainerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            },
+            "containerID": "containerd://58ffc956f3b2d2ba8979fc611047a053e3c340c8c51ee2b14381691bc1bc45fd",
+            "image": "docker.io/library/pfs-frontend:scrum36-b-f755995",
+            "imageID": "sha256:0db0e1cd0d6b737340b4af7014f426975a91bcc61a69ca72287408d76d916ed7",
+            "lastState": {},
+            "name": "prepare-next-runtime",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "containerID": "containerd://58ffc956f3b2d2ba8979fc611047a053e3c340c8c51ee2b14381691bc1bc45fd",
+                "exitCode": 0,
+                "finishedAt": "2026-12-02T13:33:08Z",
+                "reason": "Completed",
+                "startedAt": "2026-12-02T13:33:08Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 10001,
+                "supplementalGroups": [
+                  10001
+                ],
+                "uid": 10001
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/runtime",
+                "name": "next-runtime"
+              }
+            ]
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Running",
+        "podIP": "10.244.0.19",
+        "podIPs": [
+          {
+            "ip": "10.244.0.19"
+          }
+        ],
+        "qosClass": "Burstable",
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "512Mi"
+          },
+          "requests": {
+            "cpu": "79m",
+            "memory": "256Mi"
+          }
+        },
+        "startTime": "2026-12-02T13:33:07Z"
+      }
+    }
+  ],
+  "replicasets": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "annotations": {
+          "argocd.argoproj.io/tracking-id": "pfs-test:apps/Deployment:pfs/frontend",
+          "deployment.kubernetes.io/desired-replicas": "2",
+          "deployment.kubernetes.io/max-replicas": "3",
+          "deployment.kubernetes.io/revision": "5",
+          "deployment.kubernetes.io/revision-history": "3",
+          "pfs.example.com/gitops-proof": "scrum31-us18-auto-sync-v1"
+        },
+        "creationTimestamp": "2026-11-29T02:11:57Z",
+        "generation": 5,
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "575759c968"
+        },
+        "name": "frontend-575759c968",
+        "namespace": "pfs",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Deployment",
+            "name": "frontend",
+            "uid": "7ea7ae42-7254-4f99-8659-ae694ab38bbf"
+          }
+        ],
+        "resourceVersion": "30751",
+        "uid": "ce1684c6-7f37-4c75-a69d-0ce165a2803e"
+      },
+      "spec": {
+        "replicas": 0,
+        "selector": {
+          "matchLabels": {
+            "app": "frontend",
+            "pod-template-hash": "575759c968"
+          }
+        },
+        "template": {
+          "metadata": {
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "2026-11-29T02:11:50Z"
+            },
+            "labels": {
+              "app": "frontend",
+              "pod-template-hash": "575759c968"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "envFrom": [
+                  {
+                    "configMapRef": {
+                      "name": "frontend-config"
+                    }
+                  }
+                ],
+                "image": "pfs-frontend:scrum30-7e9f9de",
+                "imagePullPolicy": "IfNotPresent",
+                "livenessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "name": "frontend",
+                "ports": [
+                  {
+                    "containerPort": 3000,
+                    "name": "http",
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/app/.next",
+                    "name": "next-runtime"
+                  }
+                ]
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "initContainers": [
+              {
+                "command": [
+                  "sh",
+                  "-c",
+                  "cp -R /app/.next/. /runtime/"
+                ],
+                "image": "pfs-frontend:scrum30-7e9f9de",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "prepare-next-runtime",
+                "resources": {
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/runtime",
+                    "name": "next-runtime"
+                  }
+                ]
+              }
+            ],
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {
+              "fsGroup": 10001,
+              "runAsGroup": 10001,
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "serviceAccount": "frontend-sa",
+            "serviceAccountName": "frontend-sa",
+            "terminationGracePeriodSeconds": 30,
+            "volumes": [
+              {
+                "emptyDir": {},
+                "name": "next-runtime"
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 5,
+        "replicas": 0,
+        "terminatingReplicas": 0
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "annotations": {
+          "deployment.kubernetes.io/desired-replicas": "2",
+          "deployment.kubernetes.io/max-replicas": "3",
+          "deployment.kubernetes.io/revision": "2"
+        },
+        "creationTimestamp": "2026-11-28T20:41:18Z",
+        "generation": 2,
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "596674f695"
+        },
+        "name": "frontend-596674f695",
+        "namespace": "pfs",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Deployment",
+            "name": "frontend",
+            "uid": "7ea7ae42-7254-4f99-8659-ae694ab38bbf"
+          }
+        ],
+        "resourceVersion": "1643",
+        "uid": "b6f37cf7-7579-497a-b847-96fa85aaa375"
+      },
+      "spec": {
+        "replicas": 0,
+        "selector": {
+          "matchLabels": {
+            "app": "frontend",
+            "pod-template-hash": "596674f695"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "frontend",
+              "pod-template-hash": "596674f695"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "envFrom": [
+                  {
+                    "configMapRef": {
+                      "name": "frontend-config"
+                    }
+                  }
+                ],
+                "image": "pfs-frontend:scrum30-7e9f9de",
+                "imagePullPolicy": "IfNotPresent",
+                "livenessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "name": "frontend",
+                "ports": [
+                  {
+                    "containerPort": 3000,
+                    "name": "http",
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/app/.next",
+                    "name": "next-runtime"
+                  }
+                ]
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "initContainers": [
+              {
+                "command": [
+                  "sh",
+                  "-c",
+                  "cp -R /app/.next/. /runtime/"
+                ],
+                "image": "pfs-frontend:scrum30-7e9f9de",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "prepare-next-runtime",
+                "resources": {
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/runtime",
+                    "name": "next-runtime"
+                  }
+                ]
+              }
+            ],
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {
+              "fsGroup": 10001,
+              "runAsGroup": 10001,
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "serviceAccount": "frontend-sa",
+            "serviceAccountName": "frontend-sa",
+            "terminationGracePeriodSeconds": 30,
+            "volumes": [
+              {
+                "emptyDir": {},
+                "name": "next-runtime"
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 2,
+        "replicas": 0,
+        "terminatingReplicas": 0
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "annotations": {
+          "deployment.kubernetes.io/desired-replicas": "2",
+          "deployment.kubernetes.io/max-replicas": "3",
+          "deployment.kubernetes.io/revision": "1"
+        },
+        "creationTimestamp": "2026-11-28T20:41:14Z",
+        "generation": 3,
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "79f875d7bf"
+        },
+        "name": "frontend-79f875d7bf",
+        "namespace": "pfs",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Deployment",
+            "name": "frontend",
+            "uid": "7ea7ae42-7254-4f99-8659-ae694ab38bbf"
+          }
+        ],
+        "resourceVersion": "1549",
+        "uid": "bced8939-79f9-4872-bd58-a5488eefc43e"
+      },
+      "spec": {
+        "replicas": 0,
+        "selector": {
+          "matchLabels": {
+            "app": "frontend",
+            "pod-template-hash": "79f875d7bf"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "frontend",
+              "pod-template-hash": "79f875d7bf"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "envFrom": [
+                  {
+                    "configMapRef": {
+                      "name": "frontend-config"
+                    }
+                  }
+                ],
+                "image": "132415609490.dkr.ecr.eu-north-1.amazonaws.com/pfs-frontend:sha-150c07ba35cf",
+                "imagePullPolicy": "IfNotPresent",
+                "livenessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "name": "frontend",
+                "ports": [
+                  {
+                    "containerPort": 3000,
+                    "name": "http",
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/app/.next",
+                    "name": "next-runtime"
+                  }
+                ]
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "initContainers": [
+              {
+                "command": [
+                  "sh",
+                  "-c",
+                  "cp -R /app/.next/. /runtime/"
+                ],
+                "image": "132415609490.dkr.ecr.eu-north-1.amazonaws.com/pfs-frontend:sha-150c07ba35cf",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "prepare-next-runtime",
+                "resources": {
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/runtime",
+                    "name": "next-runtime"
+                  }
+                ]
+              }
+            ],
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {
+              "fsGroup": 10001,
+              "runAsGroup": 10001,
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "serviceAccount": "frontend-sa",
+            "serviceAccountName": "frontend-sa",
+            "terminationGracePeriodSeconds": 30,
+            "volumes": [
+              {
+                "emptyDir": {},
+                "name": "next-runtime"
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 3,
+        "replicas": 0,
+        "terminatingReplicas": 0
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "annotations": {
+          "deployment.kubernetes.io/desired-replicas": "2",
+          "deployment.kubernetes.io/max-replicas": "3",
+          "deployment.kubernetes.io/revision": "4"
+        },
+        "creationTimestamp": "2026-11-29T16:41:10Z",
+        "generation": 2,
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "7fdd567db"
+        },
+        "name": "frontend-7fdd567db",
+        "namespace": "pfs",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Deployment",
+            "name": "frontend",
+            "uid": "7ea7ae42-7254-4f99-8659-ae694ab38bbf"
+          }
+        ],
+        "resourceVersion": "4257",
+        "uid": "3dfa5579-4cfd-4853-ae8c-d43f414b8c4b"
+      },
+      "spec": {
+        "replicas": 0,
+        "selector": {
+          "matchLabels": {
+            "app": "frontend",
+            "pod-template-hash": "7fdd567db"
+          }
+        },
+        "template": {
+          "metadata": {
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "2026-11-29T02:11:50Z"
+            },
+            "labels": {
+              "app": "frontend",
+              "pod-template-hash": "7fdd567db"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "envFrom": [
+                  {
+                    "configMapRef": {
+                      "name": "frontend-config"
+                    }
+                  }
+                ],
+                "image": "132415609490.dkr.ecr.eu-north-1.amazonaws.com/pfs-frontend:sha-150c07ba35cf",
+                "imagePullPolicy": "IfNotPresent",
+                "livenessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "name": "frontend",
+                "ports": [
+                  {
+                    "containerPort": 3000,
+                    "name": "http",
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/app/.next",
+                    "name": "next-runtime"
+                  }
+                ]
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "initContainers": [
+              {
+                "command": [
+                  "sh",
+                  "-c",
+                  "cp -R /app/.next/. /runtime/"
+                ],
+                "image": "132415609490.dkr.ecr.eu-north-1.amazonaws.com/pfs-frontend:sha-150c07ba35cf",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "prepare-next-runtime",
+                "resources": {
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/runtime",
+                    "name": "next-runtime"
+                  }
+                ]
+              }
+            ],
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {
+              "fsGroup": 10001,
+              "runAsGroup": 10001,
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "serviceAccount": "frontend-sa",
+            "serviceAccountName": "frontend-sa",
+            "terminationGracePeriodSeconds": 30,
+            "volumes": [
+              {
+                "emptyDir": {},
+                "name": "next-runtime"
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 2,
+        "replicas": 0,
+        "terminatingReplicas": 0
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "annotations": {
+          "argocd.argoproj.io/tracking-id": "pfs-test:apps/Deployment:pfs/frontend",
+          "deployment.kubernetes.io/desired-replicas": "2",
+          "deployment.kubernetes.io/max-replicas": "3",
+          "deployment.kubernetes.io/revision": "6",
+          "pfs.example.com/gitops-proof": "scrum31-us18-auto-sync-v1"
+        },
+        "creationTimestamp": "2026-12-02T13:33:07Z",
+        "generation": 2,
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "f49f7c9fb"
+        },
+        "name": "frontend-f49f7c9fb",
+        "namespace": "pfs",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Deployment",
+            "name": "frontend",
+            "uid": "7ea7ae42-7254-4f99-8659-ae694ab38bbf"
+          }
+        ],
+        "resourceVersion": "30733",
+        "uid": "64d58fe4-dd17-456c-b7c6-e2f3a0dc9f90"
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app": "frontend",
+            "pod-template-hash": "f49f7c9fb"
+          }
+        },
+        "template": {
+          "metadata": {
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "2026-11-29T02:11:50Z"
+            },
+            "labels": {
+              "app": "frontend",
+              "pod-template-hash": "f49f7c9fb"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "envFrom": [
+                  {
+                    "configMapRef": {
+                      "name": "frontend-config"
+                    }
+                  }
+                ],
+                "image": "pfs-frontend:scrum36-b-f755995",
+                "imagePullPolicy": "IfNotPresent",
+                "livenessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "name": "frontend",
+                "ports": [
+                  {
+                    "containerPort": 3000,
+                    "name": "http",
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/app/.next",
+                    "name": "next-runtime"
+                  }
+                ]
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "initContainers": [
+              {
+                "command": [
+                  "sh",
+                  "-c",
+                  "cp -R /app/.next/. /runtime/"
+                ],
+                "image": "pfs-frontend:scrum36-b-f755995",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "prepare-next-runtime",
+                "resources": {
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/runtime",
+                    "name": "next-runtime"
+                  }
+                ]
+              }
+            ],
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {
+              "fsGroup": 10001,
+              "runAsGroup": 10001,
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "serviceAccount": "frontend-sa",
+            "serviceAccountName": "frontend-sa",
+            "terminationGracePeriodSeconds": 30,
+            "volumes": [
+              {
+                "emptyDir": {},
+                "name": "next-runtime"
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "availableReplicas": 2,
+        "fullyLabeledReplicas": 2,
+        "observedGeneration": 2,
+        "readyReplicas": 2,
+        "replicas": 2,
+        "terminatingReplicas": 0
+      }
+    }
+  ],
+  "markerResponse": "200 SCRUM-36 candidate B: local rolling update and Git revert validation.\n\n"
+}

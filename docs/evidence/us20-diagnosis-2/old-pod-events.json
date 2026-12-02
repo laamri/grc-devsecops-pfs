@@ -1,0 +1,74 @@
+[
+  {
+    "reason": "Scheduled",
+    "message": "Successfully assigned pfs/frontend-575759c968-c7bh7 to pfs-scrum30-control-plane",
+    "eventTime": null,
+    "firstTimestamp": "2026-12-02T13:37:15Z",
+    "lastTimestamp": "2026-12-02T13:37:15Z",
+    "series": null
+  },
+  {
+    "reason": "Pulled",
+    "message": "Container image \"pfs-frontend:scrum30-7e9f9de\" already present on machine and can be accessed by the pod",
+    "eventTime": null,
+    "firstTimestamp": "2026-12-02T13:37:16Z",
+    "lastTimestamp": "2026-12-02T13:37:16Z",
+    "series": null
+  },
+  {
+    "reason": "Created",
+    "message": "Container created",
+    "eventTime": null,
+    "firstTimestamp": "2026-12-02T13:37:16Z",
+    "lastTimestamp": "2026-12-02T13:37:16Z",
+    "series": null
+  },
+  {
+    "reason": "Started",
+    "message": "Container started",
+    "eventTime": null,
+    "firstTimestamp": "2026-12-02T13:37:16Z",
+    "lastTimestamp": "2026-12-02T13:37:16Z",
+    "series": null
+  },
+  {
+    "reason": "Pulled",
+    "message": "Container image \"pfs-frontend:scrum30-7e9f9de\" already present on machine and can be accessed by the pod",
+    "eventTime": null,
+    "firstTimestamp": "2026-12-02T13:37:17Z",
+    "lastTimestamp": "2026-12-02T13:37:17Z",
+    "series": null
+  },
+  {
+    "reason": "Created",
+    "message": "Container created",
+    "eventTime": null,
+    "firstTimestamp": "2026-12-02T13:37:17Z",
+    "lastTimestamp": "2026-12-02T13:37:17Z",
+    "series": null
+  },
+  {
+    "reason": "Started",
+    "message": "Container started",
+    "eventTime": null,
+    "firstTimestamp": "2026-12-02T13:37:17Z",
+    "lastTimestamp": "2026-12-02T13:37:17Z",
+    "series": null
+  },
+  {
+    "reason": "Unhealthy",
+    "message": "Readiness probe failed: Get \"http://10.244.0.22:3000/\": dial tcp 10.244.0.22:3000: connect: connection refused",
+    "eventTime": null,
+    "firstTimestamp": "2026-12-02T13:37:17Z",
+    "lastTimestamp": "2026-12-02T13:37:17Z",
+    "series": null
+  },
+  {
+    "reason": "Killing",
+    "message": "Stopping container frontend",
+    "eventTime": null,
+    "firstTimestamp": "2026-12-02T15:41:56Z",
+    "lastTimestamp": "2026-12-02T15:41:56Z",
+    "series": null
+  }
+]
