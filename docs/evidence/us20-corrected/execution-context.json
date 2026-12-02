@@ -1,0 +1,24 @@
+{
+  "monitorSourceSha256NormalizedLF": "c33a39aca17fd49a44f80fd2678c1175db3880dec07910b0099c067027b5e107",
+  "command": "python k8s/tests/monitor-us20.py docs/evidence/us20-corrected --plain --network",
+  "images": [
+    {
+      "tag": "pfs-frontend:scrum30-7e9f9de",
+      "id": "sha256:f0b3baf81b8c9365e4358ae9afc236c8445c3337aba9f3ae837aeb169eb36117",
+      "repoDigests": [
+        "pfs-frontend@sha256:f0b3baf81b8c9365e4358ae9afc236c8445c3337aba9f3ae837aeb169eb36117"
+      ]
+    },
+    {
+      "tag": "pfs-frontend:scrum36-b-f755995",
+      "id": "sha256:cb3267c73d0f932c727a62628fcc3ae8400d3cc01734cfa632e3bc53744b28d9",
+      "repoDigests": [
+        "pfs-frontend@sha256:cb3267c73d0f932c727a62628fcc3ae8400d3cc01734cfa632e3bc53744b28d9"
+      ]
+    }
+  ],
+  "updateSha": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+  "revertSha": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+  "finalSource": "develop",
+  "context": "kind-pfs-scrum30"
+}

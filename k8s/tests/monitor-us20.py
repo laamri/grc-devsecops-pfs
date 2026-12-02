@@ -60,6 +60,21 @@ while True:
 interval = 0.1 if '--fast' in sys.argv else 0.5
 probe = probe.replace('0.5-(time.monotonic()-start)',
                       str(interval) + '-(time.monotonic()-start)')
+if '--plain' in sys.argv:
+    # Same urllib transport as the original US20 measurement, without port binding.
+    probe = '''import urllib.request,time,json,datetime
+while True:
+ start=time.monotonic(); row={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+ try:
+  req=urllib.request.Request('http://frontend.pfs.svc.cluster.local:3000/',headers={'Cache-Control':'no-cache','Connection':'close'})
+  with urllib.request.urlopen(req,timeout=2) as r:
+   body=r.read(); row.update(status=r.status,html=b'<html' in body)
+ except Exception as e: row.update(error=type(e).__name__+': '+str(e))
+ row['duration_ms']=round((time.monotonic()-start)*1000,2)
+ print(json.dumps(row),flush=True)
+ time.sleep(max(0,0.5-(time.monotonic()-start)))
+'''
+    interval = 0.5
 pods = get('pfs', 'pods', '-l', 'app=auth-service')['items']
 source = next(p['metadata']['name'] for p in pods
               if any(c['type'] == 'Ready' and c['status'] == 'True'
@@ -68,7 +83,7 @@ source = next(p['metadata']['name'] for p in pods
     'startedAt': now(), 'context': 'kind-pfs-scrum30', 'sourcePod': source,
     'url': 'http://frontend.pfs.svc.cluster.local:3000/',
     'interval_seconds': interval, 'timeout_seconds': 2,
-    'traceConnect': True, 'networkEvents': '--network' in sys.argv,
+    'traceConnect': '--plain' not in sys.argv, 'networkEvents': '--network' in sys.argv,
     'cluster_sample_seconds': 2, 'externalIngressTested': False}, indent=2))
 
 

@@ -1,0 +1,184 @@
+{
+  "captures": [
+    {
+      "capture": "us20",
+      "http": {
+        "first": "2026-12-02T13:29:29.441900+00:00",
+        "last": "2026-12-02T13:38:33.103797+00:00",
+        "samples": 1079,
+        "http200html": 1076,
+        "errors": [
+          {
+            "utc": "2026-12-02T13:33:14.003310+00:00",
+            "error": "URLError: <urlopen error timed out>",
+            "duration_ms": 2003.21
+          },
+          {
+            "utc": "2026-12-02T13:37:16.577132+00:00",
+            "error": "URLError: <urlopen error timed out>",
+            "duration_ms": 2002.68
+          },
+          {
+            "utc": "2026-12-02T13:37:18.579976+00:00",
+            "error": "URLError: <urlopen error timed out>",
+            "duration_ms": 2001.62
+          }
+        ],
+        "maxStartGapSeconds": 2.003495,
+        "maxDurationMs": 2003.21
+      },
+      "clusterReadErrors": []
+    },
+    {
+      "capture": "us20-diagnosis",
+      "http": {
+        "first": "2026-12-02T13:53:39.116389+00:00",
+        "last": "2026-12-02T14:17:32.771032+00:00",
+        "samples": 207,
+        "http200html": 206,
+        "errors": [
+          {
+            "utc": "2026-12-02T14:17:32.771032+00:00",
+            "error": "probe transport ended",
+            "returncode": 1
+          }
+        ],
+        "maxStartGapSeconds": 1331.119199,
+        "maxDurationMs": 25.73
+      },
+      "clusterReadErrors": [
+        {
+          "utc": "2026-12-02T14:17:36.489867+00:00",
+          "error": "Command '['kubectl', '--context', 'kind-pfs-scrum30', '--request-timeout=10s', '-n', 'pfs', 'get', 'pods', '-l', 'app=frontend', '-o', 'json']' timed out after -4911.016000000003 seconds"
+        }
+      ]
+    },
+    {
+      "capture": "us20-diagnosis-2",
+      "http": {
+        "first": "2026-12-02T15:41:19.288880+00:00",
+        "last": "2026-12-02T15:42:39.840573+00:00",
+        "samples": 159,
+        "http200html": 158,
+        "errors": [
+          {
+            "utc": "2026-12-02T15:41:57.300732+00:00",
+            "stage": "connect",
+            "dns_ms": 3.23,
+            "sourcePort": 36169,
+            "serviceIP": "10.96.84.21",
+            "error": "URLError: <urlopen error timed out>",
+            "duration_ms": 2006.27
+          }
+        ],
+        "maxStartGapSeconds": 2.006966,
+        "maxDurationMs": 2006.27
+      },
+      "clusterReadErrors": []
+    },
+    {
+      "capture": "us20-diagnosis-3",
+      "http": {
+        "first": "2026-12-02T15:42:41.183302+00:00",
+        "last": "2026-12-02T15:53:47.638451+00:00",
+        "samples": 6553,
+        "http200html": 6546,
+        "errors": [
+          {
+            "utc": "2026-12-02T15:43:09.044308+00:00",
+            "stage": "connect",
+            "dns_ms": 2.71,
+            "sourcePort": 36169,
+            "serviceIP": "10.96.84.21",
+            "error": "URLError: <urlopen error timed out>",
+            "duration_ms": 2005.44
+          },
+          {
+            "utc": "2026-12-02T15:45:12.094771+00:00",
+            "stage": "connect",
+            "dns_ms": 2.63,
+            "sourcePort": 55563,
+            "serviceIP": "10.96.84.21",
+            "error": "URLError: <urlopen error timed out>",
+            "duration_ms": 2003.39
+          },
+          {
+            "utc": "2026-12-02T15:45:24.213955+00:00",
+            "stage": "connect",
+            "dns_ms": 4.32,
+            "sourcePort": 47957,
+            "serviceIP": "10.96.84.21",
+            "error": "URLError: <urlopen error timed out>",
+            "duration_ms": 2007.55
+          },
+          {
+            "utc": "2026-12-02T15:51:13.705015+00:00",
+            "stage": "connect",
+            "dns_ms": 2.83,
+            "sourcePort": 49371,
+            "serviceIP": "10.96.84.21",
+            "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+            "duration_ms": 6.62
+          },
+          {
+            "utc": "2026-12-02T15:51:14.205908+00:00",
+            "stage": "connect",
+            "dns_ms": 2.51,
+            "sourcePort": 42831,
+            "serviceIP": "10.96.84.21",
+            "error": "URLError: <urlopen error timed out>",
+            "duration_ms": 2005.41
+          },
+          {
+            "utc": "2026-12-02T15:51:25.934736+00:00",
+            "stage": "connect",
+            "dns_ms": 2.82,
+            "sourcePort": 38361,
+            "serviceIP": "10.96.84.21",
+            "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+            "duration_ms": 3.45
+          },
+          {
+            "utc": "2026-12-02T15:51:26.335788+00:00",
+            "stage": "connect",
+            "dns_ms": 3.99,
+            "sourcePort": 51665,
+            "serviceIP": "10.96.84.21",
+            "error": "URLError: <urlopen error timed out>",
+            "duration_ms": 2006.83
+          }
+        ],
+        "maxStartGapSeconds": 2.007887,
+        "maxDurationMs": 2007.55
+      },
+      "clusterReadErrors": []
+    },
+    {
+      "capture": "us20-corrected",
+      "http": {
+        "first": "2026-12-02T15:53:49.201418+00:00",
+        "last": "2026-12-02T16:03:49.392056+00:00",
+        "samples": 1201,
+        "http200html": 1201,
+        "errors": [],
+        "maxStartGapSeconds": 0.503826,
+        "maxDurationMs": 114.83
+      },
+      "clusterReadErrors": []
+    }
+  ],
+  "auxiliaryWarnings": [
+    {
+      "capture": "us20-diagnosis-3",
+      "channel": "auxiliary conntrack stderr",
+      "message": "WARNING: We have hit ENOBUFS! We are losing events.\nThis message means that the current netlink socket buffer size is too small.\nPlease, check --buffer-size in conntrack(8) manpage.\n",
+      "implication": "TCP event stream is not exhaustive; HTTP and Kubernetes captures are independent"
+    },
+    {
+      "capture": "us20-corrected",
+      "channel": "auxiliary conntrack stderr",
+      "message": "WARNING: We have hit ENOBUFS! We are losing events.\nThis message means that the current netlink socket buffer size is too small.\nPlease, check --buffer-size in conntrack(8) manpage.\n",
+      "implication": "TCP event stream is not exhaustive; HTTP and Kubernetes captures are independent"
+    }
+  ]
+}

@@ -1,5 +1,10 @@
 # SCRUM-36 / US20 — mise à jour et retour stable sur kind
 
+Ce document conserve le premier essai et ses trois timeouts. Le diagnostic
+réseau, le correctif de drainage et la nouvelle validation sont décrits dans
+[US20-timeout-analysis.md](US20-timeout-analysis.md). Les premières preuves
+ne sont ni remplacées ni réinterprétées comme un essai sans erreur.
+
 ## Périmètre et préparation
 
 Test du 2 décembre 2026, exclusivement sur `kind-pfs-scrum30`, namespace
@@ -165,7 +170,7 @@ minimum de **2 availableReplicas**. Écart maximal entre débuts de requêtes :
 | 13:37:16.577132 | Timeout pendant B → A | 2002,68 ms |
 | 13:37:18.579976 | Timeout pendant B → A | 2001,62 ms |
 
-La cause précise des timeouts n'est pas établie par ces captures. Ils
+La cause précise des timeouts n'était pas établie par ces premières captures. Ils
 coïncident avec le remplacement des Pods. Une disponibilité Kubernetes de 2
 répliques ne prouve pas la continuité de toutes les réponses HTTP. **Aucune
 absence d'interruption n'est revendiquée** ; la continuité HTTP sans erreur

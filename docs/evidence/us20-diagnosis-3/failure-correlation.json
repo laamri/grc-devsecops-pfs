@@ -1,0 +1,527 @@
+[
+  {
+    "http": {
+      "utc": "2026-12-02T15:43:09.044308+00:00",
+      "stage": "connect",
+      "dns_ms": 2.71,
+      "sourcePort": 36169,
+      "serviceIP": "10.96.84.21",
+      "error": "URLError: <urlopen error timed out>",
+      "duration_ms": 2005.44
+    },
+    "flowEvents": [
+      "[1796226117.304483]\t    [NEW] ipv4     2 tcp      6 120 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=36169 dport=3000 [UNREPLIED] src=10.244.0.22 dst=10.244.0.5 sport=3000 dport=36169",
+      "[1796226259.610834]\t[DESTROY] ipv4     2 tcp      6 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=36169 dport=3000 [UNREPLIED] src=10.244.0.22 dst=10.244.0.5 sport=3000 dport=36169"
+    ],
+    "backendIP": "10.244.0.22",
+    "lastPodObservation": {
+      "observedAt": "2026-12-02T15:41:54.715007+00:00",
+      "name": "frontend-575759c968-c7bh7",
+      "ip": "10.244.0.22",
+      "deletionTimestamp": null,
+      "containers": [
+        {
+          "allocatedResources": {
+            "cpu": "100m",
+            "memory": "256Mi"
+          },
+          "containerID": "containerd://0faab25af91b836f72359df4c7017218c014f8e08e448a39dce1cf1e1f287e4e",
+          "image": "docker.io/library/pfs-frontend:scrum30-7e9f9de",
+          "imageID": "docker.io/library/import-2026-11-29@sha256:3c5d95c09d0bce56732f3702e6e8c8a5bcc4605dbbece51bfce1ba889537ecae",
+          "lastState": {},
+          "name": "frontend",
+          "ready": true,
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-02T13:37:17Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 10001,
+              "supplementalGroups": [
+                10001
+              ],
+              "uid": 10001
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/app/.next",
+              "name": "next-runtime"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "http": {
+      "utc": "2026-12-02T15:45:12.094771+00:00",
+      "stage": "connect",
+      "dns_ms": 2.63,
+      "sourcePort": 55563,
+      "serviceIP": "10.96.84.21",
+      "error": "URLError: <urlopen error timed out>",
+      "duration_ms": 2003.39
+    },
+    "flowEvents": [
+      "[1796226170.911350]\t    [NEW] ipv4     2 tcp      6 120 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 [UNREPLIED] src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=55563",
+      "[1796226170.911418]\t [UPDATE] ipv4     2 tcp      6 60 SYN_RECV src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=55563",
+      "[1796226170.911426]\t [UPDATE] ipv4     2 tcp      6 86400 ESTABLISHED src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=55563 [ASSURED]",
+      "[1796226170.915407]\t [UPDATE] ipv4     2 tcp      6 120 FIN_WAIT src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=55563 [ASSURED]",
+      "[1796226170.915465]\t [UPDATE] ipv4     2 tcp      6 30 LAST_ACK src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=55563 [ASSURED]",
+      "[1796226170.915474]\t [UPDATE] ipv4     2 tcp      6 120 TIME_WAIT src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=55563 [ASSURED]",
+      "[1796226312.097760]\t[DESTROY] ipv4     2 tcp      6 TIME_WAIT src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=55563 [ASSURED]",
+      "[1796226312.097840]\t    [NEW] ipv4     2 tcp      6 120 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 [UNREPLIED] src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=55563",
+      "[1796226432.434944]\t[DESTROY] ipv4     2 tcp      6 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 [UNREPLIED] src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=55563",
+      "[1796226432.435032]\t    [NEW] ipv4     2 tcp      6 120 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 [UNREPLIED] src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=55563",
+      "[1796226432.435044]\t [UPDATE] ipv4     2 tcp      6 60 SYN_RECV src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=55563",
+      "[1796226432.435052]\t [UPDATE] ipv4     2 tcp      6 86400 ESTABLISHED src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=55563 [ASSURED]",
+      "[1796226432.441959]\t [UPDATE] ipv4     2 tcp      6 120 FIN_WAIT src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=55563 [ASSURED]",
+      "[1796226432.442350]\t [UPDATE] ipv4     2 tcp      6 30 LAST_ACK src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=55563 [ASSURED]",
+      "[1796226432.442676]\t [UPDATE] ipv4     2 tcp      6 120 TIME_WAIT src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=55563 [ASSURED]",
+      "[1796226589.383438]\t[DESTROY] ipv4     2 tcp      6 TIME_WAIT src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=55563 [ASSURED]",
+      "[1796226794.568751]\t    [NEW] ipv4     2 tcp      6 120 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 [UNREPLIED] src=10.244.0.28 dst=10.244.0.5 sport=3000 dport=55563",
+      "[1796226794.568814]\t [UPDATE] ipv4     2 tcp      6 60 SYN_RECV src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.28 dst=10.244.0.5 sport=3000 dport=55563",
+      "[1796226794.568822]\t [UPDATE] ipv4     2 tcp      6 86400 ESTABLISHED src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.28 dst=10.244.0.5 sport=3000 dport=55563 [ASSURED]",
+      "[1796226794.572281]\t [UPDATE] ipv4     2 tcp      6 120 FIN_WAIT src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.28 dst=10.244.0.5 sport=3000 dport=55563 [ASSURED]",
+      "[1796226794.572503]\t [UPDATE] ipv4     2 tcp      6 30 LAST_ACK src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.28 dst=10.244.0.5 sport=3000 dport=55563 [ASSURED]",
+      "[1796226794.572621]\t [UPDATE] ipv4     2 tcp      6 120 TIME_WAIT src=10.244.0.5 dst=10.96.84.21 sport=55563 dport=3000 src=10.244.0.28 dst=10.244.0.5 sport=3000 dport=55563 [ASSURED]"
+    ],
+    "backendIP": "10.244.0.24",
+    "lastPodObservation": {
+      "observedAt": "2026-12-02T15:45:09.745644+00:00",
+      "name": "frontend-f49f7c9fb-bzs46",
+      "ip": "10.244.0.24",
+      "deletionTimestamp": null,
+      "containers": [
+        {
+          "allocatedResources": {
+            "cpu": "100m",
+            "memory": "256Mi"
+          },
+          "containerID": "containerd://b6c9082c240a89298853c2b17dba4e6f0edc5d931ae6ea217eb5423ee76478a9",
+          "image": "docker.io/library/pfs-frontend:scrum36-b-f755995",
+          "imageID": "sha256:0db0e1cd0d6b737340b4af7014f426975a91bcc61a69ca72287408d76d916ed7",
+          "lastState": {},
+          "name": "frontend",
+          "ready": true,
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-02T15:41:45Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 10001,
+              "supplementalGroups": [
+                10001
+              ],
+              "uid": 10001
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/app/.next",
+              "name": "next-runtime"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "http": {
+      "utc": "2026-12-02T15:45:24.213955+00:00",
+      "stage": "connect",
+      "dns_ms": 4.32,
+      "sourcePort": 47957,
+      "serviceIP": "10.96.84.21",
+      "error": "URLError: <urlopen error timed out>",
+      "duration_ms": 2007.55
+    },
+    "flowEvents": [
+      "[1796226324.218929]\t    [NEW] ipv4     2 tcp      6 120 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=47957 dport=3000 [UNREPLIED] src=10.244.0.23 dst=10.244.0.5 sport=3000 dport=47957",
+      "[1796226478.825235]\t[DESTROY] ipv4     2 tcp      6 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=47957 dport=3000 [UNREPLIED] src=10.244.0.23 dst=10.244.0.5 sport=3000 dport=47957"
+    ],
+    "backendIP": "10.244.0.23",
+    "lastPodObservation": {
+      "observedAt": "2026-12-02T15:45:24.008093+00:00",
+      "name": "frontend-f49f7c9fb-rhhfq",
+      "ip": "10.244.0.23",
+      "deletionTimestamp": "2026-12-02T15:45:53Z",
+      "containers": [
+        {
+          "allocatedResources": {
+            "cpu": "100m",
+            "memory": "256Mi"
+          },
+          "containerID": "containerd://70b3e8f9f5e5f4f46efc2d6c942738ac5844a0dd84bc1aa14860cfe2a93bf5ea",
+          "image": "docker.io/library/pfs-frontend:scrum36-b-f755995",
+          "imageID": "sha256:0db0e1cd0d6b737340b4af7014f426975a91bcc61a69ca72287408d76d916ed7",
+          "lastState": {},
+          "name": "frontend",
+          "ready": false,
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": false,
+          "state": {
+            "terminated": {
+              "containerID": "containerd://70b3e8f9f5e5f4f46efc2d6c942738ac5844a0dd84bc1aa14860cfe2a93bf5ea",
+              "exitCode": 143,
+              "finishedAt": "2026-12-02T15:45:23Z",
+              "reason": "Error",
+              "startedAt": "2026-12-02T15:41:41Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 10001,
+              "supplementalGroups": [
+                10001
+              ],
+              "uid": 10001
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/app/.next",
+              "name": "next-runtime"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "http": {
+      "utc": "2026-12-02T15:51:13.705015+00:00",
+      "stage": "connect",
+      "dns_ms": 2.83,
+      "sourcePort": 49371,
+      "serviceIP": "10.96.84.21",
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+      "duration_ms": 6.62
+    },
+    "flowEvents": [
+      "[1796226414.298829]\t    [NEW] ipv4     2 tcp      6 120 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=49371 dport=3000 [UNREPLIED] src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=49371",
+      "[1796226414.298930]\t [UPDATE] ipv4     2 tcp      6 60 SYN_RECV src=10.244.0.5 dst=10.96.84.21 sport=49371 dport=3000 src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=49371",
+      "[1796226414.298937]\t [UPDATE] ipv4     2 tcp      6 86400 ESTABLISHED src=10.244.0.5 dst=10.96.84.21 sport=49371 dport=3000 src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=49371 [ASSURED]",
+      "[1796226414.302065]\t [UPDATE] ipv4     2 tcp      6 120 FIN_WAIT src=10.244.0.5 dst=10.96.84.21 sport=49371 dport=3000 src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=49371 [ASSURED]",
+      "[1796226414.302109]\t [UPDATE] ipv4     2 tcp      6 30 LAST_ACK src=10.244.0.5 dst=10.96.84.21 sport=49371 dport=3000 src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=49371 [ASSURED]",
+      "[1796226414.302121]\t [UPDATE] ipv4     2 tcp      6 120 TIME_WAIT src=10.244.0.5 dst=10.96.84.21 sport=49371 dport=3000 src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=49371 [ASSURED]",
+      "[1796226589.328234]\t[DESTROY] ipv4     2 tcp      6 TIME_WAIT src=10.244.0.5 dst=10.96.84.21 sport=49371 dport=3000 src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=49371 [ASSURED]",
+      "[1796226673.708270]\t    [NEW] ipv4     2 tcp      6 120 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=49371 dport=3000 [UNREPLIED] src=10.244.0.26 dst=10.244.0.5 sport=3000 dport=49371",
+      "[1796226673.708598]\t[DESTROY] ipv4     2 tcp      6 120 CLOSE src=10.244.0.5 dst=10.96.84.21 sport=49371 dport=3000 [UNREPLIED] src=10.244.0.26 dst=10.244.0.5 sport=3000 dport=49371"
+    ],
+    "backendIP": "10.244.0.25",
+    "lastPodObservation": {
+      "observedAt": "2026-12-02T15:51:24.764596+00:00",
+      "name": "frontend-575759c968-q2pkx",
+      "ip": "10.244.0.25",
+      "deletionTimestamp": null,
+      "containers": [
+        {
+          "allocatedResources": {
+            "cpu": "100m",
+            "memory": "256Mi"
+          },
+          "containerID": "containerd://154faad86f0cfcff2d0337356896c329210c742eac8d49b457d8031b7c517ca2",
+          "image": "docker.io/library/pfs-frontend:scrum30-7e9f9de",
+          "imageID": "docker.io/library/import-2026-11-29@sha256:3c5d95c09d0bce56732f3702e6e8c8a5bcc4605dbbece51bfce1ba889537ecae",
+          "lastState": {},
+          "name": "frontend",
+          "ready": true,
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-02T15:45:00Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 10001,
+              "supplementalGroups": [
+                10001
+              ],
+              "uid": 10001
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/app/.next",
+              "name": "next-runtime"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "http": {
+      "utc": "2026-12-02T15:51:14.205908+00:00",
+      "stage": "connect",
+      "dns_ms": 2.51,
+      "sourcePort": 42831,
+      "serviceIP": "10.96.84.21",
+      "error": "URLError: <urlopen error timed out>",
+      "duration_ms": 2005.41
+    },
+    "flowEvents": [
+      "[1796226282.844408]\t    [NEW] ipv4     2 tcp      6 120 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=42831 dport=3000 [UNREPLIED] src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=42831",
+      "[1796226282.844437]\t [UPDATE] ipv4     2 tcp      6 60 SYN_RECV src=10.244.0.5 dst=10.96.84.21 sport=42831 dport=3000 src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=42831",
+      "[1796226282.844442]\t [UPDATE] ipv4     2 tcp      6 86400 ESTABLISHED src=10.244.0.5 dst=10.96.84.21 sport=42831 dport=3000 src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=42831 [ASSURED]",
+      "[1796226282.846899]\t [UPDATE] ipv4     2 tcp      6 120 FIN_WAIT src=10.244.0.5 dst=10.96.84.21 sport=42831 dport=3000 src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=42831 [ASSURED]",
+      "[1796226282.846921]\t [UPDATE] ipv4     2 tcp      6 30 LAST_ACK src=10.244.0.5 dst=10.96.84.21 sport=42831 dport=3000 src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=42831 [ASSURED]",
+      "[1796226282.846998]\t [UPDATE] ipv4     2 tcp      6 120 TIME_WAIT src=10.244.0.5 dst=10.96.84.21 sport=42831 dport=3000 src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=42831 [ASSURED]",
+      "[1796226423.465629]\t[DESTROY] ipv4     2 tcp      6 TIME_WAIT src=10.244.0.5 dst=10.96.84.21 sport=42831 dport=3000 src=10.244.0.24 dst=10.244.0.5 sport=3000 dport=42831 [ASSURED]",
+      "[1796226674.208918]\t    [NEW] ipv4     2 tcp      6 120 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=42831 dport=3000 [UNREPLIED] src=10.244.0.26 dst=10.244.0.5 sport=3000 dport=42831",
+      "[1796226812.535915]\t[DESTROY] ipv4     2 tcp      6 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=42831 dport=3000 [UNREPLIED] src=10.244.0.26 dst=10.244.0.5 sport=3000 dport=42831"
+    ],
+    "backendIP": "10.244.0.24",
+    "lastPodObservation": {
+      "observedAt": "2026-12-02T15:45:09.745644+00:00",
+      "name": "frontend-f49f7c9fb-bzs46",
+      "ip": "10.244.0.24",
+      "deletionTimestamp": null,
+      "containers": [
+        {
+          "allocatedResources": {
+            "cpu": "100m",
+            "memory": "256Mi"
+          },
+          "containerID": "containerd://b6c9082c240a89298853c2b17dba4e6f0edc5d931ae6ea217eb5423ee76478a9",
+          "image": "docker.io/library/pfs-frontend:scrum36-b-f755995",
+          "imageID": "sha256:0db0e1cd0d6b737340b4af7014f426975a91bcc61a69ca72287408d76d916ed7",
+          "lastState": {},
+          "name": "frontend",
+          "ready": true,
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-02T15:41:45Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 10001,
+              "supplementalGroups": [
+                10001
+              ],
+              "uid": 10001
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/app/.next",
+              "name": "next-runtime"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "http": {
+      "utc": "2026-12-02T15:51:25.934736+00:00",
+      "stage": "connect",
+      "dns_ms": 2.82,
+      "sourcePort": 38361,
+      "serviceIP": "10.96.84.21",
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+      "duration_ms": 3.45
+    },
+    "flowEvents": [
+      "[1796226197.566670]\t    [NEW] ipv4     2 tcp      6 120 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=38361 dport=3000 [UNREPLIED] src=10.244.0.23 dst=10.244.0.5 sport=3000 dport=38361",
+      "[1796226197.566729]\t [UPDATE] ipv4     2 tcp      6 60 SYN_RECV src=10.244.0.5 dst=10.96.84.21 sport=38361 dport=3000 src=10.244.0.23 dst=10.244.0.5 sport=3000 dport=38361",
+      "[1796226197.566769]\t [UPDATE] ipv4     2 tcp      6 86400 ESTABLISHED src=10.244.0.5 dst=10.96.84.21 sport=38361 dport=3000 src=10.244.0.23 dst=10.244.0.5 sport=3000 dport=38361 [ASSURED]",
+      "[1796226197.570529]\t [UPDATE] ipv4     2 tcp      6 120 FIN_WAIT src=10.244.0.5 dst=10.96.84.21 sport=38361 dport=3000 src=10.244.0.23 dst=10.244.0.5 sport=3000 dport=38361 [ASSURED]",
+      "[1796226197.570727]\t [UPDATE] ipv4     2 tcp      6 30 LAST_ACK src=10.244.0.5 dst=10.96.84.21 sport=38361 dport=3000 src=10.244.0.23 dst=10.244.0.5 sport=3000 dport=38361 [ASSURED]",
+      "[1796226197.570822]\t [UPDATE] ipv4     2 tcp      6 120 TIME_WAIT src=10.244.0.5 dst=10.96.84.21 sport=38361 dport=3000 src=10.244.0.23 dst=10.244.0.5 sport=3000 dport=38361 [ASSURED]",
+      "[1796226368.220018]\t[DESTROY] ipv4     2 tcp      6 TIME_WAIT src=10.244.0.5 dst=10.96.84.21 sport=38361 dport=3000 src=10.244.0.23 dst=10.244.0.5 sport=3000 dport=38361 [ASSURED]",
+      "[1796226685.937964]\t    [NEW] ipv4     2 tcp      6 120 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=38361 dport=3000 [UNREPLIED] src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=38361",
+      "[1796226685.938020]\t[DESTROY] ipv4     2 tcp      6 120 CLOSE src=10.244.0.5 dst=10.96.84.21 sport=38361 dport=3000 [UNREPLIED] src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=38361"
+    ],
+    "backendIP": "10.244.0.23",
+    "lastPodObservation": {
+      "observedAt": "2026-12-02T15:45:24.008093+00:00",
+      "name": "frontend-f49f7c9fb-rhhfq",
+      "ip": "10.244.0.23",
+      "deletionTimestamp": "2026-12-02T15:45:53Z",
+      "containers": [
+        {
+          "allocatedResources": {
+            "cpu": "100m",
+            "memory": "256Mi"
+          },
+          "containerID": "containerd://70b3e8f9f5e5f4f46efc2d6c942738ac5844a0dd84bc1aa14860cfe2a93bf5ea",
+          "image": "docker.io/library/pfs-frontend:scrum36-b-f755995",
+          "imageID": "sha256:0db0e1cd0d6b737340b4af7014f426975a91bcc61a69ca72287408d76d916ed7",
+          "lastState": {},
+          "name": "frontend",
+          "ready": false,
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": false,
+          "state": {
+            "terminated": {
+              "containerID": "containerd://70b3e8f9f5e5f4f46efc2d6c942738ac5844a0dd84bc1aa14860cfe2a93bf5ea",
+              "exitCode": 143,
+              "finishedAt": "2026-12-02T15:45:23Z",
+              "reason": "Error",
+              "startedAt": "2026-12-02T15:41:41Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 10001,
+              "supplementalGroups": [
+                10001
+              ],
+              "uid": 10001
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/app/.next",
+              "name": "next-runtime"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "http": {
+      "utc": "2026-12-02T15:51:26.335788+00:00",
+      "stage": "connect",
+      "dns_ms": 3.99,
+      "sourcePort": 51665,
+      "serviceIP": "10.96.84.21",
+      "error": "URLError: <urlopen error timed out>",
+      "duration_ms": 2006.83
+    },
+    "flowEvents": [
+      "[1796226686.340400]\t    [NEW] ipv4     2 tcp      6 120 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=51665 dport=3000 [UNREPLIED] src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=51665",
+      "[1796226812.554607]\t[DESTROY] ipv4     2 tcp      6 SYN_SENT src=10.244.0.5 dst=10.96.84.21 sport=51665 dport=3000 [UNREPLIED] src=10.244.0.25 dst=10.244.0.5 sport=3000 dport=51665"
+    ],
+    "backendIP": "10.244.0.25",
+    "lastPodObservation": {
+      "observedAt": "2026-12-02T15:51:24.764596+00:00",
+      "name": "frontend-575759c968-q2pkx",
+      "ip": "10.244.0.25",
+      "deletionTimestamp": null,
+      "containers": [
+        {
+          "allocatedResources": {
+            "cpu": "100m",
+            "memory": "256Mi"
+          },
+          "containerID": "containerd://154faad86f0cfcff2d0337356896c329210c742eac8d49b457d8031b7c517ca2",
+          "image": "docker.io/library/pfs-frontend:scrum30-7e9f9de",
+          "imageID": "docker.io/library/import-2026-11-29@sha256:3c5d95c09d0bce56732f3702e6e8c8a5bcc4605dbbece51bfce1ba889537ecae",
+          "lastState": {},
+          "name": "frontend",
+          "ready": true,
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-02T15:45:00Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 10001,
+              "supplementalGroups": [
+                10001
+              ],
+              "uid": 10001
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/app/.next",
+              "name": "next-runtime"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

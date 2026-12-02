@@ -1,0 +1,364 @@
+[
+  {
+    "pod": "frontend-8f8cb4968-xvlgr",
+    "ip": "10.244.0.27",
+    "samples": [
+      {
+        "utc": "2026-12-02T15:57:47.538954+00:00",
+        "gitRevision": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T15:57:50.745005+00:00",
+        "gitRevision": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T15:57:53.749345+00:00",
+        "gitRevision": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T15:57:56.850867+00:00",
+        "gitRevision": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T15:57:59.760965+00:00",
+        "gitRevision": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      }
+    ],
+    "observedRunningSpanSeconds": 12.222011
+  },
+  {
+    "pod": "frontend-8f8cb4968-gkccl",
+    "ip": "10.244.0.28",
+    "samples": [
+      {
+        "utc": "2026-12-02T15:57:59.760965+00:00",
+        "gitRevision": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T15:58:02.701305+00:00",
+        "gitRevision": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T15:58:05.476997+00:00",
+        "gitRevision": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T15:58:08.328562+00:00",
+        "gitRevision": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T15:58:11.258439+00:00",
+        "gitRevision": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T15:58:14.134837+00:00",
+        "gitRevision": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      }
+    ],
+    "observedRunningSpanSeconds": 14.373872
+  },
+  {
+    "pod": "frontend-6d7867b4bd-5vsmj",
+    "ip": "10.244.0.29",
+    "samples": [
+      {
+        "utc": "2026-12-02T16:01:50.274789+00:00",
+        "gitRevision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:01:53.148522+00:00",
+        "gitRevision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:01:55.996268+00:00",
+        "gitRevision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:01:58.839429+00:00",
+        "gitRevision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:02:01.652138+00:00",
+        "gitRevision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      }
+    ],
+    "observedRunningSpanSeconds": 11.377349
+  },
+  {
+    "pod": "frontend-6d7867b4bd-ncbdj",
+    "ip": "10.244.0.30",
+    "samples": [
+      {
+        "utc": "2026-12-02T16:02:01.652138+00:00",
+        "gitRevision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:02:04.452707+00:00",
+        "gitRevision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:02:07.317756+00:00",
+        "gitRevision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:02:10.163324+00:00",
+        "gitRevision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:02:13.076416+00:00",
+        "gitRevision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:02:15.891572+00:00",
+        "gitRevision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      }
+    ],
+    "observedRunningSpanSeconds": 14.239434
+  },
+  {
+    "pod": "frontend-8f8cb4968-8bgrl",
+    "ip": "10.244.0.32",
+    "samples": [
+      {
+        "utc": "2026-12-02T16:02:49.978482+00:00",
+        "gitRevision": "f75599507b84490e5ab753bc446f1c801d50517d",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:02:52.856424+00:00",
+        "gitRevision": "f75599507b84490e5ab753bc446f1c801d50517d",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:02:55.700805+00:00",
+        "gitRevision": "f75599507b84490e5ab753bc446f1c801d50517d",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:02:58.564603+00:00",
+        "gitRevision": "f75599507b84490e5ab753bc446f1c801d50517d",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:03:01.608213+00:00",
+        "gitRevision": "f75599507b84490e5ab753bc446f1c801d50517d",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      }
+    ],
+    "observedRunningSpanSeconds": 11.629731
+  },
+  {
+    "pod": "frontend-8f8cb4968-6pfxl",
+    "ip": "10.244.0.31",
+    "samples": [
+      {
+        "utc": "2026-12-02T16:03:01.608213+00:00",
+        "gitRevision": "f75599507b84490e5ab753bc446f1c801d50517d",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:03:04.350950+00:00",
+        "gitRevision": "f75599507b84490e5ab753bc446f1c801d50517d",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:03:07.163598+00:00",
+        "gitRevision": "f75599507b84490e5ab753bc446f1c801d50517d",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:03:10.002350+00:00",
+        "gitRevision": "f75599507b84490e5ab753bc446f1c801d50517d",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      },
+      {
+        "utc": "2026-12-02T16:03:12.999838+00:00",
+        "gitRevision": "f75599507b84490e5ab753bc446f1c801d50517d",
+        "endpointConditions": {
+          "ready": false,
+          "serving": true,
+          "terminating": true
+        },
+        "containerState": "running"
+      }
+    ],
+    "observedRunningSpanSeconds": 11.391625
+  }
+]

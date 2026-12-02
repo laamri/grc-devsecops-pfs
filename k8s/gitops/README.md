@@ -10,6 +10,8 @@ Source surveillée : dépôt public
 `develop`, chemin `k8s/overlays/local`. La branche US18 supprimée est
 remplacée par `develop` pour le sprint (SCRUM-36). Les observations US18
 ci-dessous restent historiques. Voir `US20-update-rollback.md` pour le test US20.
+Le diagnostic des timeouts et la validation du correctif figurent dans
+`US20-timeout-analysis.md`.
 Aucun identifiant GitHub n'est nécessaire pour ce dépôt public.
 
 ## Installation après le premier push
