@@ -14,8 +14,9 @@ import time
 output = Path(sys.argv[1])
 output.mkdir(parents=True, exist_ok=True)
 stop = output / 'STOP'
-if stop.exists():
-    raise SystemExit('Remove the previous STOP marker before a new capture')
+if stop.exists() or any((output / name).exists() for name in
+                        ['http.jsonl', 'http.jsonl.gz', 'cluster.jsonl', 'cluster.jsonl.gz']):
+    raise SystemExit('Choose a new output directory; preserve previous captures')
 context = ['kubectl', '--context', 'kind-pfs-scrum30', '--request-timeout=10s']
 
 
