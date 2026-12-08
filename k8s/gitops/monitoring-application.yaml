@@ -20,6 +20,7 @@ spec:
     - repoURL: https://github.com/laamri/grc-devsecops-pfs.git
       targetRevision: scrum-11-us25
       ref: values
+      path: k8s/monitoring/servicemonitors
 
   destination:
     server: https://kubernetes.default.svc
