@@ -17,9 +17,10 @@ Le stockage local ne constitue pas une sauvegarde après suppression du cluster.
 
 Grafana et Alertmanager sont désactivés dans cette étape. Les autres paramètres
 non surchargés conservent les valeurs par défaut du chart, notamment les règles
-et les scrapes scheduler, controller-manager, etcd et kube-proxy. L'accessibilité
-de ces endpoints internes doit encore être vérifiée sur kind avant de pouvoir
-annoncer toutes les cibles UP. De même, le montage racine de Node Exporter utilise
+et les scrapes scheduler, controller-manager, etcd et kube-proxy. Les quatre
+écoutes internes ont été corrigées sur le cluster kind existant : voir le
+[diagnostic, les modifications et le retour arrière](kind-listeners.md).
+Le montage racine de Node Exporter utilise
 la propagation par défaut `HostToContainer`, à vérifier avec Docker Desktop.
 Ses métriques décrivent le nœud Linux kind, pas l'hôte Windows.
 
@@ -41,9 +42,10 @@ Ce test vérifie le rendu Helm. Il n'installe rien et ne vérifie ni les cibles 
 ni le provisionnement du PVC, ni la persistance réelle. Le fichier généré reste
 temporaire ; les sources à versionner sont les valeurs et les manifestes GitOps.
 
-Le déploiement Argo CD reste à préparer : chart/version épinglés, source de ces
+Le déploiement Argo CD est défini par `../gitops/monitoring-application.yaml` et
+`../gitops/monitoring-project.yaml` : chart/version épinglés, source de ces
 valeurs dans Git et projet autorisant le namespace `monitoring`, les CRD et le
-RBAC nécessaires. Le projet applicatif `pfs-local` actuel ne suffit pas.
+RBAC nécessaires. Le projet applicatif `pfs-local` seul ne suffit pas.
 Le namespace devra aussi permettre les accès hôte de Node Exporter ; les règles
 Pod Security `restricted` du namespace applicatif `pfs` ne sont pas compatibles
 avec ce DaemonSet. Ne pas appliquer ces manifestes manuellement ni lancer
