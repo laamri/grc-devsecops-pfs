@@ -4,6 +4,8 @@
 !next.config.ts
 !tsconfig.json
 !eslint.config.mjs
+!instrumentation.ts
+!instrumentation.node.ts
 !app/
 !app/**
 !public/

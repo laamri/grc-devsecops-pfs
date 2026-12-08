@@ -11,11 +11,39 @@ HTTP et histogrammes de durée, en excluant `/health` et `/metrics` des statisti
 HTTP. L'endpoint est absent du schéma OpenAPI. Le verrou de production inclut
 la bibliothèque et `prometheus-client`, avec leurs hashes SHA-256.
 
-Cette instrumentation nécessite encore une nouvelle version de l'image backend
-commune à Auth et Task, son déploiement GitOps et les ServiceMonitors pour être
-collectée dans le cluster. Les images déjà déployées restent inchangées à cette
-étape. Le frontend et les métriques internes MongoDB nécessitent encore leur
-instrumentation/exporter et leurs monitors.
+L'image backend commune `pfs-backend:us25-metrics-v1` et les ServiceMonitors Auth
+et Task assurent désormais la collecte des quatre pods backend. Les métriques
+internes MongoDB nécessitent encore un exporter et son monitor.
+
+Le frontend utilise `prom-client@15.1.3` via le hook Next.js `instrumentation.ts`.
+Le serveur Node.js dédié expose uniquement `GET /metrics` sur **9464**, lorsque
+`PFS_METRICS_ENABLED=true`. Aucun endpoint `/metrics` n'est ajouté au port
+applicatif 3000. Cette étape collecte les métriques par défaut du processus
+(CPU, mémoire, heap, event loop, GC), sans compteurs HTTP personnalisés.
+Le Service frontend expose les ports `http` et `metrics` ; son ServiceMonitor
+sélectionne `app: frontend` dans `pfs` et collecte le port nommé `metrics` toutes
+les 30 secondes. Les deux fichiers d'instrumentation sont explicitement inclus
+dans la liste autorisée du `.dockerignore`.
+
+L'image frontend préparée est `pfs-frontend:us25-metrics-v1`, utilisée aussi par
+l'initContainer dans le rendu local. La collecte des deux pods frontend ne peut
+être annoncée opérationnelle qu'après commit/push, synchronisation Argo CD et
+vérification des nouvelles cibles. Le port de monitoring est indépendant du
+port transmis par l'Ingress. Le mécanisme des clés runtime reste inchangé.
+
+Valider l'image standalone sans déployer dans Kubernetes :
+
+```powershell
+node --test scripts/test_next_runtime.cjs
+python scripts/validate_frontend_metrics.py pfs-frontend:us25-metrics-v1 reports/us25-frontend-metrics.json
+```
+
+Le second test crée uniquement des conteneurs et un volume Docker temporaires,
+vérifie l'activation/désactivation du serveur, le format des métriques, les 404
+sur les routes/méthodes non prévues, l'UID 10001 avec racine en lecture seule et
+les clés runtime, puis nettoie ses propres ressources. Il n'accède à aucune base.
+Npm signale que `prom-client` est remplacé par `@prometheus-io/client` ; la version
+15.1.3 demandée est conservée, sans migration de bibliothèque dans cette étape.
 
 La collecte et l'évaluation ont un intervalle de **30 s**. Prometheus demande un
 PVC **10 Gi**, `ReadWriteOnce`, StorageClass locale `standard`, avec une rétention
