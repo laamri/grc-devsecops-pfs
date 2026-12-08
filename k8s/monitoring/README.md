@@ -5,8 +5,17 @@ release et namespace `monitoring`. Aucune dépendance AWS.
 
 `values.yaml` active Prometheus, Node Exporter, kube-state-metrics, API Server,
 CoreDNS et kubelet/cAdvisor. cAdvisor fournit les métriques de ressources des
-conteneurs, y compris ceux de `pfs`. Les métriques internes HTTP des applications
-et MongoDB nécessitent encore leur instrumentation/exporter et leurs monitors.
+conteneurs, y compris ceux de `pfs`. Le code des deux services FastAPI expose
+désormais `/metrics` avec `prometheus-fastapi-instrumentator==8.1.0` : compteurs
+HTTP et histogrammes de durée, en excluant `/health` et `/metrics` des statistiques
+HTTP. L'endpoint est absent du schéma OpenAPI. Le verrou de production inclut
+la bibliothèque et `prometheus-client`, avec leurs hashes SHA-256.
+
+Cette instrumentation nécessite encore une nouvelle version de l'image backend
+commune à Auth et Task, son déploiement GitOps et les ServiceMonitors pour être
+collectée dans le cluster. Les images déjà déployées restent inchangées à cette
+étape. Le frontend et les métriques internes MongoDB nécessitent encore leur
+instrumentation/exporter et leurs monitors.
 
 La collecte et l'évaluation ont un intervalle de **30 s**. Prometheus demande un
 PVC **10 Gi**, `ReadWriteOnce`, StorageClass locale `standard`, avec une rétention
