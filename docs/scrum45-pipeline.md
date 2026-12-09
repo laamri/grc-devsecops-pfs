@@ -153,3 +153,47 @@ Tester séparément DAST en dispatch sur une cible expressément autorisée, pui
 vérifier rapports et droits d'écriture. Le cron configuré n'a pas été exécuté.
 
 **SCRUM-45 reste à valider sur GitHub ; la validation locale ne suffit pas à la clôturer.**
+
+## Suivi du run 48422319043 : fonction shell des tests
+
+Le [run 48422319043](https://github.com/laamri/grc-devsecops-pfs/actions/runs/48422319043)
+sur `f9d5156` échoue sur la règle Semgrep
+`dangerous-subprocess-use-tainted-env-args`. Les tests des workflows passent,
+mais SAST bloque correctement les builds et la publication.
+
+Les appels de `Workflows.shell` proviennent de trois tests :
+
+- gate images : texte `run` du workflow CI versionné, deux variables parmi
+  success/failure/skipped/cancelled (16 combinaisons) ;
+- gate DAST : texte `run` du workflow DAST versionné, rapports JSON synthétiques
+  écrits dans un répertoire temporaire, aucune variable supplémentaire ;
+- validation cible DAST : texte `run` du workflow DAST versionné, URL synthétiques
+  (dont une fixture avec saut de ligne) et chemin temporaire GITHUB_ENV.
+
+Ces valeurs sont passées par l'environnement, pas concaténées au code shell.
+Les scripts lisent leurs variables entre guillemets. Aucun texte de ticket,
+réponse réseau ou valeur d'environnement ne fournit le paramètre `script`.
+L'exécution des snippets versionnés est volontaire : ce test doit être lancé
+sur un checkout et avec un outillage de confiance, comme les workflows eux-mêmes.
+Il ne constitue pas une sandbox pour du code de PR malveillant.
+
+Le risque de sélection d'exécutable était néanmoins réel : `BASH` hérité
+pouvait désigner un autre programme. `BASH_ENV` pouvait également faire charger
+un fichier shell avant le snippet. Le helper utilise désormais un chemin Bash
+fixe pour Linux ou Git for Windows ; seul PATH (outillage, notamment jq) et
+SystemRoot sous Windows sont hérités, puis les fixtures explicites sont ajoutées.
+Un sixième test injecte BASH/BASH_ENV/ENV dans l'environnement parent et vérifie
+qu'ils ne sélectionnent ni exécutable ni script de démarrage. Aucun `nosemgrep`,
+exclusion ou changement de règle/seuil n'est ajouté.
+
+Validation du correctif : actionlint 1.7.12 réussi ; six tests de workflows
+réussis ; Semgrep réussi, code de sortie 0, 107 règles sur 174 fichiers et
+zéro finding. Le scan utilise l'image `semgrep/semgrep` et exactement les
+configurations p/python, p/fastapi, p/typescript, p/react, p/owasp-top-ten,
+avec `--severity ERROR --error --sarif`, comme la CI. Il a été exécuté sur
+une copie temporaire des fichiers suivis contenant les modifications locales,
+sans les environnements de développement ignorés. Le premier scan sur le bind
+mount du dépôt complet a été arrêté avant résultat pour utiliser cette copie.
+Les limites signalées par Semgrep restent visibles : un fichier de plus de
+1 Mo et douze fichiers ignorés par ses patterns existants ; aucune nouvelle
+exclusion ajoutée. Une nouvelle exécution GitHub après push reste nécessaire.

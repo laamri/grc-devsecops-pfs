@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 import yaml
 
@@ -21,9 +22,28 @@ def step(workflow, job, name):
 
 class Workflows(unittest.TestCase):
     def shell(self, script, directory, **env):
-        return subprocess.run([os.environ.get('BASH', 'bash'), '-e', '-c', script],
-                              cwd=directory, env={**os.environ, **env},
+        # Execute versioned workflow snippets, never a shell selected by BASH.
+        # Only inherit tool lookup and the Windows runtime requirement; in
+        # particular BASH_ENV/ENV must not inject startup code into these tests.
+        executable = 'C:/Program Files/Git/bin/bash.exe' if os.name == 'nt' else '/bin/bash'
+        environment = {'PATH': os.environ.get('PATH', os.defpath)}
+        if os.name == 'nt':
+            environment['SystemRoot'] = os.environ.get('SystemRoot', 'C:/Windows')
+        environment.update(env)
+        return subprocess.run([executable, '-e', '-c', script],
+                              cwd=directory, env=environment,
                               capture_output=True, text=True)
+
+    def test_shell_ignores_inherited_startup_code(self):
+        with tempfile.TemporaryDirectory() as directory:
+            startup = Path(directory) / 'startup.sh'
+            startup.write_text('exit 97\n')
+            with mock.patch.dict(os.environ, {'BASH': '/untrusted/not-a-shell',
+                                             'BASH_ENV': startup.as_posix(),
+                                             'ENV': startup.as_posix()}):
+                result = self.shell('printf safe', directory)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout, 'safe')
 
     def test_dependency_graph(self):
         jobs = CI['jobs']
