@@ -6,3 +6,4 @@ resources:
   - auth-service.yaml
   - task-service.yaml
   - frontend.yaml
+  - mongodb-exporter.yaml
