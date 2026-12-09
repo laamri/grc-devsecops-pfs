@@ -1,0 +1,11 @@
+{
+  "classification": "incomplete capture: exec transport timeout and API read failures before image rollout",
+  "hostUtc": "2026-12-02T15:41:27.936063+00:00",
+  "httpErrors": [
+    {
+      "utc": "2026-12-02T14:17:32.771032+00:00",
+      "error": "probe transport ended",
+      "returncode": 1
+    }
+  ]
+}

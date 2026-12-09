@@ -1,0 +1,310 @@
+[
+  {
+    "conclusion": "failure",
+    "databaseId": 46920231599,
+    "headSha": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+    "jobs": [
+      {
+        "name": "Terraform IaC Security Scan",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "backend-ci (task_service)",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "SAST Code Analysis (Semgrep)",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Kubernetes manifests US17",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "frontend-ci",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Secrets and dependency scan",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "backend-ci (auth_service)",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Terraform validation and security guardrails",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Build backend and frontend without AWS",
+        "status": "completed",
+        "conclusion": "failure",
+        "failedSteps": [
+          "Enforce Docker image security gate"
+        ]
+      },
+      {
+        "name": "Collect traceable security evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Publish immutable ECR images on develop",
+        "status": "completed",
+        "conclusion": "skipped",
+        "failedSteps": []
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/laamri/grc-devsecops-pfs/actions/runs/46920231599"
+  },
+  {
+    "conclusion": "failure",
+    "databaseId": 46920247559,
+    "headSha": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+    "jobs": [
+      {
+        "name": "Terraform IaC Security Scan",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "SAST Code Analysis (Semgrep)",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "backend-ci (task_service)",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "backend-ci (auth_service)",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "frontend-ci",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Kubernetes manifests US17",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Secrets and dependency scan",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Terraform validation and security guardrails",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Build backend and frontend without AWS",
+        "status": "completed",
+        "conclusion": "failure",
+        "failedSteps": [
+          "Enforce Docker image security gate"
+        ]
+      },
+      {
+        "name": "Collect traceable security evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Publish immutable ECR images on develop",
+        "status": "completed",
+        "conclusion": "skipped",
+        "failedSteps": []
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/laamri/grc-devsecops-pfs/actions/runs/46920247559"
+  },
+  {
+    "conclusion": "failure",
+    "databaseId": 46921182226,
+    "headSha": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+    "jobs": [
+      {
+        "name": "SAST Code Analysis (Semgrep)",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Secrets and dependency scan",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "frontend-ci",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Kubernetes manifests US17",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "backend-ci (task_service)",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Terraform IaC Security Scan",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "backend-ci (auth_service)",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Terraform validation and security guardrails",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Build backend and frontend without AWS",
+        "status": "completed",
+        "conclusion": "failure",
+        "failedSteps": [
+          "Enforce Docker image security gate"
+        ]
+      },
+      {
+        "name": "Collect traceable security evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Publish immutable ECR images on develop",
+        "status": "completed",
+        "conclusion": "skipped",
+        "failedSteps": []
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/laamri/grc-devsecops-pfs/actions/runs/46921182226"
+  },
+  {
+    "conclusion": "failure",
+    "databaseId": 46921198302,
+    "headSha": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+    "jobs": [
+      {
+        "name": "SAST Code Analysis (Semgrep)",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Kubernetes manifests US17",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Terraform validation and security guardrails",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "backend-ci (auth_service)",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Terraform IaC Security Scan",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Secrets and dependency scan",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "backend-ci (task_service)",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "frontend-ci",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Build backend and frontend without AWS",
+        "status": "completed",
+        "conclusion": "failure",
+        "failedSteps": [
+          "Enforce Docker image security gate"
+        ]
+      },
+      {
+        "name": "Collect traceable security evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "failedSteps": []
+      },
+      {
+        "name": "Publish immutable ECR images on develop",
+        "status": "completed",
+        "conclusion": "skipped",
+        "failedSteps": []
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/laamri/grc-devsecops-pfs/actions/runs/46921198302"
+  }
+]

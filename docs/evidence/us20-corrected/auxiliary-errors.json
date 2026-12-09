@@ -1,0 +1,14 @@
+[
+  {
+    "capture": "us20-diagnosis-3",
+    "channel": "auxiliary conntrack stderr",
+    "message": "WARNING: We have hit ENOBUFS! We are losing events.\nThis message means that the current netlink socket buffer size is too small.\nPlease, check --buffer-size in conntrack(8) manpage.\n",
+    "implication": "TCP event stream is not exhaustive; HTTP and Kubernetes captures are independent"
+  },
+  {
+    "capture": "us20-corrected",
+    "channel": "auxiliary conntrack stderr",
+    "message": "WARNING: We have hit ENOBUFS! We are losing events.\nThis message means that the current netlink socket buffer size is too small.\nPlease, check --buffer-size in conntrack(8) manpage.\n",
+    "implication": "TCP event stream is not exhaustive; HTTP and Kubernetes captures are independent"
+  }
+]

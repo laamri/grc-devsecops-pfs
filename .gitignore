@@ -46,3 +46,8 @@ crash.*.log
 .aws/
 *.pem
 *.key
+
+/reports/
+
+# Outils locaux verifies (binaires, jamais versions dans Git)
+/.tools/

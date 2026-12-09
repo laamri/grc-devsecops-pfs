@@ -1,0 +1,201 @@
+{
+  "http": {
+    "first": "2026-12-02T15:42:41.183302+00:00",
+    "last": "2026-12-02T15:53:47.638451+00:00",
+    "samples": 6553,
+    "http200html": 6546,
+    "errors": [
+      {
+        "utc": "2026-12-02T15:43:09.044308+00:00",
+        "stage": "connect",
+        "dns_ms": 2.71,
+        "sourcePort": 36169,
+        "serviceIP": "10.96.84.21",
+        "error": "URLError: <urlopen error timed out>",
+        "duration_ms": 2005.44
+      },
+      {
+        "utc": "2026-12-02T15:45:12.094771+00:00",
+        "stage": "connect",
+        "dns_ms": 2.63,
+        "sourcePort": 55563,
+        "serviceIP": "10.96.84.21",
+        "error": "URLError: <urlopen error timed out>",
+        "duration_ms": 2003.39
+      },
+      {
+        "utc": "2026-12-02T15:45:24.213955+00:00",
+        "stage": "connect",
+        "dns_ms": 4.32,
+        "sourcePort": 47957,
+        "serviceIP": "10.96.84.21",
+        "error": "URLError: <urlopen error timed out>",
+        "duration_ms": 2007.55
+      },
+      {
+        "utc": "2026-12-02T15:51:13.705015+00:00",
+        "stage": "connect",
+        "dns_ms": 2.83,
+        "sourcePort": 49371,
+        "serviceIP": "10.96.84.21",
+        "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+        "duration_ms": 6.62
+      },
+      {
+        "utc": "2026-12-02T15:51:14.205908+00:00",
+        "stage": "connect",
+        "dns_ms": 2.51,
+        "sourcePort": 42831,
+        "serviceIP": "10.96.84.21",
+        "error": "URLError: <urlopen error timed out>",
+        "duration_ms": 2005.41
+      },
+      {
+        "utc": "2026-12-02T15:51:25.934736+00:00",
+        "stage": "connect",
+        "dns_ms": 2.82,
+        "sourcePort": 38361,
+        "serviceIP": "10.96.84.21",
+        "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+        "duration_ms": 3.45
+      },
+      {
+        "utc": "2026-12-02T15:51:26.335788+00:00",
+        "stage": "connect",
+        "dns_ms": 3.99,
+        "sourcePort": 51665,
+        "serviceIP": "10.96.84.21",
+        "error": "URLError: <urlopen error timed out>",
+        "duration_ms": 2006.83
+      }
+    ],
+    "maxStartGapSeconds": 2.007887,
+    "maxDurationMs": 2007.55
+  },
+  "clusterSamples": 237,
+  "clusterErrors": [],
+  "minAvailableReplicas": 2,
+  "images": {
+    "pfs-frontend:scrum36-b-f755995": {
+      "firstObserved": "2026-12-02T15:42:40.262204+00:00",
+      "lastObserved": "2026-12-02T15:44:58.305888+00:00",
+      "deploymentRevisions": [
+        "8"
+      ],
+      "runtimeImageIDs": [
+        "sha256:0db0e1cd0d6b737340b4af7014f426975a91bcc61a69ca72287408d76d916ed7"
+      ],
+      "podNames": [
+        "frontend-f49f7c9fb-bzs46",
+        "frontend-f49f7c9fb-rhhfq"
+      ]
+    },
+    "pfs-frontend:scrum30-7e9f9de": {
+      "firstObserved": "2026-12-02T15:45:01.138930+00:00",
+      "lastObserved": "2026-12-02T15:53:45.269106+00:00",
+      "deploymentRevisions": [
+        "9",
+        "10"
+      ],
+      "runtimeImageIDs": [
+        "docker.io/library/import-2026-11-29@sha256:3c5d95c09d0bce56732f3702e6e8c8a5bcc4605dbbece51bfce1ba889537ecae"
+      ],
+      "podNames": [
+        "frontend-575759c968-q2pkx",
+        "frontend-575759c968-lkbbd",
+        "frontend-8f8cb4968-xvlgr",
+        "frontend-8f8cb4968-gkccl"
+      ]
+    }
+  },
+  "transitions": [
+    {
+      "utc": "2026-12-02T15:42:40.262204+00:00",
+      "image": "pfs-frontend:scrum36-b-f755995",
+      "deploymentRevision": "8",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "ee17b943bd74c5a75e160d328838a2e88783bb7e",
+      "sync": "Synced",
+      "health": "Healthy"
+    },
+    {
+      "utc": "2026-12-02T15:44:58.305888+00:00",
+      "image": "pfs-frontend:scrum36-b-f755995",
+      "deploymentRevision": "8",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "ffc32d65424a78bab8b5f2641dd62b1085bd5012",
+      "sync": "OutOfSync",
+      "health": "Healthy"
+    },
+    {
+      "utc": "2026-12-02T15:45:01.138930+00:00",
+      "image": "pfs-frontend:scrum30-7e9f9de",
+      "deploymentRevision": "9",
+      "updated": 1,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "ffc32d65424a78bab8b5f2641dd62b1085bd5012",
+      "sync": "Synced",
+      "health": "Progressing"
+    },
+    {
+      "utc": "2026-12-02T15:45:12.630810+00:00",
+      "image": "pfs-frontend:scrum30-7e9f9de",
+      "deploymentRevision": "9",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "ffc32d65424a78bab8b5f2641dd62b1085bd5012",
+      "sync": "Synced",
+      "health": "Progressing"
+    },
+    {
+      "utc": "2026-12-02T15:45:24.008093+00:00",
+      "image": "pfs-frontend:scrum30-7e9f9de",
+      "deploymentRevision": "9",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "ffc32d65424a78bab8b5f2641dd62b1085bd5012",
+      "sync": "Synced",
+      "health": "Healthy"
+    },
+    {
+      "utc": "2026-12-02T15:51:02.143508+00:00",
+      "image": "pfs-frontend:scrum30-7e9f9de",
+      "deploymentRevision": "10",
+      "updated": 1,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "0e95989f89137cd13dc3ca10e1d53dcb1c1e056e",
+      "sync": "Synced",
+      "health": "Progressing"
+    },
+    {
+      "utc": "2026-12-02T15:51:13.518126+00:00",
+      "image": "pfs-frontend:scrum30-7e9f9de",
+      "deploymentRevision": "10",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "0e95989f89137cd13dc3ca10e1d53dcb1c1e056e",
+      "sync": "Synced",
+      "health": "Progressing"
+    },
+    {
+      "utc": "2026-12-02T15:51:27.540904+00:00",
+      "image": "pfs-frontend:scrum30-7e9f9de",
+      "deploymentRevision": "10",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "0e95989f89137cd13dc3ca10e1d53dcb1c1e056e",
+      "sync": "Synced",
+      "health": "Healthy"
+    }
+  ]
+}

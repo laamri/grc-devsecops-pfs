@@ -1,0 +1,195 @@
+{
+  "http": {
+    "first": "2026-12-02T15:53:49.201418+00:00",
+    "last": "2026-12-02T16:03:49.392056+00:00",
+    "samples": 1201,
+    "http200html": 1201,
+    "errors": [],
+    "maxStartGapSeconds": 0.503826,
+    "maxDurationMs": 114.83
+  },
+  "clusterSamples": 212,
+  "clusterErrors": [],
+  "minAvailableReplicas": 2,
+  "images": {
+    "pfs-frontend:scrum30-7e9f9de": {
+      "firstObserved": "2026-12-02T15:53:47.964908+00:00",
+      "lastObserved": "2026-12-02T16:03:46.985852+00:00",
+      "deploymentRevisions": [
+        "10",
+        "12",
+        "13"
+      ],
+      "runtimeImageIDs": [
+        "docker.io/library/import-2026-11-29@sha256:3c5d95c09d0bce56732f3702e6e8c8a5bcc4605dbbece51bfce1ba889537ecae"
+      ],
+      "podNames": [
+        "frontend-8f8cb4968-gkccl",
+        "frontend-8f8cb4968-xvlgr",
+        "frontend-8f8cb4968-6pfxl",
+        "frontend-8f8cb4968-8bgrl",
+        "frontend-575759c968-g49kw",
+        "frontend-575759c968-r8kqb"
+      ]
+    },
+    "pfs-frontend:scrum36-b-f755995": {
+      "firstObserved": "2026-12-02T15:57:36.285581+00:00",
+      "lastObserved": "2026-12-02T16:01:36.098557+00:00",
+      "deploymentRevisions": [
+        "11"
+      ],
+      "runtimeImageIDs": [
+        "sha256:0db0e1cd0d6b737340b4af7014f426975a91bcc61a69ca72287408d76d916ed7"
+      ],
+      "podNames": [
+        "frontend-6d7867b4bd-5vsmj",
+        "frontend-6d7867b4bd-ncbdj"
+      ]
+    }
+  },
+  "transitions": [
+    {
+      "utc": "2026-12-02T15:53:47.964908+00:00",
+      "image": "pfs-frontend:scrum30-7e9f9de",
+      "deploymentRevision": "10",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "0e95989f89137cd13dc3ca10e1d53dcb1c1e056e",
+      "sync": "Synced",
+      "health": "Healthy"
+    },
+    {
+      "utc": "2026-12-02T15:57:33.388736+00:00",
+      "image": "pfs-frontend:scrum30-7e9f9de",
+      "deploymentRevision": "10",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+      "sync": "OutOfSync",
+      "health": "Healthy"
+    },
+    {
+      "utc": "2026-12-02T15:57:36.285581+00:00",
+      "image": "pfs-frontend:scrum36-b-f755995",
+      "deploymentRevision": "11",
+      "updated": 1,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+      "sync": "Synced",
+      "health": "Progressing"
+    },
+    {
+      "utc": "2026-12-02T15:57:47.538954+00:00",
+      "image": "pfs-frontend:scrum36-b-f755995",
+      "deploymentRevision": "11",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+      "sync": "Synced",
+      "health": "Progressing"
+    },
+    {
+      "utc": "2026-12-02T15:58:02.701305+00:00",
+      "image": "pfs-frontend:scrum36-b-f755995",
+      "deploymentRevision": "11",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "0499afebf7b8f7a48a0a35a6cf62388fce506811",
+      "sync": "Synced",
+      "health": "Healthy"
+    },
+    {
+      "utc": "2026-12-02T16:01:36.098557+00:00",
+      "image": "pfs-frontend:scrum36-b-f755995",
+      "deploymentRevision": "11",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+      "sync": "OutOfSync",
+      "health": "Healthy"
+    },
+    {
+      "utc": "2026-12-02T16:01:38.973604+00:00",
+      "image": "pfs-frontend:scrum30-7e9f9de",
+      "deploymentRevision": "12",
+      "updated": 1,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+      "sync": "Synced",
+      "health": "Progressing"
+    },
+    {
+      "utc": "2026-12-02T16:01:50.274789+00:00",
+      "image": "pfs-frontend:scrum30-7e9f9de",
+      "deploymentRevision": "12",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+      "sync": "Synced",
+      "health": "Progressing"
+    },
+    {
+      "utc": "2026-12-02T16:02:01.652138+00:00",
+      "image": "pfs-frontend:scrum30-7e9f9de",
+      "deploymentRevision": "12",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "691ed2efa5e678902d49f7c34340b026f5e962c7",
+      "sync": "Synced",
+      "health": "Healthy"
+    },
+    {
+      "utc": "2026-12-02T16:02:35.761334+00:00",
+      "image": "pfs-frontend:scrum30-7e9f9de",
+      "deploymentRevision": "12",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "f75599507b84490e5ab753bc446f1c801d50517d",
+      "sync": "OutOfSync",
+      "health": "Healthy"
+    },
+    {
+      "utc": "2026-12-02T16:02:38.633567+00:00",
+      "image": "pfs-frontend:scrum30-7e9f9de",
+      "deploymentRevision": "13",
+      "updated": 1,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "f75599507b84490e5ab753bc446f1c801d50517d",
+      "sync": "Synced",
+      "health": "Progressing"
+    },
+    {
+      "utc": "2026-12-02T16:02:49.978482+00:00",
+      "image": "pfs-frontend:scrum30-7e9f9de",
+      "deploymentRevision": "13",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "f75599507b84490e5ab753bc446f1c801d50517d",
+      "sync": "Synced",
+      "health": "Progressing"
+    },
+    {
+      "utc": "2026-12-02T16:03:01.608213+00:00",
+      "image": "pfs-frontend:scrum30-7e9f9de",
+      "deploymentRevision": "13",
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "gitRevision": "f75599507b84490e5ab753bc446f1c801d50517d",
+      "sync": "Synced",
+      "health": "Healthy"
+    }
+  ]
+}

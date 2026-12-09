@@ -1,0 +1,18 @@
+{
+  "baselineRun": {
+    "conclusion": "failure",
+    "databaseId": 46776014171,
+    "headSha": "f75599507b84490e5ab753bc446f1c801d50517d",
+    "status": "completed",
+    "url": "https://github.com/laamri/grc-devsecops-pfs/actions/runs/46776014171"
+  },
+  "failedJobs": [
+    {
+      "name": "Build backend and frontend without AWS",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Enforce Docker image security gate"
+      ]
+    }
+  ]
+}
