@@ -32,7 +32,6 @@ jobs:
           fi
           {
             echo "TARGET_URL=$target"
-            echo "Target validated as an explicit http(s) URL."
           } >> "$GITHUB_ENV"
 
       - name: Run non-destructive OWASP ZAP baseline scan
@@ -40,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dast-report
-          docker run --rm --network host \
+          docker run --rm --network host --user "$(id -u):$(id -g)" -e HOME=/tmp \
             -v "$PWD/dast-report:/zap/wrk/:rw" \
             ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py \
@@ -50,7 +49,7 @@ jobs:
               -r dast-report.html \
               -I
 
-      - name: Enforce critical and high findings gate
+      - name: Enforce medium and high findings gate
         if: always()
         shell: bash
         run: |
@@ -60,8 +59,9 @@ jobs:
             echo "::error::DAST JSON report was not generated."
             exit 1
           fi
+          jq -e '.site | type == "array" and length > 0 and all(.[]; (.alerts | type == "array") and all(.alerts[]; .riskcode == "0" or .riskcode == "1" or .riskcode == "2" or .riskcode == "3"))' "$report" > /dev/null
           high_count=$(jq '[.site[]?.alerts[]? | select(.riskcode == "3" or .riskcode == "2")] | length' "$report")
-          echo "High/Critical findings: $high_count"
+          echo "Medium/High findings: $high_count"
           if (( high_count > 0 )); then
             jq -r '.site[]?.alerts[]? | select(.riskcode == "3" or .riskcode == "2") | "- [\(.riskcode)] \(.name)"' "$report"
             exit 1
@@ -69,7 +69,7 @@ jobs:
 
       - name: Upload DAST evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: dast-reports-${{ github.run_id }}
           path: dast-report/

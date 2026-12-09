@@ -10,6 +10,17 @@ permissions:
   contents: read
 
 jobs:
+  workflow-checks:
+    name: Workflow dependency and security gate regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install PyYAML==6.0.3
+      - run: python scripts/test_workflows.py
+
   terraform-checks:
     name: Terraform validation and security guardrails
     runs-on: ubuntu-latest
@@ -19,8 +30,8 @@ jobs:
       run:
         working-directory: infra/terraform
     steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/checkout@v7.0.1
+      - uses: hashicorp/setup-terraform@v4.0.1
         with:
           terraform_version: 1.15.8
       - run: terraform init -backend=false -input=false -lockfile=readonly
@@ -32,11 +43,11 @@ jobs:
     name: Kubernetes manifests US17
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - uses: azure/setup-kubectl@v4
+      - uses: azure/setup-kubectl@v5.2.0
         with:
           version: 'v1.36.1'
       - run: python -m pip install PyYAML==6.0.3
@@ -51,12 +62,12 @@ jobs:
 
     steps:
     - name: Checkout Code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 0
 
     - name: Detect secrets with Gitleaks
-      uses: gitleaks/gitleaks-action@v2
+      uses: gitleaks/gitleaks-action@v3.0.0
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -75,7 +86,7 @@ jobs:
 
     - name: Upload security scan reports
       if: always()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: security-scan-reports
         path: |
@@ -84,7 +95,7 @@ jobs:
           trivy-results.sarif
         if-no-files-found: ignore
 
-  
+
   iac-scan:
     name: Terraform IaC Security Scan
     runs-on: ubuntu-latest
@@ -93,7 +104,7 @@ jobs:
 
     steps:
       - name: Checkout source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Scan Terraform with Trivy
         id: terraform_scan
@@ -110,7 +121,7 @@ jobs:
 
       - name: Upload Terraform security report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: terraform-security-report
           path: terraform-scan.json
@@ -138,7 +149,7 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Run Semgrep SAST & Quality Gate
         run: |
@@ -156,55 +167,48 @@ jobs:
 
       - name: Upload Semgrep SAST Report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: sast-semgrep-report
           path: semgrep-results.sarif
           if-no-files-found: warn
-  
-  
+
+
   # 1. CI for Python FastAPI Microservices
   backend-ci:
     runs-on: ubuntu-latest
     strategy:
       matrix:
         # Runs the job twice: once for Auth Service, once for Task Service
-        service: [auth_service, task_service] 
-    
+        service: [auth_service, task_service]
+
     steps:
     - name: Checkout Code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7.0.1
 
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v6
       with:
         python-version: '3.11'
         cache: 'pip'
 
     - name: Install Python Dependencies
-      # Uses a conditional check so the pipeline doesn't fail if the folders aren't created yet
       run: |
         python -m pip install --upgrade pip
-        if [ -d "${{ matrix.service }}" ]; then
-          cd ${{ matrix.service }}
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          pip install pytest flake8
-        else
-          echo "Directory ${{ matrix.service }} not found yet. Skipping."
-        fi
+        cd "${{ matrix.service }}"
+        pip install -r requirements.txt
+        pip install pytest flake8
 
     - name: Lint and Test (FastAPI)
       run: |
-        set -o pipefail
-        if [ -d "${{ matrix.service }}" ]; then
-          cd ${{ matrix.service }}
-          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
-          pytest -q --junitxml="${{ github.workspace }}/${{ matrix.service }}-pytest.xml" | tee "${{ github.workspace }}/${{ matrix.service }}-pytest.log"
-        fi
+        set -euo pipefail
+        cd "${{ matrix.service }}"
+        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+        pytest -q --junitxml="${{ github.workspace }}/${{ matrix.service }}-pytest.xml" | tee "${{ github.workspace }}/${{ matrix.service }}-pytest.log"
 
     - name: Upload backend test report
       if: always()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: ${{ matrix.service }}-test-report
         path: |
@@ -216,10 +220,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout Code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7.0.1
 
     - name: Set up Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v6
       with:
         node-version: '20'
         cache: 'npm'
@@ -238,7 +242,7 @@ jobs:
 
     - name: Upload frontend validation report
       if: always()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: frontend-test-report
         path: |
@@ -249,12 +253,12 @@ jobs:
   docker-images:
     name: Build backend and frontend without AWS
     runs-on: ubuntu-latest
-    needs: [backend-ci, frontend-ci, security-scan, sast-scan,]
+    needs: [backend-ci, frontend-ci, security-scan, sast-scan, workflow-checks, terraform-checks, kubernetes-manifests, iac-scan]
     # Default success() semantics skip this job if any required job fails/is skipped.
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - name: Build backend and frontend without AWS
         shell: bash
         run: |
@@ -266,7 +270,7 @@ jobs:
           docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             -f frontend/Dockerfile -t pfs-frontend:ci frontend/
 
-      
+
       # SCRUM-32: scan the built backend image
       - name: Scan backend Docker image
         id: backend_image_scan
@@ -298,7 +302,7 @@ jobs:
       # Preserve reports even when vulnerabilities are found
       - name: Upload Docker security reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: docker-image-security-reports
           path: |
@@ -330,7 +334,7 @@ jobs:
 
       - name: Upload images for this workflow run
         if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           # Stable across attempts so "rerun failed jobs" can reuse the build.
           name: ci-images-${{ github.run_id }}
@@ -343,7 +347,7 @@ jobs:
   publish-images:
     name: Publish immutable ECR images on develop
     runs-on: ubuntu-latest
-    needs: [docker-images, iac-scan]
+    needs: [docker-images, workflow-checks, iac-scan, terraform-checks, kubernetes-manifests]
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
     permissions:
       contents: read
@@ -402,7 +406,7 @@ jobs:
           registries: '132415609490'
 
       - name: Download the images built by the quality-gated job
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8.0.2
         with:
           name: ci-images-${{ github.run_id }}
 
@@ -475,19 +479,19 @@ jobs:
   security-evidence:
     name: Collect traceable security evidence
     if: always()
-    needs: [backend-ci, frontend-ci, security-scan, sast-scan, iac-scan , docker-images]
+    needs: [backend-ci, frontend-ci, security-scan, sast-scan, workflow-checks, terraform-checks, kubernetes-manifests, iac-scan, docker-images]
     runs-on: ubuntu-latest
     permissions:
       contents: read
       actions: read
     steps:
       - name: Checkout repository at tested commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Download backend test evidence
         if: always()
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8.0.2
         with:
           name: auth_service-test-report
           path: evidence/ci/auth_service
@@ -495,7 +499,7 @@ jobs:
       - name: Download task service test evidence
         if: always()
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8.0.2
         with:
           name: task_service-test-report
           path: evidence/ci/task_service
@@ -503,7 +507,7 @@ jobs:
       - name: Download frontend validation evidence
         if: always()
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8.0.2
         with:
           name: frontend-test-report
           path: evidence/ci/frontend
@@ -511,45 +515,48 @@ jobs:
       - name: Download secret and dependency scan evidence
         if: always()
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8.0.2
         with:
           name: security-scan-reports
           path: evidence/security/secrets-and-dependencies
 
-      
+
       - name: Download Terraform security evidence
         if: always()
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8.0.2
         with:
           name: terraform-security-report
           path: evidence/security/terraform
 
-      
+
       - name: Download Docker image security evidence
         if: always()
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8.0.2
         with:
           name: docker-image-security-reports
           path: evidence/security/docker-images
 
- 
+
 
       - name: Download SAST evidence
         if: always()
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8.0.2
         with:
           name: sast-semgrep-report
           path: evidence/security/sast
 
       - name: Build evidence index and checksums
+        env:
+          UPSTREAM_RESULTS: ${{ toJSON(needs) }}
         if: always()
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p evidence/metadata evidence/infrastructure
+          printf '%s\n' "$UPSTREAM_RESULTS" > evidence/metadata/job-results.json
           cp -R .github evidence/infrastructure/github-workflows
           if [[ -d infra ]]; then cp -R infra evidence/infrastructure/terraform; fi
           cat > evidence/metadata/run.json <<EOF
@@ -580,9 +587,10 @@ jobs:
 
       - name: Upload centralized evidence archive
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: security-evidence-${{ github.run_id }}
+          include-hidden-files: true
           path: evidence/
           if-no-files-found: error
           retention-days: 90

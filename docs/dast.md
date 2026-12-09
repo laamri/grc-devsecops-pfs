@@ -15,7 +15,7 @@ is passive/baseline-only and does not run active attack rules.
 
 The workflow rejects missing, non-HTTP(S), or whitespace-containing targets.
 Only URLs approved by the project owner may be configured. The quality gate
-fails when the ZAP report contains a High or Critical finding. Medium/Low
+fails when the ZAP report contains a Medium or High finding (ZAP risk codes 2 and 3). Low
 findings remain in the report for triage.
 
 ## False positives and safety

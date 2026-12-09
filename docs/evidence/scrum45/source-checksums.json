@@ -1,0 +1,52 @@
+[
+  {
+    "run": "46928998037",
+    "file": "backend-image-scan.json",
+    "sha256": "60bd4569ea345f7a49281487c7210109d0dfa3cf15e8bd8711dbefbe073a788a"
+  },
+  {
+    "run": "46928998037",
+    "file": "frontend-image-scan.json",
+    "sha256": "b84c70e4f44fae236ac236a81ada300fa36d51edde14ab4439e1cd4ea9a37f33"
+  },
+  {
+    "run": "46928998037",
+    "file": "sast-semgrep-report\\semgrep-results.sarif",
+    "sha256": "8f2cecc90a9e6667b8903047fa1eaf4dece1fe0591c54142c8b0d1450b2aa4c4"
+  },
+  {
+    "run": "46928998037",
+    "file": "security-scan-reports\\trivy-results.sarif",
+    "sha256": "41391eacd25c94a05fad0f8059be9d918e8b242c491893258be14c5f89eec4a6"
+  },
+  {
+    "run": "46928998037",
+    "file": "terraform-security-report\\terraform-scan.json",
+    "sha256": "da5d800d68ca061cf4bc12cb1b1e80cc8d61ecb6ded275a003565398a02cf1be"
+  },
+  {
+    "run": "48390688638",
+    "file": "backend-image-scan.json",
+    "sha256": "ba1b61a62a6c5b9a96d281057a0c73a23b1b6063debed97877aaf826806009bb"
+  },
+  {
+    "run": "48390688638",
+    "file": "frontend-image-scan.json",
+    "sha256": "dfe695b41d3e81a722d2cc3631a29e98c2923c2d41955a5424d2611de8122ce3"
+  },
+  {
+    "run": "48390688638",
+    "file": "sast-semgrep-report\\semgrep-results.sarif",
+    "sha256": "836155f13b4570983abe3147530596e6d8c15af6c4f19d4f405079c3987f73ba"
+  },
+  {
+    "run": "48390688638",
+    "file": "security-scan-reports\\trivy-results.sarif",
+    "sha256": "41391eacd25c94a05fad0f8059be9d918e8b242c491893258be14c5f89eec4a6"
+  },
+  {
+    "run": "48390688638",
+    "file": "terraform-security-report\\terraform-scan.json",
+    "sha256": "7c6e865378cfb378e1073370b9a34044924f136c37e5e95a52b7c4773a233766"
+  }
+]

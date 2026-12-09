@@ -1,0 +1,110 @@
+"""Offline workflow regression checks. Requires PyYAML, bash and jq in PATH."""
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CI = yaml.load((ROOT / '.github/workflows/ci.yml').read_text(), Loader=yaml.BaseLoader)
+DAST = yaml.load((ROOT / '.github/workflows/dast.yml').read_text(), Loader=yaml.BaseLoader)
+
+
+def step(workflow, job, name):
+    return next(s for s in workflow['jobs'][job]['steps'] if s.get('name') == name)
+
+
+class Workflows(unittest.TestCase):
+    def shell(self, script, directory, **env):
+        return subprocess.run([os.environ.get('BASH', 'bash'), '-e', '-c', script],
+                              cwd=directory, env={**os.environ, **env},
+                              capture_output=True, text=True)
+
+    def test_dependency_graph(self):
+        jobs = CI['jobs']
+
+        def ancestors(name, trail=()):
+            self.assertNotIn(name, trail, 'dependency cycle')
+            needs = jobs[name].get('needs', [])
+            if isinstance(needs, str):
+                needs = [needs]
+            result = set(needs)
+            for parent in needs:
+                self.assertIn(parent, jobs)
+                result |= ancestors(parent, (*trail, name))
+            return result
+
+        gates = {'backend-ci', 'frontend-ci', 'security-scan', 'sast-scan',
+                 'iac-scan', 'terraform-checks', 'kubernetes-manifests', 'workflow-checks'}
+        for job in ['docker-images', 'publish-images']:
+            self.assertTrue(gates <= ancestors(job))
+            self.assertNotIn('always()', jobs[job].get('if', ''))
+        self.assertEqual(jobs['security-evidence']['if'], 'always()')
+        self.assertTrue(gates <= ancestors('security-evidence'))
+        archive = step(CI, 'security-evidence', 'Upload centralized evidence archive')
+        self.assertEqual(archive['with']['include-hidden-files'], 'true')
+
+    def test_triggers_and_thresholds(self):
+        self.assertEqual(set(CI['on']), {'push', 'pull_request', 'workflow_dispatch'})
+        self.assertEqual(CI['on']['pull_request']['branches'], ['main', 'develop'])
+        self.assertEqual(set(DAST['on']), {'workflow_dispatch', 'schedule'})
+        self.assertIn("github.ref == 'refs/heads/develop'", CI['jobs']['publish-images']['if'])
+        for name in ['Scan backend Docker image', 'Scan frontend Docker image']:
+            settings = step(CI, 'docker-images', name)['with']
+            self.assertEqual(settings['severity'], 'HIGH,CRITICAL')
+            self.assertEqual(settings['exit-code'], '1')
+            self.assertNotIn('ignore-unfixed', settings)
+
+    def test_image_gate_outcomes(self):
+        script = step(CI, 'docker-images', 'Enforce Docker image security gate')['run']
+        with tempfile.TemporaryDirectory() as directory:
+            for backend in ['success', 'failure', 'skipped', 'cancelled']:
+                for frontend in ['success', 'failure', 'skipped', 'cancelled']:
+                    r = self.shell(script, directory, BACKEND_OUTCOME=backend,
+                                   FRONTEND_OUTCOME=frontend)
+                    self.assertEqual(r.returncode == 0,
+                                     backend == frontend == 'success', r.stderr)
+
+    def test_dast_report_gate(self):
+        self.assertIsNotNone(shutil.which('jq'))
+        script = step(DAST, 'dast', 'Enforce medium and high findings gate')['run']
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory) / 'dast-report'
+            folder.mkdir()
+            report = folder / 'dast-report.json'
+            self.assertNotEqual(self.shell(script, directory).returncode, 0)
+            for data, success in [({}, False), ({'site': []}, False),
+                                  ({'site': [{}]}, False)]:
+                report.write_text(json.dumps(data))
+                self.assertEqual(self.shell(script, directory).returncode == 0, success)
+            for risk, success in [('0', True), ('1', True), ('2', False),
+                                  ('3', False), ('invalid', False)]:
+                report.write_text(json.dumps({'site': [{'alerts': [
+                    {'riskcode': risk, 'name': 'synthetic regression fixture'}]}]}))
+                r = self.shell(script, directory)
+                self.assertEqual(r.returncode == 0, success, r.stderr)
+            report.write_text('{broken')
+            self.assertNotEqual(self.shell(script, directory).returncode, 0)
+
+    def test_dast_target_environment_file(self):
+        script = step(DAST, 'dast', 'Validate authorized target')['run']
+        with tempfile.TemporaryDirectory() as directory:
+            envfile = Path(directory) / 'env'
+            for target, valid in [('', False), ('file:///tmp/no', False),
+                                  ('https://example.test/\nINJECTED=1', False),
+                                  ('https://example.test/', True)]:
+                envfile.write_text('')
+                r = self.shell(script, directory, REQUESTED_TARGET=target,
+                               GITHUB_ENV=envfile.as_posix())
+                self.assertEqual(r.returncode == 0, valid, r.stderr)
+                if valid:
+                    self.assertEqual(envfile.read_text(), f'TARGET_URL={target}\n')
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
