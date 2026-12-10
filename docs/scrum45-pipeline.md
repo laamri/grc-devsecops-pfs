@@ -1,5 +1,9 @@
 # SCRUM-45 — Fiabiliser le pipeline CI/CD
 
+> Suite de l'intervention avec remédiation des images : voir
+> [le bilan SCRUM-45 / SCRUM-46](scrum46-images.md). Les comptes et conclusions
+> ci-dessous décrivent les runs historiques, avant cette remédiation locale.
+
 ## Périmètre et diagnostic
 
 Branche locale : `feature/SCRUM-45-fiabiliser-pipeline`, depuis develop

@@ -1,0 +1,149 @@
+{
+  "baseline_run": "https://github.com/laamri/grc-devsecops-pfs/actions/runs/48427015910",
+  "baseline_sha": "2b8f5ad7df051a03dd2439fcc6a7e214f1a1c45d",
+  "scope": "Published backend and frontend runtime images, linux/amd64; build/test stages are not published or covered by these zero-finding results.",
+  "trivy_image": "aquasec/trivy:0.70.0@sha256:be1190afcb28352bfddc4ddeb71470835d16462af68d310f9f4bca710961a41e",
+  "image_gate": {
+    "severity": "HIGH,CRITICAL",
+    "scanners": "vuln",
+    "exit_code": 1,
+    "ignore_unfixed": false,
+    "exclusions_added": false
+  },
+  "images": {
+    "backend": {
+      "tag": "pfs-backend:scrum46",
+      "image_id": "sha256:45a04615762d6d80614525904029ea0161f87975a84dc2702a0f46b345280058",
+      "os": {
+        "Family": "alpine",
+        "Name": "3.25.0"
+      },
+      "before_occurrences": 92,
+      "before_unique_cves": 33,
+      "before_by_severity": {
+        "UNKNOWN": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "LOW": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "MEDIUM": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "HIGH": {
+          "occurrences": 90,
+          "unique_cves": 31
+        },
+        "CRITICAL": {
+          "occurrences": 2,
+          "unique_cves": 2
+        }
+      },
+      "after_by_severity": {
+        "UNKNOWN": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "LOW": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "MEDIUM": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "HIGH": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "CRITICAL": {
+          "occurrences": 0,
+          "unique_cves": 0
+        }
+      },
+      "gate_exit_code": 0,
+      "all_severities_report_sha256": "13cb7dc64890bbea651135a0bf00d89e1724f507686e948381fc857304b42e32",
+      "gate_report_sha256": "bd5a79b26e87808caab6f231101558da9bd5e3fda41d0ab52c842d723e338627"
+    },
+    "frontend": {
+      "tag": "pfs-frontend:scrum46",
+      "image_id": "sha256:de96959284e0f26beb930e58e34325d43e10558311dd44a2fc61392c580abc6e",
+      "os": {
+        "Family": "alpine",
+        "Name": "3.25.0"
+      },
+      "before_occurrences": 42,
+      "before_unique_cves": 37,
+      "before_by_severity": {
+        "UNKNOWN": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "LOW": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "MEDIUM": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "HIGH": {
+          "occurrences": 41,
+          "unique_cves": 36
+        },
+        "CRITICAL": {
+          "occurrences": 1,
+          "unique_cves": 1
+        }
+      },
+      "after_by_severity": {
+        "UNKNOWN": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "LOW": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "MEDIUM": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "HIGH": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "CRITICAL": {
+          "occurrences": 0,
+          "unique_cves": 0
+        }
+      },
+      "gate_exit_code": 0,
+      "all_severities_report_sha256": "0fd32ec40cd13e393e8375ae78f473be8d314c9483f476df0bb4899d6aeeb6b1",
+      "gate_report_sha256": "a09356f2c5e2390b4b0dde62fc20f3d35ff2d3128e42b1ade8fc5233b9cf9648"
+    }
+  },
+  "source_sha256": {
+    ".dockerignore": "289b7dae5430002df2ff91fb25c2f36ea54174a0279843a2cc3f5af1644244bd",
+    "backend/Dockerfile": "2a751a0668048496150cb7ffed22a9f42cca8da6dc425f865f08157f048579ac",
+    "backend/toolchain.lock": "6c05f0fc1411be2b0c0ee84d82dcaf0ddbacad5eef217a4a4979f9c5c32dbe64",
+    "backend/requirements.lock": "b0127abb70b646af049c820dec7f55bb8e0f22380519d293b490d808772aada5",
+    "frontend/Dockerfile": "10ec18dcdebbd195e1be0494b453b7ba12b08211d8d0eba73bfa6190782c25e9",
+    "frontend/package.json": "f30319b47c59753d0079277699156c88e3d5ba6a2f6f62164997441a0f093add",
+    "frontend/package-lock.json": "46e0f0b6fbb90e638f148ff2e929ba3580f1be7089a9e73df959e1d2f12a2bf8",
+    "scripts/validate_compose.py": "9dca39c78ffb99c114013b9c03a66e57766709da01351066bd2d417a934c027e",
+    "scripts/validate_images.py": "248dfa708e95a86d0cc3365d8117e51e81101c03e73876467b7b6ac263d11187",
+    ".github/workflows/ci.yml": "5592708605952c4cb40ef8840be1f32444fc8411422d4deb9e9347766a990282",
+    ".github/workflows/dast.yml": "fccd5a66cafb5a291afc38fbfeda3be7b2c07a08bc9e866e8ddbb9354eef1ba8"
+  },
+  "source_hash_note": "SHA-256 after CRLF-to-LF normalization; used to match tested content across Windows and GitHub Linux.",
+  "limitations": [
+    "Local results; a new GitHub Actions run must validate the pushed commit.",
+    "Trivy 0.70.0 warns Alpine 3.25 is absent from its EOL list; package vulnerability detection runs normally.",
+    "No ECR publication, DAST network scan, AWS API calls or AWS resources.",
+    "Baseline contains only HIGH/CRITICAL; after reports include every severity. Different scan dates and distributions; not a proof of absence of all vulnerabilities."
+  ]
+}

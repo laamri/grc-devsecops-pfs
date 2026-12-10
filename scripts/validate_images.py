@@ -102,14 +102,19 @@ def main():
         run('docker', 'build', '-t', 'pfs-frontend:us06', 'frontend', cwd=clean)
         backend = inspect_image('pfs-backend:us06')
         frontend = inspect_image('pfs-frontend:us06')
-        # Test tools are installed only in a disposable container, never in the final image.
+        # The production backend deliberately has no package installers. Test
+        # the same locked application venv in the disposable builder instead.
+        backend_tests = PREFIX + '-backend-tests'
+        run('docker', 'build', '--target', 'builder', '-t', backend_tests,
+            '-f', 'backend/Dockerfile', '.', cwd=clean)
         for service in ('auth_service', 'task_service'):
             run('docker', 'run', '--rm', '--user', '0', '--mount',
                 f'type=bind,source={clean},target=/src,readonly', '-w', f'/src/{service}',
-                backend, 'sh', '-c',
-                'pip install --no-cache-dir pytest==8.4.2 httpx==0.28.1 flake8==7.3.0 >/dev/null && '
-                'flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics && '
-                'pytest -q -p no:cacheprovider')
+                backend_tests, 'sh', '-c',
+                'python -m pip --python /opt/venv install --no-cache-dir '
+                'pytest==8.4.2 httpx==0.28.1 flake8==7.3.0 >/dev/null && '
+                '/opt/venv/bin/flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics && '
+                '/opt/venv/bin/pytest -q -p no:cacheprovider')
         REPORT['api_tests'] = 'Both existing pytest suites and targeted flake8 passed'
         REPORT['frontend_checks'] = 'npm ci, npm run lint and npm run build passed in Docker builder'
         run('docker', 'network', 'create', NETWORK, capture=True)
