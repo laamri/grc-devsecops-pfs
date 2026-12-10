@@ -197,3 +197,117 @@ mount du dépôt complet a été arrêté avant résultat pour utiliser cette co
 Les limites signalées par Semgrep restent visibles : un fichier de plus de
 1 Mo et douze fichiers ignorés par ses patterns existants ; aucune nouvelle
 exclusion ajoutée. Une nouvelle exécution GitHub après push reste nécessaire.
+
+## Vérification du run 48427015910 — 10 décembre 2026
+
+Branche vérifiée : `feature/SCRUM-45-fiabiliser-pipeline`. HEAD local et distant :
+`2b8f5ad7df051a03dd2439fcc6a7e214f1a1c45d`, arbre de travail propre avant audit.
+Le [run push 48427015910](https://github.com/laamri/grc-devsecops-pfs/actions/runs/48427015910)
+est le dernier run de cette branche observé. Il valide le correctif Semgrep du
+run précédent : neuf jobs de contrôle réussis, builds Docker réussis, collecte
+des preuves réussie. Seul le gate des images échoue ; ECR est skipped.
+
+Les rapports ont été téléchargés depuis `docker-image-security-reports`
+(artefact `16344224162`). Les logs montrent Trivy 0.70.0, l'analyse Debian/Python
+du backend et Alpine/npm du frontend, puis un code de sortie 1 pour chacun.
+Les deux JSON de schéma 2 contiennent des résultats et vulnérabilités.
+Aucune erreur technique de scan observée : les deux échecs sont dus aux findings,
+puis le gate bloque leurs outcomes `failure`, malgré les conclusions `success`
+affichées avec `continue-on-error`. Ce comportement est conservé.
+
+| Image | HIGH occurrences / CVE uniques | CRITICAL occurrences / CVE uniques | Total occurrences / CVE uniques |
+|---|---:|---:|---:|
+| Backend | 90 / 31 | 2 / 2 | 92 / 33 |
+| Frontend | 41 / 36 | 1 / 1 | 42 / 37 |
+
+Les 134 occurrences représentent 70 CVE distinctes sur les deux images.
+Les niveaux UNKNOWN/LOW/MEDIUM ne figurent pas dans ces rapports filtrés
+HIGH/CRITICAL : cela ne prouve pas leur absence. Une occurrence est une entrée
+du rapport pour un paquet et une cible ; plusieurs paquets ou chemins peuvent
+porter la même CVE. Aucun doublon exact dans l'inventaire exporté.
+
+Le [nouvel inventaire CSV](evidence/scrum45/48427015910/vulnerabilities.csv)
+donne chaque paquet, chemin, version installée, FixedVersion, statut et URL.
+Le [résumé JSON](evidence/scrum45/48427015910/summary.json) conserve les comptes,
+empreintes SHA-256 des rapports originaux et statuts des jobs de ce run.
+Les rapports bruts téléchargés restent hors Git dans
+`%TEMP%/scrum45-run-48427015910/images`.
+
+SCRUM-46 doit traiter les paquets Debian et les copies Python jaraco.context/wheel
+du backend, puis BusyBox/OpenSSL et les dépendances npm du frontend, notamment
+tar (22 occurrences) et cross-spawn. Les trois occurrences CRITICAL sont :
+
+- Backend : CVE-2025-7458, libsqlite3-0 `3.40.1-2+deb12u2`, FixedVersion absente.
+- Backend : CVE-2023-45853, zlib1g `1:1.2.13.dfsg-1`, FixedVersion absente.
+- Frontend : CVE-2026-137199, cross-spawn `7.0.6`, FixedVersion `7.1.0, 6.0.7`.
+
+72 occurrences backend n'indiquent aucune FixedVersion, contre zéro frontend.
+Ces valeurs sont celles de l'instantané Trivy, à revérifier lors de SCRUM-46.
+
+### Dépendances, artefacts, caches et avertissements
+
+Le graphe bloque le build sur tout contrôle amont non réussi, puis bloque ECR
+sur le build et ses scans. La publication est limitée aux push develop.
+Le collecteur `always()` conserve les résultats même quand le gate bloque.
+L'archive `security-evidence-48427015910` a été téléchargée : ses 41 empreintes
+SHA256SUMS sont valides, les deux rapports images sont identiques aux originaux,
+les workflows et le lockfile Terraform sont présents, et job-results.json
+enregistre bien l'échec Docker. Tous ses téléchargements de preuves ont réussi.
+Les caches pip, npm, binaire Trivy et base Trivy ont été restaurés sans erreur.
+Les noms des artefacts et leurs consommateurs correspondent. Le transfert des
+images vers ECR reste non exécuté sur cette branche.
+
+Avertissements à conserver dans l'interprétation des résultats :
+
+- Trivy IaC ignore une règle CloudFront exigeant Trivy >= 0.72.0. Aucune
+  ressource CloudFront n'existe dans ce dépôt ; ce n'est pas un échec technique
+  des scans images. Une mise à niveau de l'outil sera à vérifier séparément.
+- Les variables Terraform `eks_admin_role_arns` et `terraform_trusted_role_arns`
+  ne sont pas fournies au scan statique : son évaluation de leurs valeurs reste
+  limitée. Les validations et tests Terraform passent, sans prouver la sécurité
+  de futures valeurs de déploiement.
+- L'avertissement Alpine 3.24 absent de la liste EOL limite l'information de
+  support de l'OS ; il n'empêche pas l'analyse des paquets.
+- Sévérités provenant d'autres fournisseurs, détection de licences Python
+  ignorée faute de site-packages, dépréciations Starlette/httpx et runtimes
+  d'actions (`punycode`, `url.parse`, `Buffer`) : aucun ne cause le gate rouge.
+
+Aucun défaut technique supplémentaire nécessitant de modifier CI ou DAST n'a
+été identifié. Aucun seuil, scan, exclusion, dépendance ou Dockerfile modifié.
+Cette intervention corrige le bilan documentaire devenu obsolète et ajoute
+les preuves du run réellement exécuté après le correctif Semgrep.
+
+### Validation locale et vérification après push
+
+Validation locale de cette intervention : six tests de workflows réussis
+(dont les 16 combinaisons du gate images et les fixtures DAST hors réseau),
+actionlint 1.7.12 réussi sur les deux workflows, contrat Kubernetes réussi.
+Les tests applicatifs, Terraform et builds ne sont pas relancés localement :
+ils sont réussis sur GitHub au SHA audité et aucun code exécutable ne change ici.
+
+Après le push manuel, retrouver le run correspondant au **nouveau SHA**, plutôt
+que relancer l'ancien run qui conserverait l'ancien commit :
+
+```powershell
+git push origin feature/SCRUM-45-fiabiliser-pipeline
+gh run list --repo laamri/grc-devsecops-pfs --branch feature/SCRUM-45-fiabiliser-pipeline --commit (git rev-parse HEAD) --limit 5
+gh run view <RUN_ID> --repo laamri/grc-devsecops-pfs
+gh run view <RUN_ID> --repo laamri/grc-devsecops-pfs --log-failed
+gh run download <RUN_ID> --repo laamri/grc-devsecops-pfs --name docker-image-security-reports --dir <DOSSIER_VIDE>
+```
+
+Vérifier les neuf contrôles, les deux builds/scans et leurs rapports, puis
+l'archive centralisée, ses statuts et ses empreintes. Le gate peut et doit rester
+rouge tant que les images comportent des HIGH/CRITICAL. Les comptes peuvent
+évoluer avec les bases/images non figées. ECR doit rester skipped sur feature
+et PR ; sa publication réelle est **non validée**, à tester ultérieurement dans
+un environnement autorisé. Le DAST reste **non validé** : les deux derniers
+runs programmés `47811380416` et `46410818935` sont skipped ; les tests synthétiques
+ne valident ni ZAP dans Docker ni une cible réelle. Un futur dispatch exige une
+cible de test expressément autorisée et la vérification des rapports JSON/HTML
+et du gate Medium/High. Aucun scan réseau DAST ni appel AWS n'a été lancé ;
+aucune ressource AWS créée.
+
+**Le seul échec du dernier run CI est le gate images qui détecte correctement
+des vulnérabilités. La CI n'est pas verte. Les contrôles exécutés de SCRUM-45
+sont validés sur GitHub ; ECR et DAST restent non validés.**
