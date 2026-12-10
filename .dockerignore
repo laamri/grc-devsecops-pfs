@@ -2,6 +2,7 @@
 !backend/
 !backend/Dockerfile
 !backend/requirements.lock
+!backend/toolchain.lock
 !auth_service/
 !auth_service/main.py
 !task_service/
