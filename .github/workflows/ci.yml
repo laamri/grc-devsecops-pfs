@@ -67,12 +67,16 @@ jobs:
         fetch-depth: 0
 
     - name: Detect secrets with Gitleaks
+      id: gitleaks_scan
       uses: gitleaks/gitleaks-action@v3.0.0
+      continue-on-error: true
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Scan dependencies and filesystem with Trivy
+      id: dependency_scan
       uses: aquasecurity/trivy-action@v0.36.0
+      continue-on-error: true
       with:
         scan-type: fs
         scan-ref: .
@@ -90,10 +94,23 @@ jobs:
       with:
         name: security-scan-reports
         path: |
-          gitleaks-report.json
-          gitleaks.sarif
+          results.sarif
           trivy-results.sarif
-        if-no-files-found: ignore
+        if-no-files-found: error
+
+    - name: Enforce secrets and dependency security gate
+      if: always()
+      shell: bash
+      env:
+        GITLEAKS_OUTCOME: ${{ steps.gitleaks_scan.outcome }}
+        DEPENDENCY_OUTCOME: ${{ steps.dependency_scan.outcome }}
+      run: |
+        if [[ "$GITLEAKS_OUTCOME" != "success" ||
+              "$DEPENDENCY_OUTCOME" != "success" ]]; then
+          echo "::error::Secrets and dependency security gate failed."
+          exit 1
+        fi
+        echo "Both secrets and dependency scans passed."
 
 
   iac-scan:
@@ -531,12 +548,20 @@ jobs:
 
 
       - name: Download Docker image security evidence
-        if: always()
+        if: always() && needs.docker-images.result != 'skipped'
         continue-on-error: true
         uses: actions/download-artifact@v8.0.2
         with:
           name: docker-image-security-reports
           path: evidence/security/docker-images
+
+      - name: Record skipped Docker image security evidence
+        if: always() && needs.docker-images.result == 'skipped'
+        shell: bash
+        run: |
+          mkdir -p evidence/security/docker-images
+          printf '%s\n' 'NOT RUN: docker-images was skipped. No image security report is expected; inspect metadata/job-results.json for upstream results.' \
+            > evidence/security/docker-images/NOT-RUN.txt
 
 
 

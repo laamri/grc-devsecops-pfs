@@ -90,6 +90,39 @@ class Workflows(unittest.TestCase):
                     self.assertEqual(r.returncode == 0,
                                      backend == frontend == 'success', r.stderr)
 
+    def test_secrets_dependency_gate_outcomes(self):
+        job = CI['jobs']['security-scan']
+        for name in ['Detect secrets with Gitleaks',
+                     'Scan dependencies and filesystem with Trivy']:
+            self.assertEqual(step(CI, 'security-scan', name)['continue-on-error'], 'true')
+        gate = step(CI, 'security-scan', 'Enforce secrets and dependency security gate')
+        self.assertEqual(gate['if'], 'always()')
+        self.assertEqual(job['steps'][-1], gate)
+        with tempfile.TemporaryDirectory() as directory:
+            for secrets in ['success', 'failure', 'skipped', 'cancelled']:
+                for dependencies in ['success', 'failure', 'skipped', 'cancelled']:
+                    result = self.shell(gate['run'], directory,
+                                        GITLEAKS_OUTCOME=secrets,
+                                        DEPENDENCY_OUTCOME=dependencies)
+                    self.assertEqual(result.returncode == 0,
+                                     secrets == dependencies == 'success', result.stderr)
+
+    def test_security_evidence_paths_and_skipped_jobs(self):
+        upload = step(CI, 'security-scan', 'Upload security scan reports')
+        self.assertEqual(set(upload['with']['path'].split()),
+                         {'results.sarif', 'trivy-results.sarif'})
+        self.assertEqual(upload['if'], 'always()')
+        self.assertEqual(upload['with']['if-no-files-found'], 'error')
+        download = step(CI, 'security-evidence', 'Download Docker image security evidence')
+        skipped = step(CI, 'security-evidence', 'Record skipped Docker image security evidence')
+        self.assertEqual(download['if'], "always() && needs.docker-images.result != 'skipped'")
+        self.assertEqual(skipped['if'], "always() && needs.docker-images.result == 'skipped'")
+        with tempfile.TemporaryDirectory() as directory:
+            result = self.shell(skipped['run'], directory)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            marker = Path(directory) / 'evidence/security/docker-images/NOT-RUN.txt'
+            self.assertTrue(marker.read_text().startswith('NOT RUN:'))
+
     def test_dast_report_gate(self):
         self.assertIsNotNone(shutil.which('jq'))
         script = step(DAST, 'dast', 'Enforce medium and high findings gate')['run']

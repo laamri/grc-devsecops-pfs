@@ -315,3 +315,80 @@ aucune ressource AWS créée.
 **Le seul échec du dernier run CI est le gate images qui détecte correctement
 des vulnérabilités. La CI n'est pas verte. Les contrôles exécutés de SCRUM-45
 sont validés sur GitHub ; ECR et DAST restent non validés.**
+
+## Suivi du run 48634851905 — Gitleaks et preuves
+
+Audit du 11 décembre 2026, branche `feature/SCRUM-45-fiabiliser-pipeline`,
+arbre propre au départ, HEAD `cacd7be98107943adb58c0f729f88329a80a937f`.
+Le [run 48634851905](https://github.com/laamri/grc-devsecops-pfs/actions/runs/48634851905)
+échoue sur Gitleaks. Les autres contrôles exécutés réussissent ; Trivy filesystem
+et les builds/scans images ne sont pas exécutés après cet échec amont.
+
+Rapport Gitleaks téléchargé depuis l'artefact `16450033640`. Les valeurs
+détectées ne sont reproduites ni ici ni dans le résumé versionné.
+
+| Règle | Fichier | Ligne | Commit |
+|---|---|---:|---|
+| generic-api-key | docs/evidence/scrum46/backend-trivy.json | 70 | cacd7be98107943adb58c0f729f88329a80a937f |
+| generic-api-key | docs/evidence/scrum46/backend-trivy.json | 194 | cacd7be98107943adb58c0f729f88329a80a937f |
+
+Les deux occurrences sont des **faux positifs**, pas des données de test ni
+des secrets réels : elles recopient la même empreinte publique de vérification
+GPG dans l'historique et l'environnement de l'image officielle Python.
+La correspondance exacte et l'usage `gpg --recv-keys` pour vérifier les sources
+ont été contrôlés dans le [Dockerfile Python officiel](https://github.com/docker-library/python/blob/master/3.11/alpine3.25/Dockerfile),
+sans afficher l'empreinte. Aucun secret réel suspecté ; aucune révocation ou
+rotation d'identifiant n'est nécessaire pour ces findings.
+
+`.gitleaksignore` contient seulement leurs deux identifiants exacts
+commit/fichier/règle/ligne, conformément au mécanisme de
+[fingerprints de Gitleaks](https://github.com/gitleaks/gitleaks#-gitleaksignore).
+Le rapport Trivy original reste intact, ainsi que ses empreintes de traçabilité.
+Supprimer ces lignes seulement du dernier état du dépôt ne corrigerait pas
+leur présence dans le commit historique déjà poussé. Aucun historique Git
+n'est réécrit, aucun fichier entier ni règle entière n'est exclu.
+
+Deux causes distinctes expliquent les artefacts manquants :
+
+- `security-scan-reports` : l'upload attendait `gitleaks.sarif` et un JSON non
+  produit, alors que [gitleaks-action v3.0.0](https://github.com/gitleaks/gitleaks-action/blob/v3.0.0/src/gitleaks.js)
+  écrit `results.sarif`. Après l'échec Gitleaks, Trivy était skipped ; aucun des
+  chemins attendus n'existait. `if-no-files-found: ignore` masquait cet upload vide.
+  Le rapport Gitleaks restait disponible dans l'artefact propre à l'action.
+- `docker-image-security-reports` : le build était correctement skipped à cause
+  du contrôle de sécurité amont en échec. Aucun rapport image n'était attendu.
+
+La CI archive maintenant `results.sarif` et `trivy-results.sarif`. Les deux scans
+utilisent `continue-on-error` pour permettre leur exécution et la collecte
+indépendante des preuves, puis un gate `always()` bloque si l'un des outcomes
+n'est pas `success`, y compris erreur technique, skipped ou cancelled.
+Un upload vide échoue désormais explicitement. Les règles Gitleaks par défaut,
+le checkout complet, les seuils et filtres Trivy restent inchangés.
+
+Le collecteur ne télécharge plus un rapport Docker quand le job est skipped ;
+il archive `NOT-RUN.txt` et les résultats amont dans `metadata/job-results.json`.
+Il continue à tenter de récupérer les rapports d'un job en échec, afin de
+préserver les findings ou de signaler une absence inattendue.
+Une collecte réussie ne signifie pas que les scans ignorés ont réussi.
+
+Validation locale : Gitleaks **8.24.3**, même version que le run (binaire vérifié
+avec les checksums officiels), reproduit les deux findings en clone isolé avant
+correction (exit 1), puis zéro après (exit 0). Un finding synthétique non émis
+par un fournisseur, ajouté au même chemin dans un nouveau commit du clone
+temporaire, reste bloquant (exit 1). Ses sorties sont entièrement expurgées.
+Huit tests des workflows et actionlint 1.7.12 passent, dont les seize combinaisons
+du nouveau gate et le marqueur de scan Docker non exécuté.
+Semgrep avec les mêmes configurations et gate ERROR que la CI réussit également,
+sans finding. Aucun test applicatif ou scan d'image relancé : leurs sources
+et dépendances ne sont pas modifiées par cette correction de workflows.
+
+Les rapports/logs d'origine sont conservés hors dépôt dans
+`%TEMP%/scrum45-gitleaks-48634851905`. Le
+[résumé versionné](evidence/scrum45/48634851905/analysis.json) contient uniquement
+les métadonnées et conclusions, sans valeur détectée.
+
+Après push manuel, vérifier Gitleaks, Trivy filesystem, leur gate et l'artefact
+combiné, puis le déblocage des builds/scans images et l'archive centralisée.
+Les anciens runs restent en échec : il faut examiner le nouveau SHA.
+Aucun push, merge, scan DAST réseau ou appel AWS effectué dans cette correction.
+ECR et DAST réel restent non validés.
