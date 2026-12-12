@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-12",
+  "base_commit": "a5595b93902dc7c010665f1735aa6442ad376950",
+  "scope": "Locally built disposable Compose application only; no external target or AWS access.",
+  "zap_version": "2.17.1",
+  "zap_image_digest": "sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+  "scanner_uid": "1001:1001",
+  "technical_failure_before_fix": {
+    "exit_code": 3,
+    "json_report_generated": false,
+    "cause": "Java could not create its home for a UID absent from passwd; HOME alone was insufficient.",
+    "fix": "Explicit ZAP data directory: -z -dir /tmp/zap"
+  },
+  "alerts": {
+    "before": [
+      {
+        "plugin_id": "10038",
+        "risk_code": "2",
+        "name": "Content Security Policy (CSP) Header Not Set",
+        "instances": 4
+      },
+      {
+        "plugin_id": "10020",
+        "risk_code": "2",
+        "name": "Missing Anti-clickjacking Header",
+        "instances": 2
+      },
+      {
+        "plugin_id": "10037",
+        "risk_code": "1",
+        "name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+        "instances": 4
+      },
+      {
+        "plugin_id": "10021",
+        "risk_code": "1",
+        "name": "X-Content-Type-Options Header Missing",
+        "instances": 4
+      },
+      {
+        "plugin_id": "10109",
+        "risk_code": "0",
+        "name": "Modern Web Application",
+        "instances": 4
+      }
+    ],
+    "after": [
+      {
+        "plugin_id": "10109",
+        "risk_code": "0",
+        "name": "Modern Web Application",
+        "instances": 3
+      }
+    ]
+  },
+  "cleanup": {
+    "pfs-dast-local-36968268": {
+      "container": 0,
+      "network": 0,
+      "volume": 0,
+      "scanner": 0
+    },
+    "pfs-dast-final-53282530": {
+      "container": 0,
+      "network": 0,
+      "volume": 0,
+      "scanner": 0
+    },
+    "pfs-dast-verified-49456871": {
+      "container": 0,
+      "network": 0,
+      "volume": 0,
+      "scanner": 0
+    }
+  },
+  "source_sha256": {
+    ".github/workflows/dast.yml": "c18bdd371590ad92681ae9d5beee70003f3ae64c3d5ad523ef460fb7e9e3d1e6",
+    "scripts/dast_compose.py": "6d4a2b5bf1f9d20ab4c0f30803a0f74141e6b5235823b4d5984ec3f4ef97072b",
+    "frontend/next.config.ts": "d77460abad312f96129421c616cf1b70d79e0128fe0cdb16b1a11cf2af5bbeb6",
+    "frontend/proxy.ts": "a5ae4039c70896f122dce9f865e11960d19cd05c5f85fbdc91a28ecbbd095931",
+    "frontend/app/layout.tsx": "f08910b516a93b1d5c9d168426773864f0dadd60a9182e62926d6f99a85c5164",
+    "frontend/app/page.tsx": "b8e8ad9176c5ecdfa0d93d46274a5c64b2cd1117866afd225a9df4f46ac128a4",
+    "frontend/app/page.module.css": "3a474be277513ea8983190bd810819e2fba23664bc65b65cd6ccca11630c8a71"
+  },
+  "process_exit_codes": {
+    "baseline_before_headers": 0,
+    "medium_high_gate_before_headers": 1,
+    "baseline_final": 0,
+    "medium_high_gate_final": 0,
+    "browser_final": 0
+  },
+  "validation": {
+    "workflow_tests_passed": 9,
+    "compose_helper_tests_passed": 4,
+    "next_runtime_tests_passed": 3,
+    "actionlint": "1.7.12 passed CI and DAST",
+    "semgrep_findings": 0,
+    "frontend": "Docker npm ci, lint, TypeScript and production build succeeded",
+    "browser": "Same-origin API health, task creation and reload, fresh nonce, zero CSP violations",
+    "github_dast_run": "Pending manual branch push / pull_request event",
+    "external_dast": "Not executed",
+    "ecr": "Not validated"
+  },
+  "source_hash_note": "UTF-8 source bytes normalized from CRLF to LF."
+}

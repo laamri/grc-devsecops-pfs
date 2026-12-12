@@ -1,0 +1,145 @@
+{
+  "run_id": 48427015910,
+  "run_url": "https://github.com/laamri/grc-devsecops-pfs/actions/runs/48427015910",
+  "head_sha": "2b8f5ad7df051a03dd2439fcc6a7e214f1a1c45d",
+  "event": "push",
+  "artifact_id": 16344224162,
+  "artifact_name": "docker-image-security-reports",
+  "conclusion": "failure",
+  "images": {
+    "backend": {
+      "source_file": "backend-image-scan.json",
+      "sha256": "317ac3e69f87a9ef5a3d81a3585d3ba89ee0bb5119db71d37899e33c961656ce",
+      "schema_version": 2,
+      "artifact_name": "pfs-backend:ci",
+      "occurrences": 92,
+      "unique_cves": 33,
+      "by_severity": {
+        "UNKNOWN": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "LOW": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "MEDIUM": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "HIGH": {
+          "occurrences": 90,
+          "unique_cves": 31
+        },
+        "CRITICAL": {
+          "occurrences": 2,
+          "unique_cves": 2
+        }
+      },
+      "without_fixed_version": 72,
+      "packages": {
+        "bsdutils": 1,
+        "gzip": 1,
+        "libacl1": 1,
+        "libblkid1": 1,
+        "libc-bin": 1,
+        "libc6": 1,
+        "libgssapi-krb5-2": 14,
+        "libk5crypto3": 14,
+        "libkrb5-3": 14,
+        "libkrb5support0": 14,
+        "libmount1": 1,
+        "libncursesw6": 1,
+        "libpam-modules": 1,
+        "libpam-modules-bin": 1,
+        "libpam-runtime": 1,
+        "libpam0g": 1,
+        "libsmartcols1": 1,
+        "libsqlite3-0": 6,
+        "libsystemd0": 1,
+        "libtinfo6": 1,
+        "libudev1": 1,
+        "libuuid1": 1,
+        "libzstd1": 1,
+        "mount": 1,
+        "ncurses-base": 1,
+        "ncurses-bin": 1,
+        "perl-base": 1,
+        "util-linux": 1,
+        "util-linux-extra": 1,
+        "zlib1g": 2,
+        "jaraco.context": 2,
+        "wheel": 2
+      },
+      "technical_scan_error_observed": false
+    },
+    "frontend": {
+      "source_file": "frontend-image-scan.json",
+      "sha256": "a9471fd562262b7c589ca1922edf1ed657fc071f0d914eb7cd1f4ddf4c51ec60",
+      "schema_version": 2,
+      "artifact_name": "pfs-frontend:ci",
+      "occurrences": 42,
+      "unique_cves": 37,
+      "by_severity": {
+        "UNKNOWN": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "LOW": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "MEDIUM": {
+          "occurrences": 0,
+          "unique_cves": 0
+        },
+        "HIGH": {
+          "occurrences": 41,
+          "unique_cves": 36
+        },
+        "CRITICAL": {
+          "occurrences": 1,
+          "unique_cves": 1
+        }
+      },
+      "without_fixed_version": 0,
+      "packages": {
+        "busybox": 1,
+        "busybox-binsh": 1,
+        "libcrypto3": 2,
+        "libssl3": 2,
+        "ssl_client": 1,
+        "brace-expansion": 5,
+        "cross-spawn": 3,
+        "ip-address": 1,
+        "pacote": 2,
+        "picomatch": 1,
+        "sigstore": 1,
+        "tar": 22
+      },
+      "technical_scan_error_observed": false
+    }
+  },
+  "unique_cves_across_images": 70,
+  "jobs": {
+    "SAST Code Analysis (Semgrep)": "success",
+    "Terraform IaC Security Scan": "success",
+    "backend-ci (auth_service)": "success",
+    "Terraform validation and security guardrails": "success",
+    "frontend-ci": "success",
+    "Secrets and dependency scan": "success",
+    "Kubernetes manifests US17": "success",
+    "backend-ci (task_service)": "success",
+    "Workflow dependency and security gate regression tests": "success",
+    "Build backend and frontend without AWS": "failure",
+    "Collect traceable security evidence": "success",
+    "Publish immutable ECR images on develop": "skipped"
+  },
+  "centralized_evidence": {
+    "artifact_id": 16344337771,
+    "verified_checksums": 41,
+    "checksum_failures": 0,
+    "image_reports_identical": true
+  },
+  "counting_note": "Occurrences are report vulnerability entries across packages and targets; unique CVEs are distinct VulnerabilityID values. Lower severities are filtered out by the scan, not proven absent."
+}

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import styles from './page.module.css';
 
 interface Task {
   title: string;
@@ -71,39 +72,31 @@ export default function Home() {
   };
 
   return (
-    <main style={{ padding: '2rem', fontFamily: 'sans-serif', maxWidth: '600px', margin: '0 auto' }}>
+    <main className={styles.root}>
       <h1>Vérification US05 - Application 3-Tiers</h1>
 
-      <div style={{ display: 'flex', gap: '1rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
+      <div className={styles.healthRow}>
         <div
-          style={{
-            padding: '0.5rem 1rem',
-            background: authHealth === 'ok' ? '#d4edda' : '#f8d7da',
-            borderRadius: '4px',
-          }}
+          className={`${styles.badge} ${authHealth === 'ok' ? styles.healthy : styles.unhealthy}`}
         >
           <strong>Auth Service (8001):</strong> {authHealth}
         </div>
         <div
-          style={{
-            padding: '0.5rem 1rem',
-            background: taskHealth === 'ok' ? '#d4edda' : '#f8d7da',
-            borderRadius: '4px',
-          }}
+          className={`${styles.badge} ${taskHealth === 'ok' ? styles.healthy : styles.unhealthy}`}
         >
           <strong>Task Service (8002):</strong> {taskHealth}
         </div>
       </div>
 
-      <form onSubmit={addTask} style={{ marginBottom: '2rem', display: 'flex', gap: '0.5rem' }}>
+      <form onSubmit={addTask} className={styles.form}>
         <input
           type="text"
           placeholder="Nouvelle tâche..."
           value={newTitle}
           onChange={(e) => setNewTitle(e.target.value)}
-          style={{ flex: 1, padding: '0.5rem' }}
+          className={styles.input}
         />
-        <button type="submit" style={{ padding: '0.5rem 1rem', cursor: 'pointer' }}>
+        <button type="submit" className={styles.button}>
           Ajouter
         </button>
       </form>
@@ -111,8 +104,8 @@ export default function Home() {
       <h2>Tâches persistées en MongoDB ({tasks.length})</h2>
       <ul>
         {tasks.map((task, idx) => (
-          <li key={idx} style={{ margin: '0.5rem 0' }}>
-            {task.title} <span style={{ color: '#666', fontSize: '0.85rem' }}>({task.status})</span>
+          <li key={idx} className={styles.task}>
+            {task.title} <span className={styles.status}>({task.status})</span>
           </li>
         ))}
       </ul>

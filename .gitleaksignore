@@ -1,0 +1,5 @@
+# Reviewed SCRUM-45 false positives: public GPG verification fingerprint from
+# the official Python image, copied into Trivy history and environment metadata.
+# Exact historical occurrences only; no file, rule or secret pattern is excluded.
+cacd7be98107943adb58c0f729f88329a80a937f:docs/evidence/scrum46/backend-trivy.json:generic-api-key:70
+cacd7be98107943adb58c0f729f88329a80a937f:docs/evidence/scrum46/backend-trivy.json:generic-api-key:194

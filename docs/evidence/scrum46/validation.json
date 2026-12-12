@@ -1,0 +1,52 @@
+{
+  "backend_pytest": {
+    "passed": 2,
+    "warning": "Starlette/httpx deprecation"
+  },
+  "backend_flake8": "passed",
+  "frontend_lint_typescript_build": "passed",
+  "workflow_tests": {
+    "passed": 6
+  },
+  "next_runtime_tests": {
+    "passed": 3
+  },
+  "actionlint": "1.7.12, passed CI and DAST",
+  "kubernetes_contract_and_kustomize": "passed",
+  "terraform": {
+    "init": "backend=false, lockfile=readonly",
+    "fmt": "passed",
+    "validate": "passed",
+    "mock_tests_passed": 16,
+    "aws_resources_created": 0
+  },
+  "semgrep": {
+    "rules": 107,
+    "files": 177,
+    "findings": 0
+  },
+  "trivy_filesystem_exit_code": 0,
+  "image_gate_exit_codes": {
+    "backend": 0,
+    "frontend": 0
+  },
+  "all_severities_image_findings": {
+    "backend": 0,
+    "frontend": 0
+  },
+  "compose": {
+    "application_http_browser_and_persistence": "passed",
+    "full_script_exit_code": 1,
+    "failed_assertion": "pre-existing container lifecycle unchanged",
+    "external_container": "secdevops-pharmacy-service-1",
+    "observed_exit_code": 1,
+    "observed_restart_count": 51,
+    "oom_killed": false,
+    "preexisting_container_modified_by_task": false,
+    "disposable_stack_cleaned_up": true
+  },
+  "validate_images_full_script": "not rerun; adapted backend test block executed against builder",
+  "github_new_commit": "not pushed; new run pending",
+  "ecr": "not validated",
+  "dast_network": "not validated"
+}

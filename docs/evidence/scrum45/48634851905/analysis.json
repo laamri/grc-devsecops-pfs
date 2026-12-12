@@ -1,0 +1,47 @@
+{
+  "run_id": 48634851905,
+  "head_sha": "cacd7be98107943adb58c0f729f88329a80a937f",
+  "gitleaks_artifact_id": 16450033640,
+  "findings": [
+    {
+      "rule": "generic-api-key",
+      "file": "docs/evidence/scrum46/backend-trivy.json",
+      "line": 70,
+      "commit": "cacd7be98107943adb58c0f729f88329a80a937f"
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "docs/evidence/scrum46/backend-trivy.json",
+      "line": 194,
+      "commit": "cacd7be98107943adb58c0f729f88329a80a937f"
+    }
+  ],
+  "classification": "Both findings are false positives: the same public GPG verification fingerprint from the official Python image, present in history and environment metadata. Verified against the upstream Dockerfile; no candidate value stored here.",
+  "upstream_reference": "https://github.com/docker-library/python/blob/master/3.11/alpine3.25/Dockerfile",
+  "real_secret_suspected": false,
+  "revocation_required": false,
+  "missing_artifacts": {
+    "security-scan-reports": "Incorrect Gitleaks report filename; Trivy was skipped following the Gitleaks failure.",
+    "docker-image-security-reports": "Build job skipped because the upstream security job failed."
+  },
+  "validation": {
+    "gitleaks_version": "8.24.3, official release checksum verified",
+    "isolated_clone_before": {
+      "exit_code": 1,
+      "finding_count": 2
+    },
+    "isolated_clone_after": {
+      "exit_code": 0,
+      "finding_count": 0
+    },
+    "new_synthetic_finding_same_path_new_commit": {
+      "exit_code": 1,
+      "finding_count": 1,
+      "redaction_verified": true
+    },
+    "workflow_tests_passed": 8,
+    "actionlint": "1.7.12 passed CI and DAST",
+    "semgrep_exit_code": 0,
+    "semgrep_findings": 0
+  }
+}

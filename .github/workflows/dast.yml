@@ -1,8 +1,16 @@
 name: DAST - Test Environment
 
 on:
+  pull_request:
+    branches: [main, develop]
   workflow_dispatch:
     inputs:
+      mode:
+        description: "Local Compose stack or explicitly authorized external URL"
+        required: true
+        default: external
+        type: choice
+        options: [local, external]
       target_url:
         description: "Authorized test-environment URL (or leave empty to use DAST_TARGET_URL)"
         required: false
@@ -16,12 +24,40 @@ permissions:
 jobs:
   dast:
     name: OWASP ZAP baseline scan
-    if: github.event_name == 'workflow_dispatch' || vars.DAST_TARGET_URL != ''
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || vars.DAST_TARGET_URL != ''
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     env:
+      SCAN_MODE: ${{ github.event_name == 'pull_request' && 'local' || github.event_name == 'schedule' && 'external' || inputs.mode || 'external' }}
+      COMPOSE_PROJECT_NAME: pfs-dast-${{ github.run_id }}-${{ github.run_attempt }}
       REQUESTED_TARGET: ${{ inputs.target_url || vars.DAST_TARGET_URL }}
     steps:
+      - name: Checkout tested application and workflow helpers
+        id: checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Initialize DAST evidence
+        shell: bash
+        run: |
+          mkdir -p dast-report
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          Path('dast-report/run.json').write_text(json.dumps({
+              key: os.environ[key] for key in (
+                  'GITHUB_SHA', 'GITHUB_REF', 'GITHUB_EVENT_NAME',
+                  'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'SCAN_MODE',
+                  'COMPOSE_PROJECT_NAME')}, indent=2) + '\n')
+          PY
+
       - name: Validate authorized target
+        if: env.SCAN_MODE == 'external'
         shell: bash
         run: |
           set -euo pipefail
@@ -32,25 +68,37 @@ jobs:
           fi
           {
             echo "TARGET_URL=$target"
-            echo "Target validated as an explicit http(s) URL."
           } >> "$GITHUB_ENV"
 
-      - name: Run non-destructive OWASP ZAP baseline scan
+      - name: Start and verify dedicated local application
+        if: env.SCAN_MODE == 'local'
         shell: bash
         run: |
           set -euo pipefail
+          python scripts/dast_compose.py up
+          echo 'TARGET_URL=http://frontend:3000' >> "$GITHUB_ENV"
+
+      - name: Run non-destructive OWASP ZAP baseline scan
+        shell: bash
+        env:
+          ZAP_NETWORK: ${{ env.SCAN_MODE == 'local' && format('{0}_application', env.COMPOSE_PROJECT_NAME) || 'host' }}
+        run: |
+          set -euo pipefail
           mkdir -p dast-report
-          docker run --rm --network host \
+          docker run --rm --name "$COMPOSE_PROJECT_NAME-zap" \
+            --label "pfs.dast.project=$COMPOSE_PROJECT_NAME" \
+            --network "$ZAP_NETWORK" --user "$(id -u):$(id -g)" -e HOME=/tmp \
             -v "$PWD/dast-report:/zap/wrk/:rw" \
             ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py \
               -t "$TARGET_URL" \
+              -z '-dir /tmp/zap' \
               -m 5 \
               -J dast-report.json \
               -r dast-report.html \
               -I
 
-      - name: Enforce critical and high findings gate
+      - name: Enforce medium and high findings gate
         if: always()
         shell: bash
         run: |
@@ -60,18 +108,27 @@ jobs:
             echo "::error::DAST JSON report was not generated."
             exit 1
           fi
+          jq -e '.site | type == "array" and length > 0 and all(.[]; (.alerts | type == "array") and all(.alerts[]; .riskcode == "0" or .riskcode == "1" or .riskcode == "2" or .riskcode == "3"))' "$report" > /dev/null
           high_count=$(jq '[.site[]?.alerts[]? | select(.riskcode == "3" or .riskcode == "2")] | length' "$report")
-          echo "High/Critical findings: $high_count"
+          echo "Medium/High findings: $high_count"
           if (( high_count > 0 )); then
             jq -r '.site[]?.alerts[]? | select(.riskcode == "3" or .riskcode == "2") | "- [\(.riskcode)] \(.name)"' "$report"
             exit 1
           fi
 
+      - name: Collect local application diagnostics
+        if: always() && env.SCAN_MODE == 'local' && steps.checkout.outcome == 'success'
+        run: python scripts/dast_compose.py logs
+
+      - name: Clean up only this DAST project
+        if: always() && steps.checkout.outcome == 'success'
+        run: python scripts/dast_compose.py down
+
       - name: Upload DAST evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
-          name: dast-reports-${{ github.run_id }}
+          name: dast-reports-${{ github.run_id }}-${{ github.run_attempt }}
           path: dast-report/
           if-no-files-found: error
           retention-days: 30
