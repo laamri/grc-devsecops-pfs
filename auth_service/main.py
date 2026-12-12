@@ -3,6 +3,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+from prometheus_fastapi_instrumentator import Instrumentator
 
 
 app = FastAPI(title="Auth Service")
@@ -30,3 +31,8 @@ def health_check():
 @app.post("/login")
 def login(user: UserLogin):
     return {"message": f"Utilisateur {user.username} connecté", "token": "fake-jwt-token-us05"}
+
+
+Instrumentator(
+    excluded_handlers=["^/metrics$", "^/health$"],
+).instrument(app).expose(app, endpoint="/metrics", include_in_schema=False)

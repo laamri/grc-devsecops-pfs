@@ -2,13 +2,14 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ../../base
+  - mongodb-exporter.yaml
 images:
   - name: 132415609490.dkr.ecr.eu-north-1.amazonaws.com/pfs-backend
     newName: pfs-backend
-    newTag: scrum30-7e9f9de
+    newTag: us25-metrics-v1
   - name: 132415609490.dkr.ecr.eu-north-1.amazonaws.com/pfs-frontend
     newName: pfs-frontend
-    newTag: scrum30-7e9f9de
+    newTag: us25-metrics-v1
 # Local smoke test: supply pfs-app-secrets separately, without AWS or TLS.
 patches:
   - target:
