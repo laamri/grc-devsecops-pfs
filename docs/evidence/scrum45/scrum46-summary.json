@@ -1,0 +1,865 @@
+{
+  "46928998037": {
+    "backend": {
+      "occurrences": 106,
+      "severity": {
+        "HIGH": 104,
+        "CRITICAL": 2
+      },
+      "unique_vulnerability_ids": 34,
+      "exact_duplicate_rows": 0,
+      "without_fixed_version": 96,
+      "packages": {
+        "bsdutils": {
+          "installed": [
+            "1:2.38.1-5+deb12u3"
+          ],
+          "fixed": [],
+          "occurrences": 3,
+          "unique_ids": 3
+        },
+        "gzip": {
+          "installed": [
+            "1.12-1"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "jaraco.context": {
+          "installed": [
+            "5.3.0"
+          ],
+          "fixed": [
+            "6.1.0"
+          ],
+          "occurrences": 2,
+          "unique_ids": 1
+        },
+        "libacl1": {
+          "installed": [
+            "2.3.1-3"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libblkid1": {
+          "installed": [
+            "2.38.1-5+deb12u3"
+          ],
+          "fixed": [],
+          "occurrences": 3,
+          "unique_ids": 3
+        },
+        "libgssapi-krb5-2": {
+          "installed": [
+            "1.20.1-2+deb12u5"
+          ],
+          "fixed": [],
+          "occurrences": 14,
+          "unique_ids": 14
+        },
+        "libk5crypto3": {
+          "installed": [
+            "1.20.1-2+deb12u5"
+          ],
+          "fixed": [],
+          "occurrences": 14,
+          "unique_ids": 14
+        },
+        "libkrb5-3": {
+          "installed": [
+            "1.20.1-2+deb12u5"
+          ],
+          "fixed": [],
+          "occurrences": 14,
+          "unique_ids": 14
+        },
+        "libkrb5support0": {
+          "installed": [
+            "1.20.1-2+deb12u5"
+          ],
+          "fixed": [],
+          "occurrences": 14,
+          "unique_ids": 14
+        },
+        "libmount1": {
+          "installed": [
+            "2.38.1-5+deb12u3"
+          ],
+          "fixed": [],
+          "occurrences": 3,
+          "unique_ids": 3
+        },
+        "libncursesw6": {
+          "installed": [
+            "6.4-4"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libpam-modules": {
+          "installed": [
+            "1.5.2-6+deb12u2"
+          ],
+          "fixed": [
+            "1.5.2-6+deb12u3"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libpam-modules-bin": {
+          "installed": [
+            "1.5.2-6+deb12u2"
+          ],
+          "fixed": [
+            "1.5.2-6+deb12u3"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libpam-runtime": {
+          "installed": [
+            "1.5.2-6+deb12u2"
+          ],
+          "fixed": [
+            "1.5.2-6+deb12u3"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libpam0g": {
+          "installed": [
+            "1.5.2-6+deb12u2"
+          ],
+          "fixed": [
+            "1.5.2-6+deb12u3"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libsmartcols1": {
+          "installed": [
+            "2.38.1-5+deb12u3"
+          ],
+          "fixed": [],
+          "occurrences": 3,
+          "unique_ids": 3
+        },
+        "libsqlite3-0": {
+          "installed": [
+            "3.40.1-2+deb12u2"
+          ],
+          "fixed": [],
+          "occurrences": 6,
+          "unique_ids": 6
+        },
+        "libsystemd0": {
+          "installed": [
+            "252.39-1~deb12u2"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libtinfo6": {
+          "installed": [
+            "6.4-4"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libudev1": {
+          "installed": [
+            "252.39-1~deb12u2"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libuuid1": {
+          "installed": [
+            "2.38.1-5+deb12u3"
+          ],
+          "fixed": [],
+          "occurrences": 3,
+          "unique_ids": 3
+        },
+        "libzstd1": {
+          "installed": [
+            "1.5.4+dfsg2-5"
+          ],
+          "fixed": [
+            "1.5.4+dfsg2-5+deb12u1"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "mount": {
+          "installed": [
+            "2.38.1-5+deb12u3"
+          ],
+          "fixed": [],
+          "occurrences": 3,
+          "unique_ids": 3
+        },
+        "ncurses-base": {
+          "installed": [
+            "6.4-4"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "ncurses-bin": {
+          "installed": [
+            "6.4-4"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "perl-base": {
+          "installed": [
+            "5.36.0-7+deb12u4"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "util-linux": {
+          "installed": [
+            "2.38.1-5+deb12u3"
+          ],
+          "fixed": [],
+          "occurrences": 3,
+          "unique_ids": 3
+        },
+        "util-linux-extra": {
+          "installed": [
+            "2.38.1-5+deb12u3"
+          ],
+          "fixed": [],
+          "occurrences": 3,
+          "unique_ids": 3
+        },
+        "wheel": {
+          "installed": [
+            "0.45.1"
+          ],
+          "fixed": [
+            "0.46.2"
+          ],
+          "occurrences": 2,
+          "unique_ids": 1
+        },
+        "zlib1g": {
+          "installed": [
+            "1:1.2.13.dfsg-1"
+          ],
+          "fixed": [
+            "1:1.2.13.dfsg-1+deb12u1"
+          ],
+          "occurrences": 2,
+          "unique_ids": 2
+        }
+      },
+      "unique_package_version_vulnerability": 104
+    },
+    "frontend": {
+      "occurrences": 35,
+      "severity": {
+        "HIGH": 34,
+        "CRITICAL": 1
+      },
+      "unique_vulnerability_ids": 30,
+      "exact_duplicate_rows": 0,
+      "without_fixed_version": 0,
+      "packages": {
+        "brace-expansion": {
+          "installed": [
+            "2.0.2"
+          ],
+          "fixed": [
+            "1.1.18, 2.1.4, 3.0.6, 5.0.9",
+            "5.0.10, 3.0.7, 2.1.5, 1.1.19",
+            "5.0.11, 3.0.8, 2.1.6, 1.1.20",
+            "5.0.7, 1.1.16, 2.1.2",
+            "5.0.8, 3.0.3, 2.1.3, 1.1.17"
+          ],
+          "occurrences": 5,
+          "unique_ids": 5
+        },
+        "busybox": {
+          "installed": [
+            "1.37.0-r31"
+          ],
+          "fixed": [
+            "1.37.0-r32"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "busybox-binsh": {
+          "installed": [
+            "1.37.0-r31"
+          ],
+          "fixed": [
+            "1.37.0-r32"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "cross-spawn": {
+          "installed": [
+            "7.0.6"
+          ],
+          "fixed": [
+            "7.1.0, 6.0.7"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "ip-address": {
+          "installed": [
+            "10.1.0"
+          ],
+          "fixed": [
+            "10.3.1"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libcrypto3": {
+          "installed": [
+            "3.5.9-r0"
+          ],
+          "fixed": [
+            "3.5.10-r0",
+            "3.5.9-r2"
+          ],
+          "occurrences": 2,
+          "unique_ids": 2
+        },
+        "libssl3": {
+          "installed": [
+            "3.5.9-r0"
+          ],
+          "fixed": [
+            "3.5.10-r0",
+            "3.5.9-r2"
+          ],
+          "occurrences": 2,
+          "unique_ids": 2
+        },
+        "pacote": {
+          "installed": [
+            "19.0.2",
+            "20.0.1"
+          ],
+          "fixed": [
+            "21.5.1"
+          ],
+          "occurrences": 2,
+          "unique_ids": 1
+        },
+        "picomatch": {
+          "installed": [
+            "4.0.3"
+          ],
+          "fixed": [
+            "4.0.4, 3.0.2, 2.3.2"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "sigstore": {
+          "installed": [
+            "3.1.0"
+          ],
+          "fixed": [
+            "4.1.1"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "ssl_client": {
+          "installed": [
+            "1.37.0-r31"
+          ],
+          "fixed": [
+            "1.37.0-r32"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "tar": {
+          "installed": [
+            "7.5.22"
+          ],
+          "fixed": [
+            "7.5.24",
+            "8.0.0",
+            "8.0.2"
+          ],
+          "occurrences": 17,
+          "unique_ids": 17
+        }
+      },
+      "unique_package_version_vulnerability": 35
+    }
+  },
+  "48390688638": {
+    "backend": {
+      "occurrences": 92,
+      "severity": {
+        "HIGH": 90,
+        "CRITICAL": 2
+      },
+      "unique_vulnerability_ids": 33,
+      "exact_duplicate_rows": 0,
+      "without_fixed_version": 72,
+      "packages": {
+        "bsdutils": {
+          "installed": [
+            "1:2.38.1-5+deb12u3"
+          ],
+          "fixed": [
+            "2.38.1-5+deb12u4"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "gzip": {
+          "installed": [
+            "1.12-1"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "jaraco.context": {
+          "installed": [
+            "5.3.0"
+          ],
+          "fixed": [
+            "6.1.0"
+          ],
+          "occurrences": 2,
+          "unique_ids": 1
+        },
+        "libacl1": {
+          "installed": [
+            "2.3.1-3"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libblkid1": {
+          "installed": [
+            "2.38.1-5+deb12u3"
+          ],
+          "fixed": [
+            "2.38.1-5+deb12u4"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libc-bin": {
+          "installed": [
+            "2.36-9+deb12u14"
+          ],
+          "fixed": [
+            "2.36-9+deb12u15"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libc6": {
+          "installed": [
+            "2.36-9+deb12u14"
+          ],
+          "fixed": [
+            "2.36-9+deb12u15"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libgssapi-krb5-2": {
+          "installed": [
+            "1.20.1-2+deb12u5"
+          ],
+          "fixed": [],
+          "occurrences": 14,
+          "unique_ids": 14
+        },
+        "libk5crypto3": {
+          "installed": [
+            "1.20.1-2+deb12u5"
+          ],
+          "fixed": [],
+          "occurrences": 14,
+          "unique_ids": 14
+        },
+        "libkrb5-3": {
+          "installed": [
+            "1.20.1-2+deb12u5"
+          ],
+          "fixed": [],
+          "occurrences": 14,
+          "unique_ids": 14
+        },
+        "libkrb5support0": {
+          "installed": [
+            "1.20.1-2+deb12u5"
+          ],
+          "fixed": [],
+          "occurrences": 14,
+          "unique_ids": 14
+        },
+        "libmount1": {
+          "installed": [
+            "2.38.1-5+deb12u3"
+          ],
+          "fixed": [
+            "2.38.1-5+deb12u4"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libncursesw6": {
+          "installed": [
+            "6.4-4"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libpam-modules": {
+          "installed": [
+            "1.5.2-6+deb12u2"
+          ],
+          "fixed": [
+            "1.5.2-6+deb12u3"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libpam-modules-bin": {
+          "installed": [
+            "1.5.2-6+deb12u2"
+          ],
+          "fixed": [
+            "1.5.2-6+deb12u3"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libpam-runtime": {
+          "installed": [
+            "1.5.2-6+deb12u2"
+          ],
+          "fixed": [
+            "1.5.2-6+deb12u3"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libpam0g": {
+          "installed": [
+            "1.5.2-6+deb12u2"
+          ],
+          "fixed": [
+            "1.5.2-6+deb12u3"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libsmartcols1": {
+          "installed": [
+            "2.38.1-5+deb12u3"
+          ],
+          "fixed": [
+            "2.38.1-5+deb12u4"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libsqlite3-0": {
+          "installed": [
+            "3.40.1-2+deb12u2"
+          ],
+          "fixed": [],
+          "occurrences": 6,
+          "unique_ids": 6
+        },
+        "libsystemd0": {
+          "installed": [
+            "252.39-1~deb12u2"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libtinfo6": {
+          "installed": [
+            "6.4-4"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libudev1": {
+          "installed": [
+            "252.39-1~deb12u2"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libuuid1": {
+          "installed": [
+            "2.38.1-5+deb12u3"
+          ],
+          "fixed": [
+            "2.38.1-5+deb12u4"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libzstd1": {
+          "installed": [
+            "1.5.4+dfsg2-5"
+          ],
+          "fixed": [
+            "1.5.4+dfsg2-5+deb12u1"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "mount": {
+          "installed": [
+            "2.38.1-5+deb12u3"
+          ],
+          "fixed": [
+            "2.38.1-5+deb12u4"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "ncurses-base": {
+          "installed": [
+            "6.4-4"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "ncurses-bin": {
+          "installed": [
+            "6.4-4"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "perl-base": {
+          "installed": [
+            "5.36.0-7+deb12u4"
+          ],
+          "fixed": [],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "util-linux": {
+          "installed": [
+            "2.38.1-5+deb12u3"
+          ],
+          "fixed": [
+            "2.38.1-5+deb12u4"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "util-linux-extra": {
+          "installed": [
+            "2.38.1-5+deb12u3"
+          ],
+          "fixed": [
+            "2.38.1-5+deb12u4"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "wheel": {
+          "installed": [
+            "0.45.1"
+          ],
+          "fixed": [
+            "0.46.2"
+          ],
+          "occurrences": 2,
+          "unique_ids": 1
+        },
+        "zlib1g": {
+          "installed": [
+            "1:1.2.13.dfsg-1"
+          ],
+          "fixed": [
+            "1:1.2.13.dfsg-1+deb12u1"
+          ],
+          "occurrences": 2,
+          "unique_ids": 2
+        }
+      },
+      "unique_package_version_vulnerability": 90
+    },
+    "frontend": {
+      "occurrences": 42,
+      "severity": {
+        "HIGH": 41,
+        "CRITICAL": 1
+      },
+      "unique_vulnerability_ids": 37,
+      "exact_duplicate_rows": 0,
+      "without_fixed_version": 0,
+      "packages": {
+        "brace-expansion": {
+          "installed": [
+            "2.0.2"
+          ],
+          "fixed": [
+            "1.1.18, 2.1.4, 3.0.6, 5.0.9",
+            "5.0.10, 3.0.7, 2.1.5, 1.1.19",
+            "5.0.11, 3.0.8, 2.1.6, 1.1.20",
+            "5.0.7, 1.1.16, 2.1.2",
+            "5.0.8, 3.0.3, 2.1.3, 1.1.17"
+          ],
+          "occurrences": 5,
+          "unique_ids": 5
+        },
+        "busybox": {
+          "installed": [
+            "1.37.0-r31"
+          ],
+          "fixed": [
+            "1.37.0-r32"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "busybox-binsh": {
+          "installed": [
+            "1.37.0-r31"
+          ],
+          "fixed": [
+            "1.37.0-r32"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "cross-spawn": {
+          "installed": [
+            "7.0.6"
+          ],
+          "fixed": [
+            "7.1.0, 6.0.7",
+            "7.1.1, 6.0.8"
+          ],
+          "occurrences": 3,
+          "unique_ids": 3
+        },
+        "ip-address": {
+          "installed": [
+            "10.1.0"
+          ],
+          "fixed": [
+            "10.3.1"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "libcrypto3": {
+          "installed": [
+            "3.5.9-r0"
+          ],
+          "fixed": [
+            "3.5.10-r0",
+            "3.5.9-r2"
+          ],
+          "occurrences": 2,
+          "unique_ids": 2
+        },
+        "libssl3": {
+          "installed": [
+            "3.5.9-r0"
+          ],
+          "fixed": [
+            "3.5.10-r0",
+            "3.5.9-r2"
+          ],
+          "occurrences": 2,
+          "unique_ids": 2
+        },
+        "pacote": {
+          "installed": [
+            "19.0.2",
+            "20.0.1"
+          ],
+          "fixed": [
+            "21.5.1"
+          ],
+          "occurrences": 2,
+          "unique_ids": 1
+        },
+        "picomatch": {
+          "installed": [
+            "4.0.3"
+          ],
+          "fixed": [
+            "4.0.4, 3.0.2, 2.3.2"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "sigstore": {
+          "installed": [
+            "3.1.0"
+          ],
+          "fixed": [
+            "4.1.1"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "ssl_client": {
+          "installed": [
+            "1.37.0-r31"
+          ],
+          "fixed": [
+            "1.37.0-r32"
+          ],
+          "occurrences": 1,
+          "unique_ids": 1
+        },
+        "tar": {
+          "installed": [
+            "7.5.22"
+          ],
+          "fixed": [
+            "7.5.24",
+            "8.0.0",
+            "8.0.2"
+          ],
+          "occurrences": 22,
+          "unique_ids": 22
+        }
+      },
+      "unique_package_version_vulnerability": 42
+    }
+  }
+}

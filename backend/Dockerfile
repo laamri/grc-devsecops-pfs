@@ -1,11 +1,22 @@
-FROM python:3.11-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f2795673bbb9fe43be570439e3b39 AS builder
+FROM python:3.11-alpine3.25@sha256:a10f809ab1427854290907316e1b8a76e4e2ab781cbf1138f42cdeb70f4c665c AS base
+# Packaging tools belong to the disposable builder, not the runtime.
+COPY backend/toolchain.lock /tmp/toolchain.lock
+RUN python -m pip install --no-cache-dir --no-compile --require-hashes -r /tmp/toolchain.lock
+
+FROM base AS builder
 WORKDIR /build
 COPY backend/requirements.lock ./requirements.lock
-RUN python -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir --no-compile --require-hashes -r requirements.lock && find /opt/venv -type d -name __pycache__ -exec rm -rf {} +
+RUN python -m venv --without-pip /opt/venv \
+    && python -m pip --python /opt/venv install --no-cache-dir --no-compile --require-hashes -r requirements.lock \
+    && find /opt/venv -type d -name __pycache__ -exec rm -rf {} +
 
-FROM python:3.11-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f2795673bbb9fe43be570439e3b39 AS runtime
+FROM python:3.11-alpine3.25@sha256:a10f809ab1427854290907316e1b8a76e4e2ab781cbf1138f42cdeb70f4c665c AS runtime
 ENV PATH="/opt/venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
-RUN groupadd --gid 10001 app && useradd --uid 10001 --gid app --no-create-home app
+# Remove the actual unused installers (including ensurepip's bundled wheels),
+# not just their metadata. The application and OS metadata remain scannable.
+RUN python -m pip uninstall --yes pip setuptools wheel packaging \
+    && rm -rf /usr/local/lib/python3.11/ensurepip \
+    && addgroup -g 10001 app && adduser -D -H -u 10001 -G app app
 WORKDIR /app
 COPY --from=builder /opt/venv /opt/venv
 COPY auth_service/main.py /app/auth_service/main.py
