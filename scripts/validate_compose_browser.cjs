@@ -27,7 +27,21 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         apiRequests.push(new URL(request.url()).pathname);
       }
     });
-    assert.equal((await page.goto(base)).status(), 200);
+    await page.exposeFunction('recordCspViolation', directive => failures.push({ csp: directive }));
+    await page.addInitScript(() => {
+      document.addEventListener('securitypolicyviolation', event => {
+        window.recordCspViolation(event.effectiveDirective);
+      });
+    });
+    const documentResponse = await page.goto(base);
+    assert.equal(documentResponse.status(), 200);
+    const policy = documentResponse.headers()['content-security-policy'];
+    assert(policy && policy.includes("frame-ancestors 'none'"));
+    assert(!policy.includes('unsafe-inline') && !policy.includes('unsafe-eval'));
+    const firstNonce = policy.match(/'nonce-([^']+)'/)[1];
+    assert.equal(documentResponse.headers()['x-frame-options'], 'DENY');
+    assert.equal(documentResponse.headers()['x-content-type-options'], 'nosniff');
+    assert.equal(documentResponse.headers()['x-powered-by'], undefined);
     console.error('Browser: page loaded');
     await page.waitForFunction(() => {
       const body = document.body.innerText;
@@ -46,7 +60,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     // Verify the UI's own JSON handling through the rendered task, not CDP body replay.
     await page.getByRole('listitem').filter({ hasText: title }).waitFor();
     console.error('Browser: created task is visible');
-    await page.reload();
+    const reloaded = await page.reload();
+    const secondNonce = reloaded.headers()['content-security-policy'].match(/'nonce-([^']+)'/)[1];
+    assert.notEqual(firstNonce, secondNonce, 'CSP nonces must change for every HTML response');
     await page.getByRole('listitem').filter({ hasText: title }).waitFor();
     console.error('Browser: task is visible after reload');
     assert.deepEqual(failures, []);

@@ -48,6 +48,7 @@ crash.*.log
 *.key
 
 /reports/
+/dast-report/
 
 # Outils locaux verifies (binaires, jamais versions dans Git)
 /.tools/

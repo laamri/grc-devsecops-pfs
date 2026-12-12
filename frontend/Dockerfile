@@ -1,4 +1,8 @@
-FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS dependencies
+FROM node:22-alpine3.25@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 AS base
+# Use the supported npm toolchain for construction only.
+RUN npm install --global npm@12.2.3 --ignore-scripts --no-audit --no-fund
+
+FROM base AS dependencies
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -10,7 +14,13 @@ ARG NEXT_PUBLIC_TASK_API_URL=/api/task
 ENV NEXT_PUBLIC_AUTH_API_URL=$NEXT_PUBLIC_AUTH_API_URL NEXT_PUBLIC_TASK_API_URL=$NEXT_PUBLIC_TASK_API_URL NEXT_TELEMETRY_DISABLED=1
 RUN npm run lint && npm run build && node docker/prepare-runtime.cjs
 
-FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS runtime
+# Standalone output needs Node, not npm or Yarn. Start from a clean Alpine
+# image so build tools never enter a published runtime layer. Keep Alpine's
+# package database and all application package metadata intact for Trivy.
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runtime
+RUN apk add --no-cache libstdc++ \
+    && addgroup -g 1000 node && adduser -D -u 1000 -G node node
+COPY --from=base /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
 COPY --from=builder --chown=node:node /app/.next/standalone ./

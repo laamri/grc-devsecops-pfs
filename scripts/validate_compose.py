@@ -145,7 +145,14 @@ def main():
                 # This project name is unique to this run. No pre-existing resources are targeted.
                 compose('down', '-v')
         for identifier in old_containers:
-            assert json.loads(run('docker', 'inspect', identifier, capture=True))[0]['State'] == old_states[identifier]
+            current = json.loads(run('docker', 'inspect', identifier, capture=True))[0]['State']
+            # Healthcheck logs and timestamps advance on untouched containers.
+            # Compare lifecycle fields to detect stops/restarts without treating
+            # a normal periodic healthcheck as collateral damage from this test.
+            lifecycle = ('Status', 'Running', 'Paused', 'Restarting', 'OOMKilled',
+                         'Dead', 'Pid', 'ExitCode', 'Error', 'StartedAt', 'FinishedAt')
+            assert all(current.get(field) == old_states[identifier].get(field)
+                       for field in lifecycle), identifier
         remaining_volumes = run('docker', 'volume', 'ls', '-q', capture=True).splitlines()
         assert set(old_volumes).issubset(remaining_volumes)
         report['preExistingResourcesPreserved'] = True

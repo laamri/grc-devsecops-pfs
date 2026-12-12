@@ -1,0 +1,32 @@
+.root {
+  padding: 2rem;
+  font-family: sans-serif;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.healthRow {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+}
+
+.healthy { background: #d4edda; }
+.unhealthy { background: #f8d7da; }
+
+.form {
+  margin-bottom: 2rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.input { flex: 1; padding: 0.5rem; }
+.button { padding: 0.5rem 1rem; cursor: pointer; }
+.task { margin: 0.5rem 0; }
+.status { color: #666; font-size: 0.85rem; }

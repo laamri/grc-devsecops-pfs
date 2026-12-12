@@ -13,8 +13,9 @@ type HealthPhase = 'checking' | 'available' | 'unavailable' | 'error';
 type Health = { phase: HealthPhase; response: string; checkedAt: string | null };
 type Feedback = { type: 'success' | 'error'; message: string } | null;
 
-const AUTH_API = process.env.NEXT_PUBLIC_AUTH_API_URL || 'http://localhost:8001';
-const TASK_API = process.env.NEXT_PUBLIC_TASK_API_URL || 'http://localhost:8002';
+// The existing same-origin proxies also comply with the CSP from develop.
+const AUTH_API = process.env.NEXT_PUBLIC_AUTH_API_URL || '/api/auth';
+const TASK_API = process.env.NEXT_PUBLIC_TASK_API_URL || '/api/task';
 const initialHealth: Health = { phase: 'checking', response: '', checkedAt: null };
 const healthLabels: Record<HealthPhase, string> = {
   checking: 'Vérification…',

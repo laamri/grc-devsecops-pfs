@@ -1,0 +1,276 @@
+VulnerabilityID,PkgName,PkgPath,InstalledVersion,FixedVersion,Severity,Status,PrimaryURL,run,image,target,type
+CVE-2026-53613,bsdutils,,1:2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53613,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53615,bsdutils,,1:2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53615,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-78410,bsdutils,,1:2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-78410,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-41992,gzip,,1.12-1,,HIGH,fix_deferred,https://avd.aquasec.com/nvd/cve-2026-41992,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-54369,libacl1,,2.3.1-3,,HIGH,fix_deferred,https://avd.aquasec.com/nvd/cve-2026-54369,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53613,libblkid1,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53613,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53615,libblkid1,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53615,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-78410,libblkid1,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-78410,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-107364,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-107364,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112315,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112315,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112316,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112316,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112317,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112317,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112318,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112318,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112319,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112319,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112320,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112320,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112321,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112321,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112322,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112322,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112323,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112323,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-118380,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-118380,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-119079,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-119079,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71199,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71199,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71200,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71200,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-107364,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-107364,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112315,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112315,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112316,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112316,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112317,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112317,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112318,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112318,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112319,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112319,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112320,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112320,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112321,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112321,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112322,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112322,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112323,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112323,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-118380,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-118380,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-119079,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-119079,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71199,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71199,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71200,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71200,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-107364,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-107364,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112315,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112315,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112316,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112316,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112317,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112317,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112318,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112318,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112319,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112319,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112320,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112320,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112321,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112321,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112322,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112322,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112323,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112323,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-118380,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-118380,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-119079,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-119079,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71199,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71199,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71200,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71200,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-107364,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-107364,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112315,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112315,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112316,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112316,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112317,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112317,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112318,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112318,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112319,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112319,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112320,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112320,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112321,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112321,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112322,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112322,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112323,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112323,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-118380,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-118380,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-119079,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-119079,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71199,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71199,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71200,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71200,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53613,libmount1,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53613,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53615,libmount1,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53615,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-78410,libmount1,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-78410,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-69720,libncursesw6,,6.4-4,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2025-69720,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-6020,libpam-modules,,1.5.2-6+deb12u2,1.5.2-6+deb12u3,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2025-6020,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-6020,libpam-modules-bin,,1.5.2-6+deb12u2,1.5.2-6+deb12u3,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2025-6020,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-6020,libpam-runtime,,1.5.2-6+deb12u2,1.5.2-6+deb12u3,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2025-6020,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-6020,libpam0g,,1.5.2-6+deb12u2,1.5.2-6+deb12u3,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2025-6020,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53613,libsmartcols1,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53613,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53615,libsmartcols1,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53615,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-78410,libsmartcols1,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-78410,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-7458,libsqlite3-0,,3.40.1-2+deb12u2,,CRITICAL,affected,https://avd.aquasec.com/nvd/cve-2025-7458,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-11822,libsqlite3-0,,3.40.1-2+deb12u2,,HIGH,fix_deferred,https://avd.aquasec.com/nvd/cve-2026-11822,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-11824,libsqlite3-0,,3.40.1-2+deb12u2,,HIGH,fix_deferred,https://avd.aquasec.com/nvd/cve-2026-11824,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-119373,libsqlite3-0,,3.40.1-2+deb12u2,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-119373,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-119374,libsqlite3-0,,3.40.1-2+deb12u2,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-119374,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-119379,libsqlite3-0,,3.40.1-2+deb12u2,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-119379,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-16742,libsystemd0,,252.39-1~deb12u2,,HIGH,fix_deferred,https://avd.aquasec.com/nvd/cve-2026-16742,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-69720,libtinfo6,,6.4-4,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2025-69720,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-16742,libudev1,,252.39-1~deb12u2,,HIGH,fix_deferred,https://avd.aquasec.com/nvd/cve-2026-16742,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53613,libuuid1,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53613,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53615,libuuid1,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53615,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-78410,libuuid1,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-78410,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-124851,libzstd1,,1.5.4+dfsg2-5,1.5.4+dfsg2-5+deb12u1,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-124851,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53613,mount,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53613,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53615,mount,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53615,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-78410,mount,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-78410,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-69720,ncurses-base,,6.4-4,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2025-69720,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-69720,ncurses-bin,,6.4-4,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2025-69720,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-9538,perl-base,,5.36.0-7+deb12u4,,HIGH,fix_deferred,https://avd.aquasec.com/nvd/cve-2026-9538,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53613,util-linux,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53613,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53615,util-linux,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53615,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-78410,util-linux,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-78410,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53613,util-linux-extra,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53613,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53615,util-linux-extra,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-53615,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-78410,util-linux-extra,,2.38.1-5+deb12u3,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-78410,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2023-45853,zlib1g,,1:1.2.13.dfsg-1,,CRITICAL,will_not_fix,https://avd.aquasec.com/nvd/cve-2023-45853,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-85091,zlib1g,,1:1.2.13.dfsg-1,1:1.2.13.dfsg-1+deb12u1,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-85091,46928998037,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-23949,jaraco.context,opt/venv/lib/python3.11/site-packages/setuptools/_vendor/jaraco.context-5.3.0.dist-info/METADATA,5.3.0,6.1.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-23949,46928998037,backend,Python,python-pkg
+CVE-2026-23949,jaraco.context,usr/local/lib/python3.11/site-packages/setuptools/_vendor/jaraco.context-5.3.0.dist-info/METADATA,5.3.0,6.1.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-23949,46928998037,backend,Python,python-pkg
+CVE-2026-24049,wheel,opt/venv/lib/python3.11/site-packages/setuptools/_vendor/wheel-0.45.1.dist-info/METADATA,0.45.1,0.46.2,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-24049,46928998037,backend,Python,python-pkg
+CVE-2026-24049,wheel,usr/local/lib/python3.11/site-packages/setuptools/_vendor/wheel-0.45.1.dist-info/METADATA,0.45.1,0.46.2,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-24049,46928998037,backend,Python,python-pkg
+CVE-2026-140044,busybox,,1.37.0-r31,1.37.0-r32,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140044,46928998037,frontend,pfs-frontend:ci (alpine 3.24.4),alpine
+CVE-2026-140044,busybox-binsh,,1.37.0-r31,1.37.0-r32,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140044,46928998037,frontend,pfs-frontend:ci (alpine 3.24.4),alpine
+CVE-2026-107494,libcrypto3,,3.5.9-r0,3.5.10-r0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-107494,46928998037,frontend,pfs-frontend:ci (alpine 3.24.4),alpine
+CVE-2026-124709,libcrypto3,,3.5.9-r0,3.5.9-r2,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-124709,46928998037,frontend,pfs-frontend:ci (alpine 3.24.4),alpine
+CVE-2026-107494,libssl3,,3.5.9-r0,3.5.10-r0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-107494,46928998037,frontend,pfs-frontend:ci (alpine 3.24.4),alpine
+CVE-2026-124709,libssl3,,3.5.9-r0,3.5.9-r2,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-124709,46928998037,frontend,pfs-frontend:ci (alpine 3.24.4),alpine
+CVE-2026-140044,ssl_client,,1.37.0-r31,1.37.0-r32,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140044,46928998037,frontend,pfs-frontend:ci (alpine 3.24.4),alpine
+CVE-2026-102276,brace-expansion,usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json,2.0.2,"5.0.10, 3.0.7, 2.1.5, 1.1.19",HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-102276,46928998037,frontend,Node.js,node-pkg
+CVE-2026-102278,brace-expansion,usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json,2.0.2,"5.0.11, 3.0.8, 2.1.6, 1.1.20",HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-102278,46928998037,frontend,Node.js,node-pkg
+CVE-2026-13149,brace-expansion,usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json,2.0.2,"5.0.7, 1.1.16, 2.1.2",HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-13149,46928998037,frontend,Node.js,node-pkg
+CVE-2026-14257,brace-expansion,usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json,2.0.2,"5.0.8, 3.0.3, 2.1.3, 1.1.17",HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-14257,46928998037,frontend,Node.js,node-pkg
+CVE-2026-69152,brace-expansion,usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json,2.0.2,"1.1.18, 2.1.4, 3.0.6, 5.0.9",HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-69152,46928998037,frontend,Node.js,node-pkg
+CVE-2026-137199,cross-spawn,usr/local/lib/node_modules/npm/node_modules/cross-spawn/package.json,7.0.6,"7.1.0, 6.0.7",CRITICAL,fixed,https://avd.aquasec.com/nvd/cve-2026-137199,46928998037,frontend,Node.js,node-pkg
+CVE-2026-69192,ip-address,usr/local/lib/node_modules/npm/node_modules/ip-address/package.json,10.1.0,10.3.1,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-69192,46928998037,frontend,Node.js,node-pkg
+CVE-2026-9496,pacote,usr/local/lib/node_modules/npm/node_modules/pacote/package.json,19.0.2,21.5.1,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-9496,46928998037,frontend,Node.js,node-pkg
+CVE-2026-9496,pacote,usr/local/lib/node_modules/npm/node_modules/@npmcli/metavuln-calculator/node_modules/pacote/package.json,20.0.1,21.5.1,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-9496,46928998037,frontend,Node.js,node-pkg
+CVE-2026-33671,picomatch,usr/local/lib/node_modules/npm/node_modules/picomatch/package.json,4.0.3,"4.0.4, 3.0.2, 2.3.2",HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-33671,46928998037,frontend,Node.js,node-pkg
+CVE-2026-48815,sigstore,usr/local/lib/node_modules/npm/node_modules/sigstore/package.json,3.1.0,4.1.1,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-48815,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140234,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140234,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140235,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140235,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140236,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140236,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140238,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140238,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140239,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140239,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140240,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.2,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140240,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140241,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140241,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140242,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,7.5.24,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140242,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140244,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140244,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140245,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140245,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140246,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140246,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140247,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140247,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140248,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140248,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140249,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140249,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140250,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140250,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140251,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140251,46928998037,frontend,Node.js,node-pkg
+CVE-2026-140252,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140252,46928998037,frontend,Node.js,node-pkg
+CVE-2026-53613,bsdutils,,1:2.38.1-5+deb12u3,2.38.1-5+deb12u4,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-53613,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-41992,gzip,,1.12-1,,HIGH,fix_deferred,https://avd.aquasec.com/nvd/cve-2026-41992,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-54369,libacl1,,2.3.1-3,,HIGH,fix_deferred,https://avd.aquasec.com/nvd/cve-2026-54369,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53613,libblkid1,,2.38.1-5+deb12u3,2.38.1-5+deb12u4,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-53613,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-136270,libc-bin,,2.36-9+deb12u14,2.36-9+deb12u15,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-136270,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-136270,libc6,,2.36-9+deb12u14,2.36-9+deb12u15,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-136270,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-107364,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-107364,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112315,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112315,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112316,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112316,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112317,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112317,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112318,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112318,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112319,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112319,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112320,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112320,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112321,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112321,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112322,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112322,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112323,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112323,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-118380,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-118380,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-119079,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-119079,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71199,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71199,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71200,libgssapi-krb5-2,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71200,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-107364,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-107364,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112315,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112315,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112316,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112316,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112317,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112317,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112318,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112318,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112319,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112319,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112320,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112320,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112321,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112321,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112322,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112322,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112323,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112323,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-118380,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-118380,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-119079,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-119079,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71199,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71199,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71200,libk5crypto3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71200,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-107364,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-107364,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112315,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112315,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112316,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112316,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112317,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112317,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112318,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112318,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112319,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112319,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112320,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112320,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112321,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112321,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112322,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112322,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112323,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112323,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-118380,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-118380,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-119079,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-119079,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71199,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71199,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71200,libkrb5-3,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71200,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-107364,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-107364,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112315,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112315,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112316,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112316,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112317,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112317,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112318,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112318,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112319,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112319,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112320,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112320,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112321,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112321,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112322,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112322,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-112323,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-112323,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-118380,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-118380,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-119079,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-119079,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71199,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71199,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-71200,libkrb5support0,,1.20.1-2+deb12u5,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-71200,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53613,libmount1,,2.38.1-5+deb12u3,2.38.1-5+deb12u4,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-53613,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-69720,libncursesw6,,6.4-4,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2025-69720,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-6020,libpam-modules,,1.5.2-6+deb12u2,1.5.2-6+deb12u3,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2025-6020,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-6020,libpam-modules-bin,,1.5.2-6+deb12u2,1.5.2-6+deb12u3,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2025-6020,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-6020,libpam-runtime,,1.5.2-6+deb12u2,1.5.2-6+deb12u3,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2025-6020,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-6020,libpam0g,,1.5.2-6+deb12u2,1.5.2-6+deb12u3,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2025-6020,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53613,libsmartcols1,,2.38.1-5+deb12u3,2.38.1-5+deb12u4,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-53613,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-7458,libsqlite3-0,,3.40.1-2+deb12u2,,CRITICAL,affected,https://avd.aquasec.com/nvd/cve-2025-7458,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-11822,libsqlite3-0,,3.40.1-2+deb12u2,,HIGH,fix_deferred,https://avd.aquasec.com/nvd/cve-2026-11822,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-11824,libsqlite3-0,,3.40.1-2+deb12u2,,HIGH,fix_deferred,https://avd.aquasec.com/nvd/cve-2026-11824,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-119373,libsqlite3-0,,3.40.1-2+deb12u2,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-119373,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-119374,libsqlite3-0,,3.40.1-2+deb12u2,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-119374,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-119379,libsqlite3-0,,3.40.1-2+deb12u2,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2026-119379,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-16742,libsystemd0,,252.39-1~deb12u2,,HIGH,fix_deferred,https://avd.aquasec.com/nvd/cve-2026-16742,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-69720,libtinfo6,,6.4-4,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2025-69720,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-16742,libudev1,,252.39-1~deb12u2,,HIGH,fix_deferred,https://avd.aquasec.com/nvd/cve-2026-16742,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53613,libuuid1,,2.38.1-5+deb12u3,2.38.1-5+deb12u4,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-53613,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-124851,libzstd1,,1.5.4+dfsg2-5,1.5.4+dfsg2-5+deb12u1,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-124851,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53613,mount,,2.38.1-5+deb12u3,2.38.1-5+deb12u4,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-53613,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-69720,ncurses-base,,6.4-4,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2025-69720,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2025-69720,ncurses-bin,,6.4-4,,HIGH,affected,https://avd.aquasec.com/nvd/cve-2025-69720,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-9538,perl-base,,5.36.0-7+deb12u4,,HIGH,fix_deferred,https://avd.aquasec.com/nvd/cve-2026-9538,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53613,util-linux,,2.38.1-5+deb12u3,2.38.1-5+deb12u4,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-53613,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-53613,util-linux-extra,,2.38.1-5+deb12u3,2.38.1-5+deb12u4,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-53613,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2023-45853,zlib1g,,1:1.2.13.dfsg-1,,CRITICAL,will_not_fix,https://avd.aquasec.com/nvd/cve-2023-45853,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-85091,zlib1g,,1:1.2.13.dfsg-1,1:1.2.13.dfsg-1+deb12u1,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-85091,48390688638,backend,pfs-backend:ci (debian 12.15),debian
+CVE-2026-23949,jaraco.context,opt/venv/lib/python3.11/site-packages/setuptools/_vendor/jaraco.context-5.3.0.dist-info/METADATA,5.3.0,6.1.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-23949,48390688638,backend,Python,python-pkg
+CVE-2026-23949,jaraco.context,usr/local/lib/python3.11/site-packages/setuptools/_vendor/jaraco.context-5.3.0.dist-info/METADATA,5.3.0,6.1.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-23949,48390688638,backend,Python,python-pkg
+CVE-2026-24049,wheel,opt/venv/lib/python3.11/site-packages/setuptools/_vendor/wheel-0.45.1.dist-info/METADATA,0.45.1,0.46.2,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-24049,48390688638,backend,Python,python-pkg
+CVE-2026-24049,wheel,usr/local/lib/python3.11/site-packages/setuptools/_vendor/wheel-0.45.1.dist-info/METADATA,0.45.1,0.46.2,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-24049,48390688638,backend,Python,python-pkg
+CVE-2026-140044,busybox,,1.37.0-r31,1.37.0-r32,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140044,48390688638,frontend,pfs-frontend:ci (alpine 3.24.4),alpine
+CVE-2026-140044,busybox-binsh,,1.37.0-r31,1.37.0-r32,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140044,48390688638,frontend,pfs-frontend:ci (alpine 3.24.4),alpine
+CVE-2026-107494,libcrypto3,,3.5.9-r0,3.5.10-r0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-107494,48390688638,frontend,pfs-frontend:ci (alpine 3.24.4),alpine
+CVE-2026-124709,libcrypto3,,3.5.9-r0,3.5.9-r2,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-124709,48390688638,frontend,pfs-frontend:ci (alpine 3.24.4),alpine
+CVE-2026-107494,libssl3,,3.5.9-r0,3.5.10-r0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-107494,48390688638,frontend,pfs-frontend:ci (alpine 3.24.4),alpine
+CVE-2026-124709,libssl3,,3.5.9-r0,3.5.9-r2,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-124709,48390688638,frontend,pfs-frontend:ci (alpine 3.24.4),alpine
+CVE-2026-140044,ssl_client,,1.37.0-r31,1.37.0-r32,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140044,48390688638,frontend,pfs-frontend:ci (alpine 3.24.4),alpine
+CVE-2026-102276,brace-expansion,usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json,2.0.2,"5.0.10, 3.0.7, 2.1.5, 1.1.19",HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-102276,48390688638,frontend,Node.js,node-pkg
+CVE-2026-102278,brace-expansion,usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json,2.0.2,"5.0.11, 3.0.8, 2.1.6, 1.1.20",HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-102278,48390688638,frontend,Node.js,node-pkg
+CVE-2026-13149,brace-expansion,usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json,2.0.2,"5.0.7, 1.1.16, 2.1.2",HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-13149,48390688638,frontend,Node.js,node-pkg
+CVE-2026-14257,brace-expansion,usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json,2.0.2,"5.0.8, 3.0.3, 2.1.3, 1.1.17",HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-14257,48390688638,frontend,Node.js,node-pkg
+CVE-2026-69152,brace-expansion,usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json,2.0.2,"1.1.18, 2.1.4, 3.0.6, 5.0.9",HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-69152,48390688638,frontend,Node.js,node-pkg
+CVE-2026-137199,cross-spawn,usr/local/lib/node_modules/npm/node_modules/cross-spawn/package.json,7.0.6,"7.1.0, 6.0.7",CRITICAL,fixed,https://avd.aquasec.com/nvd/cve-2026-137199,48390688638,frontend,Node.js,node-pkg
+CVE-2026-137197,cross-spawn,usr/local/lib/node_modules/npm/node_modules/cross-spawn/package.json,7.0.6,"7.1.1, 6.0.8",HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-137197,48390688638,frontend,Node.js,node-pkg
+CVE-2026-137198,cross-spawn,usr/local/lib/node_modules/npm/node_modules/cross-spawn/package.json,7.0.6,"7.1.0, 6.0.7",HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-137198,48390688638,frontend,Node.js,node-pkg
+CVE-2026-69192,ip-address,usr/local/lib/node_modules/npm/node_modules/ip-address/package.json,10.1.0,10.3.1,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-69192,48390688638,frontend,Node.js,node-pkg
+CVE-2026-9496,pacote,usr/local/lib/node_modules/npm/node_modules/pacote/package.json,19.0.2,21.5.1,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-9496,48390688638,frontend,Node.js,node-pkg
+CVE-2026-9496,pacote,usr/local/lib/node_modules/npm/node_modules/@npmcli/metavuln-calculator/node_modules/pacote/package.json,20.0.1,21.5.1,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-9496,48390688638,frontend,Node.js,node-pkg
+CVE-2026-33671,picomatch,usr/local/lib/node_modules/npm/node_modules/picomatch/package.json,4.0.3,"4.0.4, 3.0.2, 2.3.2",HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-33671,48390688638,frontend,Node.js,node-pkg
+CVE-2026-48815,sigstore,usr/local/lib/node_modules/npm/node_modules/sigstore/package.json,3.1.0,4.1.1,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-48815,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140118,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140118,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140119,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140119,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140229,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140229,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140230,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140230,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140231,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140231,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140234,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140234,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140235,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140235,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140236,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140236,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140238,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140238,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140239,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140239,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140240,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.2,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140240,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140241,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140241,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140242,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,7.5.24,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140242,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140244,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140244,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140245,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140245,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140246,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140246,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140247,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140247,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140248,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140248,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140249,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140249,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140250,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140250,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140251,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140251,48390688638,frontend,Node.js,node-pkg
+CVE-2026-140252,tar,usr/local/lib/node_modules/npm/node_modules/tar/package.json,7.5.22,8.0.0,HIGH,fixed,https://avd.aquasec.com/nvd/cve-2026-140252,48390688638,frontend,Node.js,node-pkg
