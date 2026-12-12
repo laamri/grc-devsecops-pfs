@@ -72,7 +72,8 @@ class Workflows(unittest.TestCase):
     def test_triggers_and_thresholds(self):
         self.assertEqual(set(CI['on']), {'push', 'pull_request', 'workflow_dispatch'})
         self.assertEqual(CI['on']['pull_request']['branches'], ['main', 'develop'])
-        self.assertEqual(set(DAST['on']), {'workflow_dispatch', 'schedule'})
+        self.assertEqual(set(DAST['on']), {'pull_request', 'workflow_dispatch', 'schedule'})
+        self.assertEqual(DAST['on']['pull_request']['branches'], ['main', 'develop'])
         self.assertIn("github.ref == 'refs/heads/develop'", CI['jobs']['publish-images']['if'])
         for name in ['Scan backend Docker image', 'Scan frontend Docker image']:
             settings = step(CI, 'docker-images', name)['with']
@@ -131,6 +132,7 @@ class Workflows(unittest.TestCase):
             folder.mkdir()
             report = folder / 'dast-report.json'
             self.assertNotEqual(self.shell(script, directory).returncode, 0)
+
             for data, success in [({}, False), ({'site': []}, False),
                                   ({'site': [{}]}, False)]:
                 report.write_text(json.dumps(data))
@@ -143,6 +145,28 @@ class Workflows(unittest.TestCase):
                 self.assertEqual(r.returncode == 0, success, r.stderr)
             report.write_text('{broken')
             self.assertNotEqual(self.shell(script, directory).returncode, 0)
+
+    def test_dast_local_isolation_and_cleanup(self):
+        job = DAST['jobs']['dast']
+        self.assertIn("github.event_name == 'pull_request' && 'local'", job['env']['SCAN_MODE'])
+        self.assertEqual(DAST['on']['workflow_dispatch']['inputs']['mode']['options'],
+                         ['local', 'external'])
+        checkout = step(DAST, 'dast', 'Checkout tested application and workflow helpers')
+        self.assertEqual(checkout['with']['persist-credentials'], 'false')
+        external = step(DAST, 'dast', 'Validate authorized target')
+        self.assertEqual(external['if'], "env.SCAN_MODE == 'external'")
+        start = step(DAST, 'dast', 'Start and verify dedicated local application')
+        self.assertEqual(start['if'], "env.SCAN_MODE == 'local'")
+        scan = step(DAST, 'dast', 'Run non-destructive OWASP ZAP baseline scan')
+        self.assertNotIn('continue-on-error', scan)
+        self.assertIn('--label "pfs.dast.project=$COMPOSE_PROJECT_NAME"', scan['run'])
+        self.assertIn("-z '-dir /tmp/zap'", scan['run'])
+        cleanup = step(DAST, 'dast', 'Clean up only this DAST project')
+        self.assertIn('always()', cleanup['if'])
+        self.assertEqual(cleanup['run'], 'python scripts/dast_compose.py down')
+        self.assertEqual(step(DAST, 'dast', 'Upload DAST evidence')['if'], 'always()')
+        self.assertIn('github.run_attempt',
+                      step(DAST, 'dast', 'Upload DAST evidence')['with']['name'])
 
     def test_dast_target_environment_file(self):
         script = step(DAST, 'dast', 'Validate authorized target')['run']
