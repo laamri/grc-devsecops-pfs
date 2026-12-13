@@ -10,6 +10,7 @@ resources:
   - external-secret.yaml
   - configmaps.yaml
   - workloads.yaml
+  - network-policies.yaml
   - issuer.yaml
   - certificate.yaml
   - ingress.yaml

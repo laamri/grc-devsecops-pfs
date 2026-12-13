@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - ../../base
   - mongodb-exporter.yaml
+  - mongodb-exporter-network-policies.yaml
 images:
   - name: 132415609490.dkr.ecr.eu-north-1.amazonaws.com/pfs-backend
     newName: pfs-backend
