@@ -37,3 +37,46 @@ Les contrôleurs Ingress/ALB, les listeners et les applications sont hors de cet
 Le guide [EKS](eks-provisioning.md) décrit les validations et les limites.
 Les exigences AWS sont détaillées dans la
 [documentation des Security Groups EKS](https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html).
+# Manifestes applicatifs — SCRUM-37 / US22
+
+Les politiques appliquent un refus entrant par défaut dans le namespace
+applicatif. Le trafic sortant, notamment DNS, reste disponible. Les
+autorisations de namespaces et de pods sont combinées pour les sources
+Ingress et Prometheus.
+
+| Source | Destination | Port TCP |
+| --- | --- | ---: |
+| Contrôleur ingress-nginx du namespace `ingress-nginx` | Frontend | 3000 |
+| Contrôleur ingress-nginx et frontend | API Auth et Task | 8001, 8002 |
+| Prometheus du namespace `monitoring` | Métriques frontend et API | 9464, 8001, 8002 |
+| Auth et Task du namespace applicatif | MongoDB | 27017 |
+| Exporter MongoDB de l'overlay local | MongoDB | 27017 |
+| Prometheus du namespace `monitoring` | Exporter MongoDB local | 9216 |
+| Frontend, Ingress et autres pods | MongoDB | Bloqué |
+
+L'accès direct du contrôleur aux API préserve les routes HTTPS existantes.
+La dérogation de l'exporter ne figure que dans l'overlay local.
+Les sélecteurs utilisent les labels du déploiement et ceux des contrôleurs
+indiqués. Les adapter via un overlay si les namespaces ou labels diffèrent.
+
+## Vérification locale
+
+Utiliser un cluster kind de test dont le CNI applique les NetworkPolicies,
+par exemple un cluster neuf configuré avec Calico. La présence d'objets
+NetworkPolicy dans l'API ne prouve pas leur application. Installer le CNI
+avant de déployer les workloads et utiliser le guide de l'overlay local
+pour construire et charger les images. En mode Argo CD, mettre à jour
+`k8s/gitops/project.yaml` avant de synchroniser l'application.
+
+```powershell
+kubectl --context kind-pfs-scrum30 -n pfs get networkpolicy
+python k8s/tests/test-network-policies.py kind-pfs-scrum30
+```
+
+Le script utilise des pods applicatifs existants. Il contrôle la connexion
+MongoDB depuis les deux API avant le test négatif, puis répète le contrôle
+depuis Task. Il vérifie également les réponses HTTP des deux API depuis le
+frontend. Si le frontend atteint MongoDB, le script échoue. Joindre la sortie
+au ticket avec le CNI, le contexte et le commit testés. En présence d'un
+contrôleur Ingress ou de Prometheus, vérifier leurs routes et cibles
+séparément. Les anciennes mesures US20 précèdent cette isolation réseau.
