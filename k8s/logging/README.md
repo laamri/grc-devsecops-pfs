@@ -15,12 +15,18 @@ statut HTTP reconnu. Ce choix réduit le détail accessible dans Explore.
 habilités. Les journaux d'hôte hors conteneurs et les journaux d'audit cloud
 sont hors de cette collecte locale.
 
+Le même Grafana peut afficher les métriques US25 et les dashboards provisionnés
+depuis Git. Loki reste sa datasource par défaut. Voir le
+[guide des dashboards infrastructure et API RED](../../docs/grafana-dashboards.md)
+pour le provisioning, la validation et le déploiement ciblé des seuls changements
+Grafana. Les fichiers Fluent Bit et Loki restent inchangés.
+
 ## Déploiement sur kind
 
 Utiliser un contexte kind de test avec un CNI qui applique les NetworkPolicies,
 une StorageClass par défaut et les workloads PFS déjà déployés. Loki conserve
-les données sept jours sur un PVC de 5 Gio. Grafana utilise un volume éphémère
-et une source de données provisionnée. Les Services sont internes et l'interface
+les données sept jours sur un PVC de 5 Gio. Grafana utilise un volume éphémère,
+deux sources de données et deux dashboards provisionnés. Les Services sont internes et l'interface
 est accessible par port-forward local.
 
 ```powershell

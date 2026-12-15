@@ -15,3 +15,12 @@ configMapGenerator:
   - name: pfs-grafana-datasources
     namespace: pfs-logging
     files: [datasources.yaml]
+  - name: pfs-grafana-dashboard-providers
+    namespace: pfs-logging
+    files:
+      - dashboards.yaml=dashboard-providers.yaml
+  - name: pfs-grafana-dashboards
+    namespace: pfs-logging
+    files:
+      - dashboards/infrastructure.json
+      - dashboards/application-red.json

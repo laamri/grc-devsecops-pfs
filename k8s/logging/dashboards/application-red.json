@@ -1,0 +1,976 @@
+{
+  "id": null,
+  "uid": "pfs-application-red",
+  "title": "GovernSecOps / Backend API RED",
+  "description": "HTTP traffic, separate 4xx/5xx errors and histogram latency of Auth and Task. No frontend HTTP instrumentation.",
+  "tags": [
+    "GovernSecOps",
+    "PFS",
+    "provisioned"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 2,
+  "editable": false,
+  "graphTooltip": 1,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "30s",
+      "1m",
+      "5m"
+    ],
+    "time_options": [
+      "5m",
+      "15m",
+      "1h",
+      "6h",
+      "24h"
+    ]
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "links": [
+    {
+      "title": "Kubernetes Infrastructure",
+      "type": "link",
+      "url": "/d/pfs-infrastructure",
+      "keepTime": true,
+      "includeVars": true,
+      "targetBlank": false,
+      "icon": "dashboard"
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "service",
+        "label": "Backend service",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "pfs-prometheus"
+        },
+        "query": {
+          "query": "label_values(up{namespace=\"pfs\",service=~\"auth-service|task-service\"}, service)",
+          "refId": "StandardVariableQuery"
+        },
+        "definition": "label_values(up{namespace=\"pfs\",service=~\"auth-service|task-service\"}, service)",
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": "auth-service|task-service",
+        "options": [],
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "hide": 0,
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Backend APIs | Rate / Errors / Duration",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 5
+      },
+      "description": "Filter scope, units and interpretation. See docs/grafana-dashboards.md for validation and limitations.",
+      "options": {
+        "mode": "markdown",
+        "content": "**Auth & Task backend APIs**\n\n- **Rate:** requests/s. **Errors:** 4xx and 5xx shown separately. **Duration:** P50 / P95 / P99.\n- Healthy replicas without counters contribute **0 req/s**. Warming counters or a discovered DOWN replica leave gaps.\n- With **no traffic**, percentages and latency are undefined; check scrape availability to distinguish missing telemetry.\n- Percentiles are coarse estimates from the existing **0.1 / 0.5 / 1 / +Inf second** buckets."
+      }
+    },
+    {
+      "id": 2,
+      "title": "HTTP request rate | selected services",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "Requests/s from all discovered replicas. Every present counter series needs at least two samples; incomplete services remain gaps. Healthy replicas with no initialized HTTP counters contribute zero.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pfs-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 1,
+          "noValue": "No data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pfs-prometheus"
+          },
+          "expr": "sum(((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) and (count(((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) == count(max by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"})))",
+          "refId": "A",
+          "editorMode": "code",
+          "legendFormat": "HTTP request rate",
+          "range": false,
+          "instant": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "title": "HTTP 5xx errors | selected services",
+      "type": "stat",
+      "gridPos": {
+        "x": 6,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "Error classes are separate. Absent classes become zero only when total traffic is measurable. Any warming counter series or discovered DOWN replica makes its service incomplete. Percentages require nonzero traffic; global percentages are traffic-weighted.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pfs-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "noValue": "No traffic / no data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 5
+              }
+            ]
+          },
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pfs-prometheus"
+          },
+          "expr": "(100 * sum(((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"}[$__rate_interval]))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"}[$__rate_interval]) >= 2))) or on(service) ((0 * ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"}))) and on(service) ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)))) / sum(((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)))) and (sum(((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) > 0) and (count(((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"}[$__rate_interval]))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"}[$__rate_interval]) >= 2))) or on(service) ((0 * ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"}))) and on(service) ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)))) == count(max by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}))) and (count(((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) == count(max by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"})))",
+          "refId": "A",
+          "editorMode": "code",
+          "legendFormat": "HTTP 5xx errors",
+          "range": false,
+          "instant": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "title": "HTTP 4xx errors | selected services",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "Error classes are separate. Absent classes become zero only when total traffic is measurable. Any warming counter series or discovered DOWN replica makes its service incomplete. Percentages require nonzero traffic; global percentages are traffic-weighted.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pfs-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "noValue": "No traffic / no data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 5
+              }
+            ]
+          },
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pfs-prometheus"
+          },
+          "expr": "(100 * sum(((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"}[$__rate_interval]))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"}[$__rate_interval]) >= 2))) or on(service) ((0 * ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"}))) and on(service) ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)))) / sum(((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)))) and (sum(((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) > 0) and (count(((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"}[$__rate_interval]))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"}[$__rate_interval]) >= 2))) or on(service) ((0 * ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"}))) and on(service) ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)))) == count(max by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}))) and (count(((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) == count(max by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"})))",
+          "refId": "A",
+          "editorMode": "code",
+          "legendFormat": "HTTP 4xx errors",
+          "range": false,
+          "instant": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Scrape availability | backend replicas",
+      "type": "stat",
+      "gridPos": {
+        "x": 18,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "Scrape availability, not the request success rate. Below 100% means at least one configured replica is DOWN.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pfs-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "noValue": "No data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pfs-prometheus"
+          },
+          "expr": "100 * avg(up{namespace=\"pfs\",service=~\"${service:regex}\"})",
+          "refId": "A",
+          "editorMode": "code",
+          "legendFormat": "Scrape availability",
+          "range": false,
+          "instant": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 6,
+      "title": "Traffic by microservice",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Requests/s from all discovered replicas. Every present counter series needs at least two samples; incomplete services remain gaps. Healthy replicas with no initialized HTTP counters contribute zero.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pfs-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 1,
+          "noValue": "No data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisLabel": "",
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pfs-prometheus"
+          },
+          "expr": "((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))",
+          "refId": "A",
+          "editorMode": "code",
+          "legendFormat": "{{service}}",
+          "range": true,
+          "instant": false,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "HTTP error requests per second",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Error classes are separate. Absent classes become zero only when total traffic is measurable. Any warming counter series or discovered DOWN replica makes its service incomplete. Percentages require nonzero traffic; global percentages are traffic-weighted.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pfs-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 1,
+          "noValue": "No data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisLabel": "",
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pfs-prometheus"
+          },
+          "expr": "((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"}[$__rate_interval]))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"}[$__rate_interval]) >= 2))) or on(service) ((0 * ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"}))) and on(service) ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)))",
+          "refId": "A",
+          "editorMode": "code",
+          "legendFormat": "{{service}} ? 4xx",
+          "range": true,
+          "instant": false,
+          "format": "time_series"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pfs-prometheus"
+          },
+          "expr": "((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"}[$__rate_interval]))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"}[$__rate_interval]) >= 2))) or on(service) ((0 * ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"}))) and on(service) ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)))",
+          "refId": "B",
+          "editorMode": "code",
+          "legendFormat": "{{service}} ? 5xx",
+          "range": true,
+          "instant": false,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "HTTP error percentage by microservice",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 17,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Error classes are separate. Absent classes become zero only when total traffic is measurable. Any warming counter series or discovered DOWN replica makes its service incomplete. Percentages require nonzero traffic; global percentages are traffic-weighted.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pfs-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "noValue": "No traffic / no data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 5
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisLabel": "",
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pfs-prometheus"
+          },
+          "expr": "(100 * ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"}[$__rate_interval]))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"}[$__rate_interval]) >= 2))) or on(service) ((0 * ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"4xx\"}))) and on(service) ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) / ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) and on(service) (((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) > 0)",
+          "refId": "A",
+          "editorMode": "code",
+          "legendFormat": "{{service}} ? 4xx",
+          "range": true,
+          "instant": false,
+          "format": "time_series"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pfs-prometheus"
+          },
+          "expr": "(100 * ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"}[$__rate_interval]))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"}[$__rate_interval]) >= 2))) or on(service) ((0 * ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\",status=\"5xx\"}))) and on(service) ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) / ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1))) and on(service) (((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) > 0)",
+          "refId": "B",
+          "editorMode": "code",
+          "legendFormat": "{{service}} ? 5xx",
+          "range": true,
+          "instant": false,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 9,
+      "title": "Response latency by microservice | P50 / P95 / P99",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 17,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Aggregates bucket rates across replicas before histogram_quantile. Estimates inherit the coarse histogram resolution; high percentiles in +Inf are capped by the last finite bucket.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pfs-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 1,
+          "noValue": "No traffic / no data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisLabel": "",
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pfs-prometheus"
+          },
+          "expr": "(1000 * histogram_quantile(0.5, sum by(service,le) (rate(http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval])))) and on(service) (sum by(service) (rate(http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval])) > 0) and on(service) ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2)) unless on(service) count by(service) (http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))",
+          "refId": "A",
+          "editorMode": "code",
+          "legendFormat": "{{service}} ? P50",
+          "range": true,
+          "instant": false,
+          "format": "time_series"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pfs-prometheus"
+          },
+          "expr": "(1000 * histogram_quantile(0.95, sum by(service,le) (rate(http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval])))) and on(service) (sum by(service) (rate(http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval])) > 0) and on(service) ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2)) unless on(service) count by(service) (http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))",
+          "refId": "B",
+          "editorMode": "code",
+          "legendFormat": "{{service}} ? P95",
+          "range": true,
+          "instant": false,
+          "format": "time_series"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pfs-prometheus"
+          },
+          "expr": "(1000 * histogram_quantile(0.99, sum by(service,le) (rate(http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval])))) and on(service) (sum by(service) (rate(http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval])) > 0) and on(service) ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2)) unless on(service) count by(service) (http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))",
+          "refId": "C",
+          "editorMode": "code",
+          "legendFormat": "{{service}} ? P99",
+          "range": true,
+          "instant": false,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "title": "P50 latency | latest per microservice",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 8,
+        "h": 5
+      },
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pfs-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 1,
+          "noValue": "No traffic / no data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pfs-prometheus"
+          },
+          "expr": "(1000 * histogram_quantile(0.5, sum by(service,le) (rate(http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval])))) and on(service) (sum by(service) (rate(http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval])) > 0) and on(service) ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2)) unless on(service) count by(service) (http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))",
+          "refId": "A",
+          "editorMode": "code",
+          "legendFormat": "{{service}}",
+          "range": false,
+          "instant": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 11,
+      "title": "P95 latency | latest per microservice",
+      "type": "stat",
+      "gridPos": {
+        "x": 8,
+        "y": 25,
+        "w": 8,
+        "h": 5
+      },
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pfs-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 1,
+          "noValue": "No traffic / no data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pfs-prometheus"
+          },
+          "expr": "(1000 * histogram_quantile(0.95, sum by(service,le) (rate(http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval])))) and on(service) (sum by(service) (rate(http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval])) > 0) and on(service) ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2)) unless on(service) count by(service) (http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))",
+          "refId": "A",
+          "editorMode": "code",
+          "legendFormat": "{{service}}",
+          "range": false,
+          "instant": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 12,
+      "title": "P99 latency | latest per microservice",
+      "type": "stat",
+      "gridPos": {
+        "x": 16,
+        "y": 25,
+        "w": 8,
+        "h": 5
+      },
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pfs-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 1,
+          "noValue": "No traffic / no data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pfs-prometheus"
+          },
+          "expr": "(1000 * histogram_quantile(0.99, sum by(service,le) (rate(http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval])))) and on(service) (sum by(service) (rate(http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval])) > 0) and on(service) ((((sum by(service) (rate(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]))) or on(service) ((0 * (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}))) unless on(service) count by(service) (http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_requests_total{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))) and on(service) (min by(service) (up{namespace=\"pfs\",service=~\"${service:regex}\"}) == 1)) unless on(service) count by(service) (http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_request_duration_seconds_bucket{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2)) unless on(service) count by(service) (http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"} unless (count_over_time(http_request_duration_seconds_count{namespace=\"pfs\",service=~\"${service:regex}\"}[$__rate_interval]) >= 2))",
+          "refId": "A",
+          "editorMode": "code",
+          "legendFormat": "{{service}}",
+          "range": false,
+          "instant": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    }
+  ]
+}
