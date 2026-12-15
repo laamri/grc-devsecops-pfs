@@ -7,3 +7,13 @@ datasources:
     url: http://pfs-loki:3100
     isDefault: true
     editable: false
+  - name: PFS Prometheus
+    uid: pfs-prometheus
+    type: prometheus
+    access: proxy
+    url: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090
+    isDefault: false
+    editable: false
+    jsonData:
+      httpMethod: POST
+      timeInterval: 30s

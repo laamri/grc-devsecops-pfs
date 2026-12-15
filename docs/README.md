@@ -3,6 +3,8 @@
 Procédure infrastructure : [US04 — Provisionnement EKS](eks-provisioning.md),
 avec configuration préparée, preuves de vérification et validations restant à effectuer.
 
+Supervision : [guide des dashboards Grafana infrastructure et API RED](grafana-dashboards.md).
+
 Projet de fin de semestre — ENSA Marrakech.
 
 ## Présentation
