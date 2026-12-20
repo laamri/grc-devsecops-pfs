@@ -78,3 +78,19 @@ et Service webhook) ont été supprimés. Le bloc `spec.alerting` temporaire de
 Prometheus a été retiré. Le PVC Prometheus de 10 Gi est resté Bound et n'a pas
 été supprimé. La durée d'observation du câblage actif a été d'environ 3 minutes;
 elle ne constitue pas une observation nominale prolongée.
+## Preuve firing/resolved filtrée — run `run-20261220213728`
+
+Test isolé réalisé après `f1623f7` dans kind `kind-pfs-scrum30`. Prometheus a
+été temporairement raccordé à un Alertmanager et à un webhook locaux. La
+notification `firing` puis la notification `resolved` ont toutes deux été
+reçues pour `Scrum42WebhookSynthetic`, avec le label `test_run` identique
+`run-20261220213728` et le même fingerprint `ce37992333a2ca34`. Le firing a
+commencé à `21:38:26.024Z`; le resolved à `21:42:26.024Z`, soit environ quatre
+minutes d'observation, incluant le délai de résolution après retrait de la
+condition. Les autres alertes du cluster ont été ignorées pour cette preuve.
+
+Le webhook local n'a envoyé aucun message externe. Les objets temporaires et le
+raccordement `spec.alerting` ont été supprimés/restaurés. Le PVC Prometheus 10 Gi
+est resté intact. Cette preuve valide le transport synthétique, mais ne valide
+pas encore les déclenchements réels CPU, mémoire, stockage ou disponibilité,
+ni un routage de logs Loki.
