@@ -17,7 +17,8 @@ RUN npm run lint && npm run build && node docker/prepare-runtime.cjs
 # Standalone output needs Node, not npm or Yarn. Start from a clean Alpine
 # image so build tools never enter a published runtime layer. Keep Alpine's
 # package database and all application package metadata intact for Trivy.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runtime
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS runtime
+RUN apk upgrade --no-cache
 RUN apk add --no-cache libstdc++ \
     && addgroup -g 1000 node && adduser -D -u 1000 -G node node
 COPY --from=base /usr/local/bin/node /usr/local/bin/node

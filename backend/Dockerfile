@@ -1,4 +1,4 @@
-FROM python:3.11-alpine3.25@sha256:a10f809ab1427854290907316e1b8a76e4e2ab781cbf1138f42cdeb70f4c665c AS base
+FROM python:3.11-alpine3.25@sha256:66efe2080936ef8bc36355278e0df15159d1287a020af34176d0079e9b8d4586 AS base
 # Packaging tools belong to the disposable builder, not the runtime.
 COPY backend/toolchain.lock /tmp/toolchain.lock
 RUN python -m pip install --no-cache-dir --no-compile --require-hashes -r /tmp/toolchain.lock
@@ -10,7 +10,8 @@ RUN python -m venv --without-pip /opt/venv \
     && python -m pip --python /opt/venv install --no-cache-dir --no-compile --require-hashes -r requirements.lock \
     && find /opt/venv -type d -name __pycache__ -exec rm -rf {} +
 
-FROM python:3.11-alpine3.25@sha256:a10f809ab1427854290907316e1b8a76e4e2ab781cbf1138f42cdeb70f4c665c AS runtime
+FROM python:3.11-alpine3.25@sha256:66efe2080936ef8bc36355278e0df15159d1287a020af34176d0079e9b8d4586 AS runtime
+RUN apk upgrade --no-cache
 ENV PATH="/opt/venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 # Remove the actual unused installers (including ensurepip's bundled wheels),
 # not just their metadata. The application and OS metadata remain scannable.
