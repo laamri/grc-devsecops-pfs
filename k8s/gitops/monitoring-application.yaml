@@ -18,7 +18,7 @@ spec:
           - $values/k8s/monitoring/values.yaml
 
     - repoURL: https://github.com/laamri/grc-devsecops-pfs.git
-      targetRevision: scrum-11-us25
+      targetRevision: develop
       ref: values
       path: k8s/monitoring/servicemonitors
 
