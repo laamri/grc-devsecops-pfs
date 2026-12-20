@@ -217,3 +217,27 @@ rollout stable.
 Les Alertmanager, Secret, webhook et pod de test ont été supprimés, puis Loki a
 été restauré à son état précédent. Le PVC `pfs-loki-data` de 5 Gi est resté
 intact. Aucun AWS, message externe ou volume n'a été utilisé.
+## Preuve complète via Fluent Bit — run `fluentbit-cf42269`
+
+`sanitize.lua` ne conserve pas le texte brut : il transforme une ligne
+`ERROR: ...` en schéma expurgé avec `namespace`, `pod`, `container`, `stream`,
+`level=error`, `event=container_log` et éventuellement `status`. La règle Loki
+a donc été corrigée pour utiliser
+`{namespace="pfs", level="error"} | json | event="container_log"` sur une
+fenêtre de 5 minutes, avec `for: 1m`.
+
+Après attente de Ready pour Loki et Fluent Bit et vérification de leur stabilité,
+un pod PFS sécurisé a produit `ERROR: SCRUM42_SYNTHETIC_ERROR
+run=fluentbit-cf42269`. Loki a retrouvé l'événement après Fluent Bit avec les
+labels `namespace=pfs`, `pod=scrum42-fluentbit-log-test`, `container=test`,
+`level=error`, `event=container_log`, `stream=stdout` et `job=pfs`. Le texte
+brut n'apparaît pas dans la ligne Loki, conformément au filtrage.
+
+Le webhook local a reçu `firing` puis `resolved` pour `PfsSyntheticErrorLog`,
+avec le même fingerprint `1277356ac011cc83`. Le firing a commencé à
+`23:03:31.092Z`; le resolved à `23:07:31.092Z`. Loki Ruler évaluait la règle
+sans échec et Alertmanager avait un récepteur local actif.
+
+Le pod, Alertmanager, Secret, webhook et Services temporaires ont été supprimés,
+puis Loki a été restauré à son état précédent. Le PVC `pfs-loki-data` de 5 Gi
+est resté intact. Aucun canal externe ni AWS n'a été utilisé.
