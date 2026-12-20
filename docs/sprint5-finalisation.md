@@ -58,3 +58,23 @@ disponible : un rollout conservant au moins un replica disponible ne déclenche
 pas l'alerte critique. `PfsServiceDown` cible explicitement les jobs attendus
 et traite leur absence. `PfsPersistentVolumeSpaceLow` couvre les PVC `pfs` et
 `monitoring` sous 20 % libre pendant 15 minutes.
+## Test réel Prometheus → Alertmanager → webhook — 20 décembre 2026
+
+Un environnement temporaire `scrum42-test-*` a été déployé dans `monitoring`.
+Le Prometheus existant a été raccordé temporairement à l'Endpoints headless
+`alertmanager-operated`; il signalait auparavant `PrometheusNotConnectedToAlertmanagers`.
+Une règle synthétique `Scrum42WebhookSynthetic` a été observée `firing` et le
+webhook local a reçu un POST Alertmanager contenant `status: firing` et cette
+alerte. La règle a ensuite été supprimée, ce qui a supprimé la condition.
+
+La sortie conservée avant nettoyage n'isole pas un POST `resolved` portant
+explicitement `Scrum42WebhookSynthetic` : le webhook a reçu des lots de
+résolution, mais la preuve textuelle capturée concernait surtout d'autres
+alertes du cluster. Le critère `resolved` synthétique reste donc non démontré
+de manière probante et doit être rejoué avec un filtrage JSON par `alertname`.
+
+Tous les objets temporaires (PrometheusRule, Alertmanager CR, Secret, Deployment
+et Service webhook) ont été supprimés. Le bloc `spec.alerting` temporaire de
+Prometheus a été retiré. Le PVC Prometheus de 10 Gi est resté Bound et n'a pas
+été supprimé. La durée d'observation du câblage actif a été d'environ 3 minutes;
+elle ne constitue pas une observation nominale prolongée.
