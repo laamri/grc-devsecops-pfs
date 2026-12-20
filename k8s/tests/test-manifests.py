@@ -61,3 +61,17 @@ for rule in objects['Ingress', 'pfs']['spec']['rules']:
         assert ('Service', backend['name']) in objects
         assert backend['port']['name'] == 'http'
 print('PASS MongoDB 10Gi PVC template and Ingress Service references; namespace pfs')
+
+deny = objects['NetworkPolicy', 'default-deny-ingress']['spec']
+assert deny['podSelector'] == {} and deny['policyTypes'] == ['Ingress']
+assert not deny.get('ingress')
+mongo_ingress = objects['NetworkPolicy', 'mongodb-ingress']['spec']
+assert mongo_ingress['podSelector'] == {'matchLabels': {'app': 'mongodb'}}
+assert mongo_ingress['ingress'] == [{
+    'from': [{'podSelector': {'matchExpressions': [
+        {'key': 'app', 'operator': 'In', 'values': ['auth-service', 'task-service']}
+    ]}}],
+    'ports': [{'protocol': 'TCP', 'port': 27017}],
+}]
+assert ('NetworkPolicy', 'mongodb-from-local-exporter') not in objects
+print('PASS default-deny ingress and backend-only MongoDB access in the base')

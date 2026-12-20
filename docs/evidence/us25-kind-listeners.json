@@ -1,0 +1,40 @@
+{
+  "checkedAtUtc": "2026-12-08T11:20:16.300160+00:00",
+  "context": "kind-pfs-scrum30",
+  "before": {
+    "targets": 15,
+    "up": 11,
+    "down": 4
+  },
+  "after": {
+    "targets": 15,
+    "up": 15,
+    "down": 0
+  },
+  "sameScrapeUrls": true,
+  "secondCompleteScrapeConfirmed": true,
+  "componentUp": {
+    "kube-scheduler": 1,
+    "kube-etcd": 1,
+    "kube-controller-manager": 1,
+    "kube-proxy": 1
+  },
+  "pvcUidsAndVolumesUnchanged": true,
+  "pvcs": [
+    {
+      "namespace": "monitoring",
+      "name": "prometheus-monitoring-kube-prometheus-prometheus-db-prometheus-monitoring-kube-prometheus-prometheus-0",
+      "status": "Bound"
+    },
+    {
+      "namespace": "pfs",
+      "name": "data-mongodb-0",
+      "status": "Bound"
+    }
+  ],
+  "apiServerReady": true,
+  "apiServerRestartObserved": true,
+  "terraformModified": false,
+  "clusterRecreated": false,
+  "rawEvidenceDirectory": "reports/us25-listeners/"
+}

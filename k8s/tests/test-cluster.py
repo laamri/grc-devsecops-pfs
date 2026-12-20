@@ -43,6 +43,7 @@ def snapshot():
             c['name']: c['restartCount'] for c in
             statuses + pod['status'].get('initContainerStatuses', [])}
         print(name, 'Running Ready', restarts[pod['metadata']['uid']], flush=True)
+    assert counts.pop('mongodb-exporter', 1) == 1, counts
     assert counts == {'frontend': 2, 'auth-service': 2,
                       'task-service': 2, 'mongodb': 1}, counts
     return restarts
@@ -59,7 +60,7 @@ print('PASS PVC data-mongodb-0 Bound 10Gi; stable restart counters over 30s')
 # Execute from a real application Pod, exercising Service DNS and endpoints.
 script = """(async () => {
   for (const [url, service] of [
-    ['http://frontend:3000/', null],
+    ['http://127.0.0.1:3000/', null],
     ['http://auth-service:8001/health', 'auth_service'],
     ['http://task-service:8002/health', 'task_service']]) {
     const r = await fetch(url, {signal: AbortSignal.timeout(10000)});

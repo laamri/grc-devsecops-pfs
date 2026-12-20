@@ -1,0 +1,14 @@
+apiVersion: 1
+providers:
+  - name: pfs-observability
+    orgId: 1
+    folder: PFS Observability
+    folderUid: pfs-observability
+    type: file
+    disableDeletion: false
+    allowUiUpdates: false
+    # Polling works with Kubernetes ConfigMap symlink updates as well as startup.
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/dashboards
+      foldersFromFilesStructure: false

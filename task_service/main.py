@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from pymongo import MongoClient
+from prometheus_fastapi_instrumentator import Instrumentator
 
 app = FastAPI()
 
@@ -42,3 +43,8 @@ def create_task(task: Task):
 def get_tasks():
     tasks = list(collection.find({}, {"_id": 0}))
     return tasks
+
+
+Instrumentator(
+    excluded_handlers=["^/metrics$", "^/health$"],
+).instrument(app).expose(app, endpoint="/metrics", include_in_schema=False)

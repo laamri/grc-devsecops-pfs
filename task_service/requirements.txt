@@ -2,6 +2,7 @@ fastapi
 uvicorn[standard]
 pymongo
 pydantic
+prometheus-fastapi-instrumentator==8.1.0
 pytest
 flake8
 httpx
