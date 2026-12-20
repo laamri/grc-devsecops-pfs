@@ -49,8 +49,11 @@ spec:
           volumeMounts:
             - {name: configuration, mountPath: /pfs, readOnly: true}
             - {name: data, mountPath: /var/loki}
+            - {name: rules, mountPath: /var/loki/rules/pfs-log-alerts.yaml, subPath: loki-rules.yaml, readOnly: true}
       volumes:
         - name: configuration
+          configMap: {name: pfs-loki}
+        - name: rules
           configMap: {name: pfs-loki}
         - name: data
           persistentVolumeClaim: {claimName: pfs-loki-data}

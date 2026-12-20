@@ -137,3 +137,27 @@ cas sous seuil et un retour mémoire à la normale. Les tests contractuels
 existants passent également. Ces fixtures valident les expressions dans
 Prometheus, mais ne remplacent pas une observation réelle de chaque signal dans
 l'environnement déployé.
+## Alerte fondée sur les logs Loki — résultat SCRUM-42
+
+Une règle versionnée `PfsSyntheticErrorLog` a été ajoutée dans
+`k8s/logging/loki-rules.yaml`. Elle utilise LogQL sur les logs du namespace
+`pfs`, cherche le marqueur explicite `SCRUM42_SYNTHETIC_ERROR`, déclenche après
+au moins une occurrence observée sur 1 minute, avec une durée `for: 1m` et la
+sévérité `warning`. Le canal prévu est l'Alertmanager configuré par
+`ruler.alertmanager_url`; le webhook local reste uniquement un récepteur de
+test et n'est pas versionné.
+
+La configuration Loki Ruler et le montage de la règle sont compatibles avec
+Loki `3.7.11` et ont été rendus par Kustomize. Un test de cluster a toutefois
+été tenté avec un Alertmanager/webhook temporaires et un push Loki synthétique.
+Après deux tentatives corrigées de payload, aucune notification
+`PfsSyntheticErrorLog` n'a été reçue. La règle LogQL n'est donc pas déclarée
+fonctionnelle en réel. Le blocage doit être investigué avec les logs/config
+effectivement chargés par Loki Ruler et son tenant ; il peut aussi dépendre du
+format de labels réellement produit par Fluent Bit. Les ressources temporaires
+ont été supprimées et le déploiement Loki a été restauré à la configuration
+précédente ; le PVC `pfs-loki-data` de 5 Gi n'a pas été supprimé.
+
+Cette observation nominale n'a pas permis de conclure sur l'absence de faux
+positifs logs. La collecte Loki/Grafana reste démontrée séparément, mais le
+routage d'une alerte LogQL vers Alertmanager demeure non validé.

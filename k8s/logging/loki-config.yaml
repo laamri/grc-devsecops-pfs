@@ -27,5 +27,14 @@ compactor:
   delete_request_store: filesystem
 limits_config:
   retention_period: 168h
+ruler:
+  enable_api: true
+  rule_path: /var/loki/rules
+  storage:
+    type: local
+    local:
+      directory: /var/loki/rules
+  alertmanager_url: http://alertmanager-operated.monitoring.svc.cluster.local:9093
+  enable_alertmanager_v2: true
 analytics:
   reporting_enabled: false

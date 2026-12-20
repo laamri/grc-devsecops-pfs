@@ -1,0 +1,13 @@
+groups:
+  - name: pfs-log-alerts
+    interval: 30s
+    rules:
+      - alert: PfsSyntheticErrorLog
+        expr: sum(count_over_time({namespace="pfs"} |= "SCRUM42_SYNTHETIC_ERROR" [1m])) > 0
+        for: 1m
+        labels:
+          severity: warning
+          source: loki
+        annotations:
+          summary: "Erreur synthétique détectée dans les logs PFS"
+          description: "Au moins une occurrence SCRUM42_SYNTHETIC_ERROR a été observée dans les logs PFS pendant 1 minute."
