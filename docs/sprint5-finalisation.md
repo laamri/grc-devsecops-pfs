@@ -182,3 +182,38 @@ plus approfondi, notamment avec le format d'API de règle attendu par Loki 3.7.1
 Le test a été nettoyé : Alertmanager, Secret, webhook et déploiement temporaires
 supprimés, Loki restauré à son manifest précédent, PVC `pfs-loki-data` de 5 Gi
 préservé. Aucun message externe ni ressource AWS n'a été utilisé.
+Le diagnostic a aussi montré qu'une fenêtre LogQL `[1m]` combinée à `for: 1m`
+était trop courte pour un événement unique : la condition disparaissait avant
+de satisfaire la durée. La règle utilise maintenant une fenêtre `[5m]` et garde
+`for: 1m`; l'occurrence est ainsi maintenue assez longtemps sans abaisser le
+seuil ni créer de données persistantes sensibles.
+## Diagnostic final Loki Ruler — 20 décembre 2026
+
+La réponse exacte des endpoints de règles était `HTTP 400` avec un corps vide
+sur `/loki/api/v1/rules` et `/loki/api/v1/rules/fake`; `/ruler/rule` répondait
+`404`. Le endpoint `/config` confirmait toutefois `enable_api: true`, le tenant
+par défaut `fake`, le stockage local et l'Alertmanager. Les métriques ont ensuite
+montré `loki_ruler_managers_total 1`, six évaluations sans échec et une règle
+chargée depuis `/var/loki/rules-temp/fake/pfs-log-alerts.yaml`.
+
+La cause fonctionnelle était la fenêtre LogQL `[1m]` combinée à `for: 1m` : un
+événement unique ne restait pas vrai assez longtemps. La fenêtre est passée à
+`[5m]`, sans abaisser le seuil ni conserver de contenu de log sensible.
+
+Preuve directe Loki, run `diag-fix` : le webhook local a reçu `firing` pour
+`PfsSyntheticErrorLog`, fingerprint `1277356ac011cc83`, puis `resolved` avec le
+même fingerprint. Le firing a commencé à `22:45:31.092Z`; le resolved est arrivé
+à `22:50:01.092Z`. Le tenant, les labels `severity=warning` et `source=loki`
+étaient présents.
+
+Un second test a créé un pod PFS sécurisé qui a écrit
+`SCRUM42_SYNTHETIC_ERROR run=fluentbit-final`. Fluent Bit n'a pas pu le livrer
+pendant le rollout Loki : ses logs montrent `connection refused`, timeout et
+`no upstream connections available`. La requête Loki n'a donc pas retrouvé cet
+événement. La preuve complète concerne le push direct Loki ; la collecte
+Fluent Bit reste non validée dans cette exécution et doit être rejouée après un
+rollout stable.
+
+Les Alertmanager, Secret, webhook et pod de test ont été supprimés, puis Loki a
+été restauré à son état précédent. Le PVC `pfs-loki-data` de 5 Gi est resté
+intact. Aucun AWS, message externe ou volume n'a été utilisé.

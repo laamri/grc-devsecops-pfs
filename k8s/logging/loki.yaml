@@ -33,7 +33,7 @@ spec:
         - name: install-rules
           image: alpine:3.21
           command: [sh, -c]
-          args: ["mkdir -p /var/loki/rules/fake && cp /pfs/loki-rules.yaml /var/loki/rules/fake/pfs-log-alerts.yaml"]
+          args: ["mkdir -p /var/loki/rules/fake /var/loki/rules-temp && cp /pfs/loki-rules.yaml /var/loki/rules/fake/pfs-log-alerts.yaml"]
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
