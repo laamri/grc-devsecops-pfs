@@ -6,7 +6,16 @@ grafana:
   enabled: false
 
 alertmanager:
-  enabled: false
+  enabled: true
+  alertmanagerSpec:
+    storage:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: standard
+          accessModes: [ReadWriteOnce]
+          resources:
+            requests:
+              storage: 2Gi
 
 prometheusOperator:
   enabled: true
@@ -65,3 +74,53 @@ prometheus:
           resources:
             requests:
               storage: 10Gi
+
+additionalPrometheusRulesMap:
+  pfs-sprint5-alerts:
+    groups:
+      - name: pfs.availability
+        rules:
+          - alert: PfsWorkloadUnavailable
+            expr: kube_deployment_spec_replicas{namespace="pfs"} > 0 and on(namespace, deployment) kube_deployment_status_replicas_available{namespace="pfs"} == 0
+            for: 5m
+            labels:
+              severity: critical
+            annotations:
+              summary: "Aucun pod PFS prêt"
+              description: "Le Deployment {{ $labels.namespace }}/{{ $labels.deployment }} n'a aucun replica disponible depuis 5 minutes. Les rollouts avec au moins un replica disponible ne déclenchent pas cette alerte."
+          - alert: PfsServiceDown
+            expr: (absent(up{job="auth-service"}) or min by (job) (up{job="auth-service"}) == 0) or (absent(up{job="task-service"}) or min by (job) (up{job="task-service"}) == 0) or (absent(up{job="frontend"}) or min by (job) (up{job="frontend"}) == 0) or (absent(up{job="mongodb-exporter"}) or min by (job) (up{job="mongodb-exporter"}) == 0)
+            for: 5m
+            labels:
+              severity: critical
+            annotations:
+              summary: "Cibles PFS indisponibles"
+              description: "Une cible applicative PFS attendue est absente ou toutes ses cibles sont DOWN depuis 5 minutes."
+      - name: pfs.resources
+        rules:
+          - alert: PfsContainerCpuHigh
+            expr: 100 * sum by (namespace, pod, container) (rate(container_cpu_usage_seconds_total{namespace="pfs",container!="",container!="POD"}[5m])) / sum by (namespace, pod, container) (kube_pod_container_resource_limits{namespace="pfs",resource="cpu",unit="core"}) > 80
+            for: 10m
+            labels:
+              severity: warning
+            annotations:
+              summary: "CPU conteneur PFS supérieur à 80% de sa limite"
+              description: "{{ $labels.namespace }}/{{ $labels.pod }}/{{ $labels.container }} dépasse 80% pendant 10 minutes."
+          - alert: PfsContainerMemoryHigh
+            expr: 100 * sum by (namespace, pod, container) (container_memory_working_set_bytes{namespace="pfs",container!="",container!="POD"}) / sum by (namespace, pod, container) (kube_pod_container_resource_limits{namespace="pfs",resource="memory",unit="byte"}) > 80
+            for: 10m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Mémoire conteneur PFS supérieure à 80% de sa limite"
+              description: "{{ $labels.namespace }}/{{ $labels.pod }}/{{ $labels.container }} dépasse 80% pendant 10 minutes."
+      - name: pfs.storage
+        rules:
+          - alert: PfsPersistentVolumeSpaceLow
+            expr: 100 * kubelet_volume_stats_available_bytes{namespace=~"pfs|monitoring"} / kubelet_volume_stats_capacity_bytes{namespace=~"pfs|monitoring"} < 20
+            for: 15m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Espace PVC inférieur à 20%"
+              description: "Le PVC {{ $labels.namespace }}/{{ $labels.persistentvolumeclaim }} dispose de moins de 20% d'espace libre depuis 15 minutes."

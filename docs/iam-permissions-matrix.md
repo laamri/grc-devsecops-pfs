@@ -47,3 +47,11 @@ Access Analyzer valide la structure des politiques, sans prouver les permissions
 effectives, les SCP, les boundaries ou le bon fonctionnement d'un apply.
 
 Voir [la procédure et les preuves US04](eks-provisioning.md).
+## Livraison stable sur `main`
+
+La publication stable utilise le même rôle ECR minimal mais exige un sujet GitHub
+OIDC distinct pour `ref:refs/heads/main`, en plus de celui de `develop`. Cette
+extension n'est pas appliquée par cette branche : l'administrateur doit modifier la
+confiance IAM et vérifier la variable `AWS_ECR_PUBLISH_ROLE_ARN`. Ne pas élargir la
+confiance à toutes les branches ; un accès AWS local ne prouve pas le fonctionnement
+de GitHub Actions.

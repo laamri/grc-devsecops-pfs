@@ -348,11 +348,11 @@ jobs:
 
 
       - name: Save images for the develop publication job
-        if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main')
         run: docker save -o images.tar pfs-backend:ci pfs-frontend:ci
 
       - name: Upload images for this workflow run
-        if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main')
         uses: actions/upload-artifact@v7.0.2
         with:
           # Stable across attempts so "rerun failed jobs" can reuse the build.
@@ -364,16 +364,16 @@ jobs:
           if-no-files-found: error
 
   publish-images:
-    name: Publish immutable ECR images on develop
+    name: Publish immutable ECR images
     runs-on: ubuntu-latest
     needs: [docker-images, workflow-checks, iac-scan, terraform-checks, kubernetes-manifests]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main')
     permissions:
       contents: read
       id-token: write
     # Serialize publishers without cancelling a run between its two image pushes.
     concurrency:
-      group: ecr-images-develop
+      group: ecr-images-${{ github.ref_name }}
       cancel-in-progress: false
     env:
       AWS_REGION: eu-north-1
@@ -382,6 +382,8 @@ jobs:
       AWS_PAGER: ''
     steps:
       # Set this repository variable to the verified publisher role ARN.
+      # The IAM trust policy must explicitly authorize develop and main; local AWS
+      # credentials do not prove that GitHub OIDC can publish.
       # Terraform proposes grc-devsecops-pfs-ci-role; see docs/iam-permissions-matrix.md.
       # Its ECR scope must cover the two repositories below.
       # AWS setup (not performed by this workflow):
@@ -434,7 +436,7 @@ jobs:
         run: |
           set -euo pipefail
           docker load -i images.tar
-          tag="sha-${GITHUB_SHA:0:12}"
+          if [[ "$GITHUB_REF" == "refs/heads/main" ]]; then tag="stable-${GITHUB_SHA:0:12}"; else tag="sha-${GITHUB_SHA:0:12}"; fi
           rows=$(mktemp)
           trap 'rm -f "$rows"' EXIT
 

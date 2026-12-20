@@ -42,3 +42,26 @@ Le tri se fait par score décroissant, puis par impact décroissant et identifia
 | R08 |  | A02, A07, A08 | Un pod non autorisé atteint MongoDB faute d’isolation. Un compte partagé ou trop large étend l’accès aux deux bases. | 3 | 4 | 12 · Élevé | Réduire. Limiter les flux réseau avec un refus par défaut et des autorisations ciblées. Isoler les droits des comptes MongoDB par base. | Référent données |
 | R09 |  | A03, A06, A08 | Un état ou un plan Terraform est exposé ou modifié par un tiers ayant accès au stockage ou à Git. La fuite peut révéler des valeurs sensibles et la modification peut fausser les changements AWS. | 2 | 5 | 10 · Élevé | Réduire. Isoler, chiffrer, versionner et verrouiller l’état distant. Exclure les états et les plans de Git et limiter l’accès aux personnes et workflows autorisés. | Référent infrastructure AWS |
 | R10 |  | A04, A07, A09 | Une action privilégiée ou une panne reste invisible faute de journaux exploitables ou d’alerte routée, ce qui retarde l’intervention. | 3 | 3 | 9 · Modéré | Réduire. Collecter les événements AWS/EKS, tester une alerte de supervision et attribuer un destinataire responsable. | Référent exploitation |
+## Revue SCRUM-44 / US32 — 20 décembre 2026
+
+Cette revue conserve la cotation inhérente initiale. Les notes résiduelles ne
+sont proposées que lorsqu'une preuve versionnée les justifie ; sinon le risque
+reste **non évalué** ou **à confirmer**. Les responsables et dates sont des
+propositions, non des acceptations d'équipe.
+
+| ID | Contrôles | État / traitement | Résiduel | Preuve et limite |
+| --- | --- | --- | --- | --- |
+| R01 | C01-C02 | Réduction partielle par la séparation déclarée des rôles CI/ECR. | Non évalué | `.github/workflows/ci.yml`, `docs/ci.md`; politique IAM et refus non prouvés. |
+| R02 | C03-C04 | Réduction documentée pour Gitleaks et le stockage hors Git ; rotation non prouvée. | À confirmer | `docs/ci.md`, `docs/kubernetes-secrets.md`; pas de rapport CI de cette révision. |
+| R03 | C05-C07 | Trivy/Semgrep et images runtime validés localement ; ECR/digest déployé non validés. | À confirmer | `docs/scrum46-images.md`, `docs/evidence/scrum46/validation.json`. |
+| R04 | C08-C09, C20 | Parcours Compose et tests applicatifs disponibles ; intercomptes/TLS effectifs incomplets. | À confirmer | `docs/us07-validation.md`, `docs/kubernetes-us17.md`. |
+| R05 | C10-C11 | Traitement prévu ; sauvegarde hors volume et restauration complète non prouvées. | Non évalué | `docs/us07-validation.md`, `k8s/gitops/US20-update-rollback.md`; persistance locale insuffisante. |
+| R06 | C12-C13, C20 | RBAC documenté ; couverture réseau et accès AWS/EKS non confirmés. | À confirmer | `security-evidence/rbac-test-results.txt`, `docs/cluster-admin-access.md`. |
+| R07 | C14 | PSA prévu, mais admission conforme/non conforme non prouvée récemment. | Non évalué | `docs/kubernetes-security.md`, matrice C14. |
+| R08 | C15-C16 | Politiques et comptes séparés déclarés ; sondes interdite et privilèges croisés à confirmer. | À confirmer | `docs/network-flow-matrix.md`, `security-evidence/rbac-test-results.txt`. |
+| R09 | C17 | Traitement prévu ; chiffrement, verrouillage et refus Terraform non démontrés. | Non évalué | Matrice C17 et `docs/scrum45-pipeline.md`. |
+| R10 | C18-C19 | promtool et firing/resolved, y compris Fluent Bit→Loki→Alertmanager→webhook, démontrés localement. | À confirmer | `docs/sprint5-finalisation.md`, `docs/monitoring-us25.md`; webhook temporaire supprimé, canal permanent absent. |
+
+Les valeurs « à confirmer » ne sont ni une acceptation du risque ni une
+validation du contrôle. Toute acceptation doit être décidée, datée et limitée
+par l'équipe.

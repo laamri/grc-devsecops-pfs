@@ -29,6 +29,21 @@ spec:
         runAsGroup: 10001
         fsGroup: 10001
         seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: install-rules
+          image: alpine:3.21
+          command: [sh, -c]
+          args: ["mkdir -p /var/loki/rules/fake /var/loki/rules-temp && cp /pfs/loki-rules.yaml /var/loki/rules/fake/pfs-log-alerts.yaml"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: configuration, mountPath: /pfs, readOnly: true}
+            - {name: data, mountPath: /var/loki}
       containers:
         - name: loki
           image: grafana/loki:3.7.11

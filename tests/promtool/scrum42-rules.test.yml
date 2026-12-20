@@ -1,0 +1,74 @@
+rule_files: [scrum42-rules.yml]
+evaluation_interval: 1m
+tests:
+- interval: 1m
+  input_series:
+  - series: 'kube_deployment_spec_replicas{namespace="pfs",deployment="api"}'
+    values: '2x20'
+  - series: 'kube_deployment_status_replicas_available{namespace="pfs",deployment="api"}'
+    values: '1x20'
+  alert_rule_test:
+  - eval_time: 6m
+    alertname: PfsWorkloadUnavailable
+    exp_alerts: []
+- interval: 1m
+  alert_rule_test:
+  - eval_time: 6m
+    alertname: PfsServiceDown
+    exp_alerts:
+    - exp_labels: {alertname: PfsServiceDown, job: auth-service, severity: critical}
+    - exp_labels: {alertname: PfsServiceDown, job: task-service, severity: critical}
+    - exp_labels: {alertname: PfsServiceDown, job: frontend, severity: critical}
+    - exp_labels: {alertname: PfsServiceDown, job: mongodb-exporter, severity: critical}
+- interval: 1m
+  input_series:
+  - series: 'kube_deployment_spec_replicas{namespace="pfs",deployment="api"}'
+    values: '2x20'
+  - series: 'kube_deployment_status_replicas_available{namespace="pfs",deployment="api"}'
+    values: '0x20'
+  alert_rule_test:
+  - eval_time: 4m
+    alertname: PfsWorkloadUnavailable
+    exp_alerts: []
+  - eval_time: 6m
+    alertname: PfsWorkloadUnavailable
+    exp_alerts: [{exp_labels: {alertname: PfsWorkloadUnavailable, namespace: pfs, deployment: api, severity: critical}}]
+- interval: 1m
+  input_series:
+  - series: 'container_cpu_usage_seconds_total{namespace="pfs",pod="api-0",container="api"}'
+    values: '0+500x19'
+  - series: 'kube_pod_container_resource_limits{namespace="pfs",pod="api-0",container="api",resource="cpu",unit="core"}'
+    values: '1x20'
+  alert_rule_test:
+  - eval_time: 9m
+    alertname: PfsContainerCpuHigh
+    exp_alerts: []
+  - eval_time: 11m
+    alertname: PfsContainerCpuHigh
+    exp_alerts: [{exp_labels: {alertname: PfsContainerCpuHigh, namespace: pfs, pod: api-0, container: api, severity: warning}}]
+- interval: 1m
+  input_series:
+  - series: 'container_memory_working_set_bytes{namespace="pfs",pod="api-0",container="api"}'
+    values: '900x12 0x8'
+  - series: 'kube_pod_container_resource_limits{namespace="pfs",pod="api-0",container="api",resource="memory",unit="byte"}'
+    values: '1000x20'
+  alert_rule_test:
+  - eval_time: 11m
+    alertname: PfsContainerMemoryHigh
+    exp_alerts: [{exp_labels: {alertname: PfsContainerMemoryHigh, namespace: pfs, pod: api-0, container: api, severity: warning}}]
+  - eval_time: 20m
+    alertname: PfsContainerMemoryHigh
+    exp_alerts: []
+- interval: 1m
+  input_series:
+  - series: 'kubelet_volume_stats_available_bytes{namespace="pfs",persistentvolumeclaim="data"}'
+    values: '100x20'
+  - series: 'kubelet_volume_stats_capacity_bytes{namespace="pfs",persistentvolumeclaim="data"}'
+    values: '1000x20'
+  alert_rule_test:
+  - eval_time: 14m
+    alertname: PfsPersistentVolumeSpaceLow
+    exp_alerts: []
+  - eval_time: 16m
+    alertname: PfsPersistentVolumeSpaceLow
+    exp_alerts: [{exp_labels: {alertname: PfsPersistentVolumeSpaceLow, namespace: pfs, persistentvolumeclaim: data, severity: warning}}]

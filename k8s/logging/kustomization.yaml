@@ -11,7 +11,7 @@ configMapGenerator:
     files: [fluent-bit.conf, sanitize.lua]
   - name: pfs-loki
     namespace: pfs-logging
-    files: [loki-config.yaml]
+    files: [loki-config.yaml, loki-rules.yaml]
   - name: pfs-grafana-datasources
     namespace: pfs-logging
     files: [datasources.yaml]
