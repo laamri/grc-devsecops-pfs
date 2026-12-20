@@ -81,21 +81,21 @@ additionalPrometheusRulesMap:
       - name: pfs.availability
         rules:
           - alert: PfsWorkloadUnavailable
-            expr: sum by (namespace, pod) (kube_pod_status_ready{namespace="pfs", condition="true"}) == 0
+            expr: kube_deployment_spec_replicas{namespace="pfs"} > 0 and on(namespace, deployment) kube_deployment_status_replicas_available{namespace="pfs"} == 0
             for: 5m
             labels:
               severity: critical
             annotations:
               summary: "Aucun pod PFS prêt"
-              description: "Le workload {{ $labels.namespace }}/{{ $labels.pod }} n'est pas prêt depuis 5 minutes."
+              description: "Le Deployment {{ $labels.namespace }}/{{ $labels.deployment }} n'a aucun replica disponible depuis 5 minutes. Les rollouts avec au moins un replica disponible ne déclenchent pas cette alerte."
           - alert: PfsServiceDown
-            expr: absent(up{namespace="pfs"}) or sum by (job) (up{namespace="pfs"}) == 0
+            expr: (absent(up{job="auth-service"}) or min by (job) (up{job="auth-service"}) == 0) or (absent(up{job="task-service"}) or min by (job) (up{job="task-service"}) == 0) or (absent(up{job="frontend"}) or min by (job) (up{job="frontend"}) == 0) or (absent(up{job="mongodb-exporter"}) or min by (job) (up{job="mongodb-exporter"}) == 0)
             for: 5m
             labels:
               severity: critical
             annotations:
               summary: "Cibles PFS indisponibles"
-              description: "Prometheus ne voit aucune cible PFS disponible depuis 5 minutes."
+              description: "Une cible applicative PFS attendue est absente ou toutes ses cibles sont DOWN depuis 5 minutes."
       - name: pfs.resources
         rules:
           - alert: PfsContainerCpuHigh
@@ -114,3 +114,13 @@ additionalPrometheusRulesMap:
             annotations:
               summary: "Mémoire conteneur PFS supérieure à 80% de sa limite"
               description: "{{ $labels.namespace }}/{{ $labels.pod }}/{{ $labels.container }} dépasse 80% pendant 10 minutes."
+      - name: pfs.storage
+        rules:
+          - alert: PfsPersistentVolumeSpaceLow
+            expr: 100 * kubelet_volume_stats_available_bytes{namespace=~"pfs|monitoring"} / kubelet_volume_stats_capacity_bytes{namespace=~"pfs|monitoring"} < 20
+            for: 15m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Espace PVC inférieur à 20%"
+              description: "Le PVC {{ $labels.namespace }}/{{ $labels.persistentvolumeclaim }} dispose de moins de 20% d'espace libre depuis 15 minutes."

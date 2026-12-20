@@ -42,3 +42,19 @@ modification IAM ni publication réelle n'a été effectuée ici.
 Le rendu Helm, le cluster kind, GitHub Actions et ECR doivent être vérifiés après PR.
 La publication stable ne sera confirmée qu'après fusion sur `main` et exécution du
 workflow ; un accès AWS local ne constitue pas une preuve OIDC GitHub Actions.
+## Vérification kind complémentaire — 20 décembre 2026
+
+Argo CD reportait `monitoring` sain mais sur le commit distant
+`b8b0acde0485882f6036eb2e137b9f631b0e1add`, et non sur cette branche. Aucun
+Alertmanager ni `pfs-sprint5-alerts` n'était présent avant le test. Un
+`PrometheusRule` temporaire et un webhook Python isolé ont été déployés puis
+supprimés. Prometheus a chargé la règle synthétique et l'a vue `firing`, mais
+son API signalait `PrometheusNotConnectedToAlertmanagers`; aucun POST `firing`
+ou `resolved` n'est donc attesté. Le test de notification est non validé pour
+cette raison. Aucun volume n'a été supprimé.
+
+La disponibilité est désormais calculée sur les Deployments sans replica
+disponible : un rollout conservant au moins un replica disponible ne déclenche
+pas l'alerte critique. `PfsServiceDown` cible explicitement les jobs attendus
+et traite leur absence. `PfsPersistentVolumeSpaceLow` couvre les PVC `pfs` et
+`monitoring` sous 20 % libre pendant 15 minutes.
