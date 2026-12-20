@@ -1,0 +1,44 @@
+# Sprint 5 — finalisation et preuves locales
+
+Document préparé le 20 décembre 2026 sur la branche `feature/sprint5-finalisation`.
+
+## SCRUM-42 / US28 — alertes
+
+Les règles versionnées dans `k8s/monitoring/values.yaml` couvrent l'absence de pod prêt,
+l'absence de cibles PFS, et la CPU/mémoire des conteneurs au-delà de 80 % de leurs
+limites. Les indisponibilités sont `critical` après 5 minutes ; les saturations sont
+`warning` après 10 minutes. Prometheus résout une alerte lorsque son expression cesse
+d'être vraie ; Alertmanager est activé avec un PVC de 2 Gi. Aucun webhook ni secret
+n'est stocké dans Git. Le webhook local isolé doit être lancé par l'opérateur pour un
+test de bout en bout firing/resolved ; il s'agit d'un canal de test temporaire, pas
+d'une notification distante permanente.
+
+La vérification statique passe avec `python scripts/test_sprint5.py`. Elle ne prouve
+pas une notification réelle, la disponibilité des cibles, ni la persistance après
+recréation du pod. Les alertes de logs ne sont pas ajoutées : Loki/Fluent Bit sont
+présents, mais aucun seuil de logs ni canal de routage testé n'est versionné.
+
+## SCRUM-44 / US32 — risques résiduels
+
+Les risques observés restent notamment : quatre cibles control-plane précédemment
+DOWN à recontrôler sur le cluster ; la couverture NetworkPolicy ne couvre pas toutes
+les combinaisons ; la vérification Compose après recréation de MongoDB n'est pas
+considérée résolue ; le stockage Prometheus local n'est pas une sauvegarde ; et la
+publication/main, le sujet OIDC et le routage d'alerte restent à vérifier sur GitHub/AWS.
+Ces constats sont des limites de preuve, pas des validations ni des acceptations de risque.
+Les responsables proposés du registre GRC restent à confirmer par l'équipe.
+
+## SCRUM-47 — ECR
+
+`develop` conserve les tags `sha-<12>`. `main` utilise un tag distinct
+`stable-<12>`, calculé à partir du commit fusionné et poussé uniquement après les
+mêmes jobs de qualité et scans bloquants. Le workflow vérifie le label de révision
+avant publication. L'ajout du sujet OIDC `ref:refs/heads/main` et du rôle/variable
+GitHub correspondants doit être appliqué par l'administrateur AWS/GitHub ; aucune
+modification IAM ni publication réelle n'a été effectuée ici.
+
+## Limites et prochaines vérifications
+
+Le rendu Helm, le cluster kind, GitHub Actions et ECR doivent être vérifiés après PR.
+La publication stable ne sera confirmée qu'après fusion sur `main` et exécution du
+workflow ; un accès AWS local ne constitue pas une preuve OIDC GitHub Actions.
