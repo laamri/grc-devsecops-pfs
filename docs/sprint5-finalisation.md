@@ -161,3 +161,24 @@ précédente ; le PVC `pfs-loki-data` de 5 Gi n'a pas été supprimé.
 Cette observation nominale n'a pas permis de conclure sur l'absence de faux
 positifs logs. La collecte Loki/Grafana reste démontrée séparément, mais le
 routage d'une alerte LogQL vers Alertmanager demeure non validé.
+## Diagnostic Loki Ruler après `2bf41b6`
+
+Le premier montage plaçait `loki-rules.yaml` directement sous
+`/var/loki/rules`. Avec le stockage local Loki Ruler, les fichiers de règles
+doivent être organisés sous un répertoire de tenant. Le manifest Loki ajoute
+donc un initContainer non privilégié qui copie la règle vers
+`/var/loki/rules/fake/pfs-log-alerts.yaml`, sans écrire de secret ni modifier le
+PVC par suppression.
+
+La configuration et la règle ont été rendues par Kustomize, puis déployées dans
+un environnement temporaire avec Alertmanager et webhook local. L'événement
+synthétique a été accepté par l'API Loki, mais aucune notification
+`PfsSyntheticErrorLog` n'a été reçue après plus de 2 minutes. Les endpoints de
+règles Loki ont répondu 400 dans cette configuration et les logs Loki ne
+fournissaient pas de preuve d'évaluation. La chaîne LogQL → Ruler → Alertmanager
+reste donc non validée ; la cause exacte nécessite un diagnostic Loki tenant/API
+plus approfondi, notamment avec le format d'API de règle attendu par Loki 3.7.11.
+
+Le test a été nettoyé : Alertmanager, Secret, webhook et déploiement temporaires
+supprimés, Loki restauré à son manifest précédent, PVC `pfs-loki-data` de 5 Gi
+préservé. Aucun message externe ni ressource AWS n'a été utilisé.
