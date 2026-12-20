@@ -116,3 +116,24 @@ alerte de logs n'a donc pas été ajoutée : l'implémenter nécessiterait de d�
 un stockage/routage de règles Loki et une politique anti-bruit, puis de tester
 un événement contrôlé. La collecte et la visualisation des logs ne constituent
 pas une preuve d'alerte de logs.
+## Validation PromQL avec promtool — 20 décembre 2026
+
+Les fixtures reproductibles sont dans `tests/promtool/`. Elles ont été
+exécutées avec `prom/prometheus:v3.16.0`, identique à l'image Prometheus du
+cluster observé :
+
+```powershell
+docker run --rm --entrypoint promtool -v "${PWD}/tests/promtool:/tests:ro" `
+  prom/prometheus:v3.16.0 check rules /tests/scrum42-rules.yml
+docker run --rm --entrypoint promtool -v "${PWD}/tests/promtool:/tests:ro" `
+  prom/prometheus:v3.16.0 test rules /tests/scrum42-rules.test.yml
+```
+
+Résultat : `check rules` trouve 5 règles et `test rules` réussit. Les scénarios
+couvrent le rollout avec une réplique disponible, le zéro replica disponible
+après 5 minutes, l'absence complète des quatre jobs attendus, CPU et mémoire
+au-dessus de 80 % après 10 minutes, stockage sous 20 % après 15 minutes, les
+cas sous seuil et un retour mémoire à la normale. Les tests contractuels
+existants passent également. Ces fixtures valident les expressions dans
+Prometheus, mais ne remplacent pas une observation réelle de chaque signal dans
+l'environnement déployé.
