@@ -94,3 +94,25 @@ raccordement `spec.alerting` ont été supprimés/restaurés. Le PVC Prometheus 
 est resté intact. Cette preuve valide le transport synthétique, mais ne valide
 pas encore les déclenchements réels CPU, mémoire, stockage ou disponibilité,
 ni un routage de logs Loki.
+## Validation des expressions — 20 décembre 2026
+
+`promtool` n'est pas installé dans l'environnement local. Le script
+`scripts/test_sprint5_alert_scenarios.py` vérifie donc le contrat des règles et
+des fixtures scalaires : CPU/mémoire déclenchent strictement au-dessus de 80 %,
+le stockage strictement sous 20 %, et les durées sont respectivement 10, 10 et
+15 minutes. La disponibilité exige un Deployment désiré supérieur à zéro et
+zéro replica disponible ; un rollout avec au moins un replica disponible ne
+déclenche pas l'alerte critique. `PfsServiceDown` couvre explicitement les jobs
+applicatifs prévus et leur absence.
+
+Résultat : `python scripts/test_sprint5_alert_scenarios.py` passe. Ces tests ne
+remplacent pas l'évaluation PromQL par `promtool`, ni un déclenchement réel de
+chaque règle dans Prometheus. Aucun test CPU/mémoire/stockage n'a modifié le
+cluster ou ses PVC.
+
+Loki et Fluent Bit sont opérationnels dans le cluster, mais `loki-config.yaml`
+ne configure pas Loki Ruler ni une règle LogQL routée vers Alertmanager. Une
+alerte de logs n'a donc pas été ajoutée : l'implémenter nécessiterait de définir
+un stockage/routage de règles Loki et une politique anti-bruit, puis de tester
+un événement contrôlé. La collecte et la visualisation des logs ne constituent
+pas une preuve d'alerte de logs.
