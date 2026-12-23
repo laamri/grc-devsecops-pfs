@@ -1,0 +1,13 @@
+groups:
+  - name: pfs-log-alerts
+    interval: 30s
+    rules:
+      - alert: PfsSyntheticErrorLog
+        expr: sum(count_over_time({namespace="pfs", level="error"} | json | event="container_log" [5m])) > 0
+        for: 1m
+        labels:
+          severity: warning
+          source: loki
+        annotations:
+          summary: "Erreur synthétique détectée dans les logs PFS"
+          description: "Au moins un log de conteneur PFS de niveau error a été observé pendant 1 minute après filtrage Fluent Bit."

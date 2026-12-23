@@ -1,0 +1,27 @@
+groups:
+- name: pfs.availability
+  rules:
+  - alert: PfsWorkloadUnavailable
+    expr: kube_deployment_spec_replicas{namespace="pfs"} > 0 and on(namespace, deployment) kube_deployment_status_replicas_available{namespace="pfs"} == 0
+    for: 5m
+    labels: {severity: critical}
+  - alert: PfsServiceDown
+    expr: (absent(up{job="auth-service"}) or min by (job) (up{job="auth-service"}) == 0) or (absent(up{job="task-service"}) or min by (job) (up{job="task-service"}) == 0) or (absent(up{job="frontend"}) or min by (job) (up{job="frontend"}) == 0) or (absent(up{job="mongodb-exporter"}) or min by (job) (up{job="mongodb-exporter"}) == 0)
+    for: 5m
+    labels: {severity: critical}
+- name: pfs.resources
+  rules:
+  - alert: PfsContainerCpuHigh
+    expr: 100 * sum by (namespace, pod, container) (rate(container_cpu_usage_seconds_total{namespace="pfs",container!="",container!="POD"}[5m])) / sum by (namespace, pod, container) (kube_pod_container_resource_limits{namespace="pfs",resource="cpu",unit="core"}) > 80
+    for: 10m
+    labels: {severity: warning}
+  - alert: PfsContainerMemoryHigh
+    expr: 100 * sum by (namespace, pod, container) (container_memory_working_set_bytes{namespace="pfs",container!="",container!="POD"}) / sum by (namespace, pod, container) (kube_pod_container_resource_limits{namespace="pfs",resource="memory",unit="byte"}) > 80
+    for: 10m
+    labels: {severity: warning}
+- name: pfs.storage
+  rules:
+  - alert: PfsPersistentVolumeSpaceLow
+    expr: 100 * kubelet_volume_stats_available_bytes{namespace=~"pfs|monitoring"} / kubelet_volume_stats_capacity_bytes{namespace=~"pfs|monitoring"} < 20
+    for: 15m
+    labels: {severity: warning}
